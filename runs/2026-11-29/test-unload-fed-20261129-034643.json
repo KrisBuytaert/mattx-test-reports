@@ -1,0 +1,124 @@
+{
+  "schema": "mattx-test-run/1",
+  "id": "test-unload-fed-20261129-034643",
+  "suite": "test-unload",
+  "distro": "fed",
+  "report": "test-unload-fed-20261129-034643.txt",
+  "started": "2026-11-29T02:46:43Z",
+  "finished": "2026-11-29T02:47:08Z",
+  "duration_s": 25.2,
+  "outcome": "pass",
+  "completed": true,
+  "node_unreachable_lines": 0,
+  "counts": {
+    "total": 12,
+    "passed": 12,
+    "failed": 0
+  },
+  "mattx": {
+    "commit": "5db9b0b42441c6f98230262324411e7b470ac8df",
+    "source": "brainmatt/mattx@2.0-dev",
+    "branch": "2.0-dev"
+  },
+  "environment": {
+    "kernel": "7.2.11-200.fc44.x86_64",
+    "kernels": {
+      "fednode1": "7.2.11-200.fc44.x86_64"
+    },
+    "glibc": {
+      "fednode1": "2.43"
+    }
+  },
+  "ci": {
+    "run_url": "https://forgejo.lab.kribu.be/vox/mattx-testsuite/actions/runs/339",
+    "run_id": "549",
+    "run_number": "339",
+    "workflow": "mattx-ci-other-distros"
+  },
+  "cases": [
+    {
+      "id": "unload-1",
+      "name": "modules unloaded on fednode1",
+      "outcome": "pass",
+      "finished": "2026-11-29T02:46:47Z",
+      "duration_s": 4.5
+    },
+    {
+      "id": "unload-1",
+      "name": "fednode1 did not reboot",
+      "outcome": "pass",
+      "finished": "2026-11-29T02:46:47Z",
+      "duration_s": 0.2
+    },
+    {
+      "id": "unload-1",
+      "name": "no oops/BUG in dmesg on fednode1",
+      "outcome": "pass",
+      "finished": "2026-11-29T02:46:47Z",
+      "duration_s": 0.2
+    },
+    {
+      "id": "unload-1",
+      "name": "service restarted, modules loaded on fednode1",
+      "outcome": "pass",
+      "finished": "2026-11-29T02:46:53Z",
+      "duration_s": 5.2
+    },
+    {
+      "id": "unload-2",
+      "name": "modules unloaded on fednode1",
+      "outcome": "pass",
+      "finished": "2026-11-29T02:46:55Z",
+      "duration_s": 2.1
+    },
+    {
+      "id": "unload-2",
+      "name": "fednode1 did not reboot",
+      "outcome": "pass",
+      "finished": "2026-11-29T02:46:55Z",
+      "duration_s": 0.2
+    },
+    {
+      "id": "unload-2",
+      "name": "no oops/BUG in dmesg on fednode1",
+      "outcome": "pass",
+      "finished": "2026-11-29T02:46:55Z",
+      "duration_s": 0.2
+    },
+    {
+      "id": "unload-2",
+      "name": "service restarted, modules loaded on fednode1",
+      "outcome": "pass",
+      "finished": "2026-11-29T02:47:00Z",
+      "duration_s": 5.2
+    },
+    {
+      "id": "unload-3",
+      "name": "modules unloaded on fednode1",
+      "outcome": "pass",
+      "finished": "2026-11-29T02:47:02Z",
+      "duration_s": 2.0
+    },
+    {
+      "id": "unload-3",
+      "name": "fednode1 did not reboot",
+      "outcome": "pass",
+      "finished": "2026-11-29T02:47:02Z",
+      "duration_s": 0.2
+    },
+    {
+      "id": "unload-3",
+      "name": "no oops/BUG in dmesg on fednode1",
+      "outcome": "pass",
+      "finished": "2026-11-29T02:47:03Z",
+      "duration_s": 0.2
+    },
+    {
+      "id": "unload-3",
+      "name": "service restarted, modules loaded on fednode1",
+      "outcome": "pass",
+      "finished": "2026-11-29T02:47:08Z",
+      "duration_s": 5.2
+    }
+  ]
+}
