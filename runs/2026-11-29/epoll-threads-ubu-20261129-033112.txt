@@ -1,0 +1,17 @@
+==============================
+mattx commit: 5db9b0b42441c6f98230262324411e7b470ac8df
+mattx source: brainmatt/mattx@2.0-dev
+ubunode1 kernel: 7.0.0-43-generic
+ubunode1 glibc: 2.43 
+ubunode2 kernel: 7.0.0-43-generic
+mattx module on ubunode1: loaded 1A1C6A149FFB2D638BBC363 = built 1A1C6A149FFB2D638BBC363 (OK)
+mattx module on ubunode2: loaded 1A1C6A149FFB2D638BBC363 = built 1A1C6A149FFB2D638BBC363 (OK)
+==============================
+=== epoll_wait(-1) in one thread, eventfd writer in another, across migration (mattx#14) ===
+[PASS] epoll-1: 3 events on ubunode1 before the migration
+[PASS] epoll-2: the process keeps producing events on ubunode2 (11 -> 21)
+[PASS] epoll-3: still producing events after the recall home (30 -> 40)
+[PASS] epoll: no kernel oops on ubunode1
+[PASS] epoll: no kernel oops on ubunode2
+
+Epoll-Threads Results: 5 passed, 0 failed
