@@ -1,0 +1,91 @@
+==============================
+mattx commit: 1be8473bac6725654f5ba3bdc6915d79a7df79a1
+mattx source: brainmatt/mattx@main
+almanode1 kernel: 6.12.0-211.65.1.el10_2.x86_64
+almanode1 glibc: 2.39 glibc-2.39-142.el10_2.alma.1.x86_64 
+almanode2 kernel: 6.12.0-211.65.1.el10_2.x86_64
+mattx module on almanode1: loaded B4B852187B6D6FC07404338 = built B4B852187B6D6FC07404338 (OK)
+mattx module on almanode2: loaded B4B852187B6D6FC07404338 = built B4B852187B6D6FC07404338 (OK)
+==============================
+=== epoll_wait(-1) in one thread, eventfd writer in another, across migration (mattx#14) ===
+[PASS] epoll-1: 3 events on almanode1 before the migration
+[FAIL] epoll-2: no progress on almanode2 after the migration (3 -> 3 events in 30 s): process stuck (state: Tl )
+  --- diagnostics (after the migration) ---
+  threads on almanode1:
+      38505 Tl   do_signal_stop         epoll_threads
+      38506 Tl   do_signal_stop         epoll_threads
+  threads on almanode2:
+      14514 Tl   -                      epoll_threads
+      14515 Tl   -                      epoll_threads
+  almanode1 dmesg (RECALL/IMPORT/HIJACK/WORMHOLE/oops), last 12:
+    [ 1357.132828] MattX:[RECALL] Carving missing memory hole: 0x7fd71989b000 (Size: 8192)
+    [ 1357.134056] MattX:[RECALL] Carving missing memory hole: 0x7fff8d3f8000 (Size: 135168)
+    [ 1357.135277] MattX: [RECALL] Sending READY_FOR_DATA signal to Node 378...
+    [ 1357.450526] MattX:[IMPORT] Return memory transferred successfully! Pages: 9635
+    [ 1357.451417] MattX:[RECALL] TID word 0x7fd719620990: remote TID 13970 -> local TID 36885
+    [ 1357.452328] MattX:[RECALL] TID word 0x7fd718e1f990: remote TID 13971 -> local TID 36886
+    [ 1357.453332] MattX:[RECALL] TID word 0x7fd71861e990: remote TID 13972 -> local TID 36887
+    [ 1357.454744] MattX:[RECALL] TID word 0x7fd717e1d990: remote TID 13973 -> local TID 36888
+    [ 1357.456938] MattX:[IMPORT] Deputy Brain Restored. New Mother RIP: 0x7fb4cce55ec3
+    [ 1357.457891] MattX:[IMPORT] Registered RETURN clock-offset fixup for PID 36719: 22629357356 ns (5 threads)
+    [ 1357.458991] MattX:[IMPORT] Welcome home! Waking Gang Deputy PID 36719
+    [ 1433.620308] MattX:[WORMHOLE] kernel_write failed for FD 3 with error -22
+  almanode2 dmesg (RECALL/EXTRACT/DRAIN/RPC), last 12:
+    [ 1335.350721] MattX:[MIGRATE] -> VMA 36: Sending page 0/3 (Offset: 0x0, Payload: 4112 bytes)...
+    [ 1335.361177] MattX:[MIGRATE] -> VMA 39: Sending page 0/1 (Offset: 0x0, Payload: 4112 bytes)...
+    [ 1335.366190] MattX:[MIGRATE] -> VMA 40: Sending page 0/2 (Offset: 0x0, Payload: 4112 bytes)...
+    [ 1335.376954] MattX:[MIGRATE] -> VMA 43: Sending page 0/2 (Offset: 0x0, Payload: 4112 bytes)...
+    [ 1335.384640] MattX:[MIGRATE] -> VMA 45: Sending page 0/39 (Offset: 0x0, Payload: 4112 bytes)...
+    [ 1335.394669] MattX:[MIGRATE] -> VMA 48: Sending page 0/2 (Offset: 0x0, Payload: 4112 bytes)...
+    [ 1335.401010] MattX:[MIGRATE] -> VMA 49: Sending page 0/33 (Offset: 0x0, Payload: 4112 bytes)...
+    [ 1335.406711] MattX:[MIGRATE] -> VMA 50: Sending page 0/33 (Offset: 0x0, Payload: 4112 bytes)...
+    [ 1335.411679] MattX:[MIGRATE] Return pipeline complete. Sending RETURN_DONE signal.
+    [ 1335.412770] MattX:[RECALL] Executing local Surrogate PID 13852...
+    [ 1411.366686] MattX:[DRAIN] Injected Task Work into PID 14514. Waiting for stable state...
+    [ 1411.378870] MattX:[DRAIN] PID 14514 is now stable and frozen at the user-space boundary!
+  almanode1 mattx_recv threads:
+    34177 mattx_recv_379 S
+    34178 mattx_recv_378 S
+    40179 bash S
+[FAIL] epoll-3: no progress after the recall home (3 -> 3 events in 30 s)
+  --- diagnostics (after the recall) ---
+  threads on almanode1:
+      38505 Tl   do_signal_stop         epoll_threads
+      38506 Tl   do_signal_stop         epoll_threads
+  threads on almanode2:
+      14514 Tl   -                      epoll_threads
+      14515 Tl   -                      epoll_threads
+  almanode1 dmesg (RECALL/IMPORT/HIJACK/WORMHOLE/oops), last 12:
+    [ 1357.134056] MattX:[RECALL] Carving missing memory hole: 0x7fff8d3f8000 (Size: 135168)
+    [ 1357.135277] MattX: [RECALL] Sending READY_FOR_DATA signal to Node 378...
+    [ 1357.450526] MattX:[IMPORT] Return memory transferred successfully! Pages: 9635
+    [ 1357.451417] MattX:[RECALL] TID word 0x7fd719620990: remote TID 13970 -> local TID 36885
+    [ 1357.452328] MattX:[RECALL] TID word 0x7fd718e1f990: remote TID 13971 -> local TID 36886
+    [ 1357.453332] MattX:[RECALL] TID word 0x7fd71861e990: remote TID 13972 -> local TID 36887
+    [ 1357.454744] MattX:[RECALL] TID word 0x7fd717e1d990: remote TID 13973 -> local TID 36888
+    [ 1357.456938] MattX:[IMPORT] Deputy Brain Restored. New Mother RIP: 0x7fb4cce55ec3
+    [ 1357.457891] MattX:[IMPORT] Registered RETURN clock-offset fixup for PID 36719: 22629357356 ns (5 threads)
+    [ 1357.458991] MattX:[IMPORT] Welcome home! Waking Gang Deputy PID 36719
+    [ 1433.620308] MattX:[WORMHOLE] kernel_write failed for FD 3 with error -22
+    [ 1479.577320] MattX: [RECALL] Sending RECALL_REQ for PID 38505 to Node 378...
+  almanode2 dmesg (RECALL/EXTRACT/DRAIN/RPC), last 12:
+    [ 1457.541028] MattX:[EXPORT] Received RECALL request for Orig PID 38505 from Node 377
+    [ 1457.543721] MattX:[EXTRACT] Initiating RETURN state capture for Surrogate PID 14514...
+    [ 1457.545382] MattX:[DRAIN] Injected Task Work into PID 14514. Waiting for stable state...
+    [ 1457.546843] MattX:[DRAIN] PID 14514 is now stable and frozen at the user-space boundary!
+    [ 1457.548688] MattX:[EXTRACT] Captured RETURN process name: 'epoll_threads'
+    [ 1457.549941] MattX:[DRAIN] Injected Task Work into PID 14515. Waiting for stable state...
+    [ 1457.552835] MattX:[RPC] Migration initiated! Aborted RPC for Surrogate 14514
+    [ 1457.554590] MattX:[RPC] Worker finished, but Surrogate 14514 is migrating! Leaving it frozen.
+    [ 1457.647939] MattX:[RPC] Migration initiated! Aborted RPC for Surrogate 14514
+    [ 1457.651368] MattX:[RPC] Worker finished, but Surrogate 14514 is migrating! Leaving it frozen.
+    [ 1457.655897] MattX:[RPC] Migration initiated! Aborted RPC for Surrogate 14514
+    [ 1457.660063] MattX:[RPC] Worker finished, but Surrogate 14514 is migrating! Leaving it frozen.
+  almanode1 mattx_recv threads:
+    34177 mattx_recv_379 S
+    34178 mattx_recv_378 S
+    41743 bash S
+[PASS] epoll: no kernel oops on almanode1
+[PASS] epoll: no kernel oops on almanode2
+
+Epoll-Threads Results: 3 passed, 2 failed
