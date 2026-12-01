@@ -1,0 +1,19 @@
+==============================
+mattx commit: afa4be3a45ec4b8a4e7d55a9b02bb35a9ae8562a
+mattx source: brainmatt/mattx@2.0-dev
+almanode1 kernel: 6.12.0-211.65.1.el10_2.x86_64
+almanode1 glibc: 2.39 glibc-2.39-142.el10_2.alma.1.x86_64 
+almanode2 kernel: 6.12.0-211.65.1.el10_2.x86_64
+mattx module on almanode1: loaded 67E145A726E863FDE34A85C = built 67E145A726E863FDE34A85C (OK)
+mattx module on almanode2: loaded 67E145A726E863FDE34A85C = built 67E145A726E863FDE34A85C (OK)
+==============================
+=== /proc/mattx/admin input handling on almanode1 (peer node id: 378) ===
+
+--- #27: migrate to a PID that does not exist ---
+[PASS] admin-27 (nonexistent pid): almanode1 survived
+
+--- #37: migrate a zombie (exited task, kernel stack already freed) ---
+  zombie PID 37024
+[PASS] admin-37 (zombie pid 37024): almanode1 survived
+
+Admin-Input Results: 2 passed, 0 failed

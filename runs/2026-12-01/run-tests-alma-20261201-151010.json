@@ -1,0 +1,202 @@
+{
+  "schema": "mattx-test-run/1",
+  "id": "run-tests-alma-20261201-151010",
+  "suite": "run-tests",
+  "distro": "alma",
+  "report": "run-tests-alma-20261201-151010.txt",
+  "started": "2026-12-01T14:10:10Z",
+  "finished": "2026-12-01T14:12:18Z",
+  "duration_s": 128.9,
+  "outcome": "fail",
+  "completed": true,
+  "node_unreachable_lines": 0,
+  "counts": {
+    "total": 23,
+    "passed": 21,
+    "failed": 2
+  },
+  "mattx": {
+    "commit": "afa4be3a45ec4b8a4e7d55a9b02bb35a9ae8562a",
+    "source": "brainmatt/mattx@2.0-dev",
+    "branch": "2.0-dev"
+  },
+  "environment": {
+    "kernel": "6.12.0-211.65.1.el10_2.x86_64",
+    "kernels": {
+      "almanode1": "6.12.0-211.65.1.el10_2.x86_64",
+      "almanode2": "6.12.0-211.65.1.el10_2.x86_64"
+    },
+    "glibc": {
+      "almanode1": "2.39"
+    }
+  },
+  "ci": {
+    "run_url": "https://forgejo.lab.kribu.be/vox/mattx-testsuite/actions/runs/368",
+    "run_id": "578",
+    "run_number": "368",
+    "workflow": "mattx-ci"
+  },
+  "cases": [
+    {
+      "id": "test1",
+      "name": "Deputy present on almanode1 (/proc/mattx/remote)",
+      "outcome": "pass",
+      "finished": "2026-12-01T14:10:23Z",
+      "duration_s": 13.5
+    },
+    {
+      "id": "test1",
+      "name": "Surrogate running on almanode2",
+      "outcome": "pass",
+      "finished": "2026-12-01T14:10:23Z",
+      "duration_s": 0.2
+    },
+    {
+      "id": "test1",
+      "name": "migtest returned to almanode1",
+      "outcome": "pass",
+      "finished": "2026-12-01T14:10:32Z",
+      "duration_s": 8.7
+    },
+    {
+      "id": "test1",
+      "name": "no oops on almanode1",
+      "outcome": "pass",
+      "finished": "2026-12-01T14:10:32Z",
+      "duration_s": 0.4
+    },
+    {
+      "id": "test1",
+      "name": "no oops on almanode2",
+      "outcome": "pass",
+      "finished": "2026-12-01T14:10:33Z",
+      "duration_s": 0.2
+    },
+    {
+      "id": "test2",
+      "name": "server reachable on almanode1 before migration",
+      "outcome": "pass",
+      "finished": "2026-12-01T14:10:36Z",
+      "duration_s": 3.1
+    },
+    {
+      "id": "test2",
+      "name": "Surrogate running on almanode2",
+      "outcome": "pass",
+      "finished": "2026-12-01T14:10:39Z",
+      "duration_s": 3.4
+    },
+    {
+      "id": "test2",
+      "name": "wormhole still serves on almanode1 IP (x.x.x.x:8080)",
+      "outcome": "pass",
+      "finished": "2026-12-01T14:10:39Z",
+      "duration_s": 0.2
+    },
+    {
+      "id": "test2",
+      "name": "no oops on almanode1",
+      "outcome": "pass",
+      "finished": "2026-12-01T14:10:40Z",
+      "duration_s": 0.5
+    },
+    {
+      "id": "test2",
+      "name": "no oops on almanode2",
+      "outcome": "pass",
+      "finished": "2026-12-01T14:10:40Z",
+      "duration_s": 0.3
+    },
+    {
+      "id": "test3",
+      "name": "cycle 1 forward \u2014 migtest on almanode2",
+      "outcome": "pass",
+      "finished": "2026-12-01T14:10:49Z",
+      "duration_s": 9.4
+    },
+    {
+      "id": "test3",
+      "name": "cycle 1 return \u2014 migtest back on almanode1",
+      "outcome": "pass",
+      "finished": "2026-12-01T14:10:56Z",
+      "duration_s": 6.6
+    },
+    {
+      "id": "test3",
+      "name": "cycle 2 forward \u2014 migtest on almanode2",
+      "outcome": "pass",
+      "finished": "2026-12-01T14:11:03Z",
+      "duration_s": 6.8
+    },
+    {
+      "id": "test3",
+      "name": "lost at cycle 2 (return migration)",
+      "outcome": "fail",
+      "finished": "2026-12-01T14:11:09Z",
+      "duration_s": 6.6
+    },
+    {
+      "id": "test3",
+      "name": "process died during pingpong",
+      "outcome": "fail",
+      "finished": "2026-12-01T14:11:10Z",
+      "duration_s": 0.3
+    },
+    {
+      "id": "test3",
+      "name": "no oops on almanode1",
+      "outcome": "pass",
+      "finished": "2026-12-01T14:11:10Z",
+      "duration_s": 0.6
+    },
+    {
+      "id": "test3",
+      "name": "no oops on almanode2",
+      "outcome": "pass",
+      "finished": "2026-12-01T14:11:11Z",
+      "duration_s": 0.3
+    },
+    {
+      "id": "test4",
+      "name": "dd_migtest migrated to almanode2",
+      "outcome": "pass",
+      "finished": "2026-12-01T14:11:26Z",
+      "duration_s": 15.8
+    },
+    {
+      "id": "test4",
+      "name": "dd_migtest still running on almanode2, file on almanode1 still growing (917504 -> 2031616 bytes)",
+      "outcome": "pass",
+      "finished": "2026-12-01T14:11:47Z",
+      "duration_s": 21.2
+    },
+    {
+      "id": "test4",
+      "name": "dd_migtest migrated back to almanode1",
+      "outcome": "pass",
+      "finished": "2026-12-01T14:11:57Z",
+      "duration_s": 9.0
+    },
+    {
+      "id": "test4",
+      "name": "dd_migtest still running on almanode1 after return, file still growing (2621440 -> 3932160 bytes) -- round trip complete",
+      "outcome": "pass",
+      "finished": "2026-12-01T14:12:17Z",
+      "duration_s": 20.7
+    },
+    {
+      "id": "test4",
+      "name": "no oops on almanode1",
+      "outcome": "pass",
+      "finished": "2026-12-01T14:12:18Z",
+      "duration_s": 0.9
+    },
+    {
+      "id": "test4",
+      "name": "no oops on almanode2",
+      "outcome": "pass",
+      "finished": "2026-12-01T14:12:18Z",
+      "duration_s": 0.2
+    }
+  ]
+}
