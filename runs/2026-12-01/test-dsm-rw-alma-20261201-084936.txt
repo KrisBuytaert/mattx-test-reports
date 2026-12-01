@@ -1,0 +1,55 @@
+==============================
+mattx commit: de25a39d70a32aba1c1af398bbf93b7428dd02b3
+mattx source: brainmatt/mattx@2.0-dev
+almanode1 kernel: 6.12.0-211.65.1.el10_2.x86_64
+almanode1 glibc: 2.39 glibc-2.39-142.el10_2.alma.1.x86_64 
+almanode2 kernel: 6.12.0-211.65.1.el10_2.x86_64
+mattx module on almanode1: loaded 80A92CC7E6E27C8EA1357EF = built 80A92CC7E6E27C8EA1357EF (OK)
+mattx module on almanode2: loaded 80A92CC7E6E27C8EA1357EF = built 80A92CC7E6E27C8EA1357EF (OK)
+==============================
+=== DSM microscope (dsmreadwritetest via dsmrw-loop) on alma cluster ===
+  runs=1 rounds=300 delays=[0 0.1] node2 id=378 (output on almanode1: ~/dsmrw-20261201-084939)
+dsmrw-loop: rounds=300 workers=1 delays=[0 0.1] scenarios=[all] node=378
+dsmrw-loop: logs -> /home/USER/dsmrw-20261201-084939   (VM1 log: yes, VM2 log: mattx@x.x.x.x)
+[07:54:08] run 1   d=0    ctl      FAIL 0/300 acked, avg - ms max - ms
+[07:54:08] run 1   d=0    atomic   FAIL 0/300 acked, avg - ms max - ms
+[07:54:09] run 1   d=0    store    HANG -/- acked, avg - ms max - ms
+           ^ evidence: /home/USER/dsmrw-20261201-084939/fail-run-001-all-d0/paste.txt
+[08:01:35] run 2   d=0.1  ctl      FAIL 0/300 acked, avg - ms max - ms
+[08:01:35] run 2   d=0.1  atomic   FAIL 0/300 acked, avg - ms max - ms
+[08:01:35] run 2   d=0.1  store    FAIL 0/300 acked, avg - ms max - ms
+[08:01:35] run 2   d=0.1  rw       HANG -/- acked, avg - ms max - ms
+           ^ evidence: /home/USER/dsmrw-20261201-084939/fail-run-002-all-d0.1/paste.txt
+
+======================================= dsmrw-loop summary =======================================
+scenario  delay   runs  PASS  FAIL  HANG   ERR INCON INVAL  pass%   95%-CI(pass)   fail/Mround  avg-ms   max-ms   warned
+atomic    0          1     0     1     0     0     0     0    0.0%    0.0- 79.3%   -            -        -        0
+atomic    0.1        1     0     1     0     0     0     0    0.0%    0.0- 79.3%   -            -        -        0
+ctl       0          1     0     1     0     0     0     0    0.0%    0.0- 79.3%   -            -        -        0
+ctl       0.1        1     0     1     0     0     0     0    0.0%    0.0- 79.3%   -            -        -        0
+rw        0.1        1     0     0     1     0     0     0    0.0%    0.0- 79.3%   -            -        -        0
+store     0          1     0     0     1     0     0     0    0.0%    0.0- 79.3%   -            -        -        0
+store     0.1        1     0     1     0     0     0     0    0.0%    0.0- 79.3%   -            -        -        0
+-------------------------------------------------------------------------------------------------
+7 results, 0 PASS, 7 FAIL/HANG/ERROR, 0 rounds acked
+csv: /home/USER/dsmrw-20261201-084939/runs.csv
+evidence: /home/USER/dsmrw-20261201-084939/fail-run-001-all-d0
+evidence: /home/USER/dsmrw-20261201-084939/fail-run-002-all-d0.1
+
+[FAIL] dsm-rw: atomic d=0: 1 FAIL, 0 HANG, 0 ERR in 1 run(s)
+[FAIL] dsm-rw: atomic d=0.1: 1 FAIL, 0 HANG, 0 ERR in 1 run(s)
+[FAIL] dsm-rw: ctl d=0: 1 FAIL, 0 HANG, 0 ERR in 1 run(s)
+[FAIL] dsm-rw: ctl d=0.1: 1 FAIL, 0 HANG, 0 ERR in 1 run(s)
+[FAIL] dsm-rw: rw d=0.1: 0 FAIL, 1 HANG, 0 ERR in 1 run(s)
+[FAIL] dsm-rw: store d=0: 0 FAIL, 1 HANG, 0 ERR in 1 run(s)
+[FAIL] dsm-rw: store d=0.1: 1 FAIL, 0 HANG, 0 ERR in 1 run(s)
+  evidence of bad runs (fail-*/warn-*), if any, on almanode1:
+    /home/USER/dsmrw-20261201-084939/fail-run-001-all-d0
+    /home/USER/dsmrw-20261201-084939/fail-run-002-all-d0.1
+    /home/USER/dsmrw-20261201-084939/runs.csv
+[PASS] dsm-rw: no oops on almanode1
+[PASS] dsm-rw: no oops on almanode2
+
+==============================
+DSM-RW Results: 2 passed, 7 failed
+==============================

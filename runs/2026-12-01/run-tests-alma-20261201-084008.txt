@@ -1,0 +1,302 @@
+==============================
+mattx commit: de25a39d70a32aba1c1af398bbf93b7428dd02b3
+mattx source: brainmatt/mattx@2.0-dev
+almanode1 kernel: 6.12.0-211.65.1.el10_2.x86_64
+almanode1 glibc: 2.39 glibc-2.39-142.el10_2.alma.1.x86_64 
+almanode2 kernel: 6.12.0-211.65.1.el10_2.x86_64
+mattx module on almanode1: loaded 80A92CC7E6E27C8EA1357EF = built 80A92CC7E6E27C8EA1357EF (OK)
+mattx module on almanode2: loaded 80A92CC7E6E27C8EA1357EF = built 80A92CC7E6E27C8EA1357EF (OK)
+==============================
+[setup] cleaning up stale test processes...
+
+=== Pre-flight: cluster state ===
+  Cluster OK
+    almanode1: ID=377  IP=x.x.x.x
+    almanode2: ID=378  IP=x.x.x.x
+
+=== Test 1: Basic migration (migtest) ===
+
+  mattx@almanode1 (x.x.x.x)$ ps -eo pid,ppid,user,stat,%cpu,etime,cmd --no-headers | grep -iE -- 'migtest' | grep -v grep
+         5276       1 mattx    S     0.0       00:02 migtest
+         5277    5276 mattx    R    94.5       00:02 migtest
+
+  ─────────────────────────────────────────────────────
+  Starting migration of migtest [PID 5277]
+    from : almanode1 (x.x.x.x)
+    to   : almanode2   (x.x.x.x)  [node ID 378]
+    tool : raw /proc/mattx/admin   (run on almanode1)
+  ─────────────────────────────────────────────────────
+
+  After forward migration:
+  Deputy export tracker on almanode1 (/proc/mattx/remote):
+   (PID 5277 not found — migration may have failed or process already returned)
+  mattx@almanode2 (x.x.x.x)$ ps -eo pid,ppid,user,stat,%cpu,etime,cmd --no-headers | grep -iE -- 'migtest' | grep -v grep
+      (no process matching 'migtest' on almanode2)
+[FAIL] test1: Deputy missing on almanode1
+[FAIL] test1: migtest not on almanode2
+
+  ─────────────────────────────────────────────────────
+  Starting migration of migtest [PID 5277]
+    from : almanode2 (x.x.x.x)
+    to   : almanode1   (x.x.x.x)  [node ID home]
+    (admin command issued on almanode1, the home node -- not on almanode2, where the job actually is)
+    tool : raw /proc/mattx/admin   (run on almanode1)
+  ─────────────────────────────────────────────────────
+
+  After return migration:
+  mattx@almanode1 (x.x.x.x)$ ps -eo pid,ppid,user,stat,%cpu,etime,cmd --no-headers | grep -iE -- 'migtest' | grep -v grep
+         5276       1 mattx    S     0.0       00:15 migtest
+         5277    5276 mattx    T    16.1       00:15 migtest
+[PASS] test1: migtest returned to almanode1
+[PASS] test1: no oops on almanode1
+[PASS] test1: no oops on almanode2
+
+  To reproduce manually, set these in your shell first:
+    export MATTX_KEY="<path-to-test>/keys/mattx_test"
+    # AlmaLinux: N1=x.x.x.x  N2=x.x.x.x
+    # Debian:    N1=x.x.x.x  N2=x.x.x.x
+    export N1=x.x.x.x
+    export N2=x.x.x.x
+    export SSH="ssh -i $MATTX_KEY -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mattx@"
+    export N2_ID=$($SSH${N2} 'cat /proc/mattx/nodes' | awk '/\(Local\)/{print $1}')
+
+  ── Test 1 repro: forward migration + return ─────────────────────────────
+    # 1. Start migtest; note the child PID
+    $SSH${N1} 'migtest &>/tmp/migtest.log & sleep 2; pgrep -a migtest'
+    export PID=<child-pid-from-above>
+
+    # 2. Forward migration
+    $SSH${N1} "echo 'migrate $PID $N2_ID' | sudo tee /proc/mattx/admin"; sleep 3
+    $SSH${N1} 'cat /proc/mattx/remote'       # expect: <PID>:<N2_ID>  (Deputy)
+    $SSH${N2} 'ps aux | grep migtest'        # expect: running (Surrogate)
+
+    # 3. Return migration
+    $SSH${N1} "echo 'migrate $PID home' | sudo tee /proc/mattx/admin"; sleep 3
+    $SSH${N1} 'ps aux | grep migtest'        # expect: back on node1
+
+    # Cleanup + oops check
+    $SSH${N1} "pkill migtest 2>/dev/null; true"
+    $SSH${N1} 'sudo dmesg | grep -E "Oops|BUG:"'
+    $SSH${N2} 'sudo dmesg | grep -E "Oops|BUG:"'
+  ─────────────────────────────────────────────────────────────────────────
+
+=== Test 2: Network wormhole (servertestpoll) ===
+
+  mattx@almanode1 (x.x.x.x)$ ps -eo pid,ppid,user,stat,%cpu,etime,cmd --no-headers | grep -iE -- 'servertestpoll' | grep -v grep
+         5760       1 mattx    S     0.0       00:02 servertestpoll
+         5761    5760 mattx    S     0.0       00:02 servertestpoll
+  Checking TCP reachability on x.x.x.x:8080 before migration...
+[PASS] test2: server reachable on almanode1 before migration
+
+  ─────────────────────────────────────────────────────
+  Starting migration of servertestpoll [PID 5761]
+    from : almanode1 (x.x.x.x)
+    to   : almanode2   (x.x.x.x)  [node ID 378]
+    tool : raw /proc/mattx/admin   (run on almanode1)
+  ─────────────────────────────────────────────────────
+  Waiting for migration to complete (up to 60s)...
+
+  After migration:
+  Deputy export tracker on almanode1 (/proc/mattx/remote):
+   (PID 5761 not found — migration may have failed or process already returned)
+  mattx@almanode2 (x.x.x.x)$ ps -eo pid,ppid,user,stat,%cpu,etime,cmd --no-headers | grep -iE -- 'servertestpoll' | grep -v grep
+      (no process matching 'servertestpoll' on almanode2)
+[FAIL] test2: servertestpoll not on almanode2 (known issue: brainmatt/mattx#19)
+  dmesg tail on almanode1 (migration diagnostics):
+    [  145.232366] MattX:[ADMIN] Manual recall requested: PID 5277 to HOME
+    [  145.233259] MattX: [RECALL] PID 5277 is not in the export registry. Cannot recall.
+    [  152.924968] MattX: [ADMIN] Manual migration requested: PID 5761 to Node 378
+    [  198.044159] MattX:[MIGRATE] Node 378 never answered the blueprint of PID 5277 (no READY within 60 s), dropping this migration.
+    [  198.051334] MattX:[EXTRACT] Initiating state capture for PID 5761 (servertestpoll)...
+    [  198.056472] MattX:[DRAIN] Injected Task Work into PID 5761. Waiting for stable state...
+    [  198.075167] MattX:[DRAIN] PID 5761 is now stable and frozen at the user-space boundary!
+    [  198.078972] MattX:[EXTRACT] Captured Identity -> UID: 1000, GID: 1001
+    [  198.082257] MattX:[EXTRACT] Captured process name: 'servertestpoll'
+    [  198.085360] MattX:[EXTRACT] Captured 4 open File Descriptors.
+    [  198.193144] MattX:[EXTRACT] FPU capture TID 5761: 968 bytes (blueprint buffer 4096), XSTATE_BV 0x202, XCOMP_BV 0x800000000000021f
+    [  198.199221] MattX:[DEBUG] Mother Source RIP (0x7fdc08f489c4) contains: 48 3d 00 f0 ff ff 77 4c
+    [  198.205165] MattX:[EXTRACT] Packed 1 threads into the Gang Blueprint!
+    [  198.208859] MattX:[EXTRACT] 0 of 4 fds go as 'open it again at the target' (the others stay proxies)
+    [  198.217736] MattX:[MIGRATE] Sending blueprint to Node 378. Waiting for READY signal...
+  Skipping wormhole nc check — migration did not succeed (result would be a false positive)
+[PASS] test2: no oops on almanode1
+[PASS] test2: no oops on almanode2
+
+  To reproduce manually, set these in your shell first:
+    export MATTX_KEY="<path-to-test>/keys/mattx_test"
+    # AlmaLinux: N1=x.x.x.x  N2=x.x.x.x
+    # Debian:    N1=x.x.x.x  N2=x.x.x.x
+    export N1=x.x.x.x
+    export N2=x.x.x.x
+    export SSH="ssh -i $MATTX_KEY -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mattx@"
+    export N2_ID=$($SSH${N2} 'cat /proc/mattx/nodes' | awk '/\(Local\)/{print $1}')
+
+  ── Test 2 repro: network wormhole (servertestpoll) ──────────────────────
+    # 1. Start server on node1
+    $SSH${N1} 'servertestpoll &>/tmp/server.log & echo $!'
+    export PID=<pid-from-above>
+
+    # 2. Verify reachable from node2 before migration
+    $SSH${N2} "nc -z $N1 8080 && echo reachable"
+
+    # 3. Migrate to node2
+    $SSH${N1} "echo 'migrate $PID $N2_ID' | sudo tee /proc/mattx/admin"; sleep 5
+    $SSH${N2} 'ps aux | grep servertestpoll'          # expect: Surrogate on node2
+
+    # 4. Wormhole check: still serves on node1's IP after migration
+    $SSH${N2} "nc -z $N1 8080 && echo wormhole-ok"
+
+    # Cleanup + oops check
+    $SSH${N1} "kill $PID 2>/dev/null; true"
+    $SSH${N1} 'sudo dmesg | grep -E "Oops|BUG:"'
+    $SSH${N2} 'sudo dmesg | grep -E "Oops|BUG:"'
+  ─────────────────────────────────────────────────────────────────────────
+
+=== Test 3: Pingpong (5 cycles) ===
+
+  mattx@almanode1 (x.x.x.x)$ ps -eo pid,ppid,user,stat,%cpu,etime,cmd --no-headers | grep -iE -- 'migtest' | grep -v grep
+         5277       1 mattx    T     2.6       01:32 migtest
+         6235       1 mattx    S     0.0       00:02 migtest
+         6236    6235 mattx    S    10.0       00:02 migtest
+
+  -- Cycle 1/5 --
+
+  ─────────────────────────────────────────────────────
+  Starting migration of migtest [PID 6236]
+    from : almanode1 (x.x.x.x)
+    to   : almanode2   (x.x.x.x)  [node ID 378]
+    tool : raw /proc/mattx/admin   (run on almanode1)
+  ─────────────────────────────────────────────────────
+[FAIL] test3: lost at cycle 1 (forward migration)
+[PASS] test3: migtest alive after 5 full cycles
+[PASS] test3: no oops on almanode1
+[PASS] test3: no oops on almanode2
+
+  To reproduce manually, set these in your shell first:
+    export MATTX_KEY="<path-to-test>/keys/mattx_test"
+    # AlmaLinux: N1=x.x.x.x  N2=x.x.x.x
+    # Debian:    N1=x.x.x.x  N2=x.x.x.x
+    export N1=x.x.x.x
+    export N2=x.x.x.x
+    export SSH="ssh -i $MATTX_KEY -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mattx@"
+    export N2_ID=$($SSH${N2} 'cat /proc/mattx/nodes' | awk '/\(Local\)/{print $1}')
+
+  ── Test 3 repro: pingpong stress (5 cycles) ─────────────────────────────
+    # 1. Start migtest on node1; note the child PID
+    $SSH${N1} 'migtest &>/tmp/pingpong.log & sleep 2; pgrep migtest | tail -1'
+    export PID=<child-pid-from-above>
+
+    # 2. Repeat these 4 commands 5 times (one full cycle each):
+    $SSH${N1} "echo 'migrate $PID $N2_ID' | sudo tee /proc/mattx/admin"; sleep 6
+    $SSH${N2} 'ps aux | grep migtest'        # expect: Surrogate on node2
+    $SSH${N1} "echo 'migrate $PID home' | sudo tee /proc/mattx/admin"; sleep 6
+    $SSH${N1} 'ps aux | grep migtest'        # expect: back on node1
+
+    # 3. After all cycles, process must still be alive
+    $SSH${N1} 'ps aux | grep migtest'
+
+    # Cleanup + oops check
+    $SSH${N1} "pkill migtest 2>/dev/null; true"
+    $SSH${N1} 'sudo dmesg | grep -E "Oops|BUG:"'
+    $SSH${N2} 'sudo dmesg | grep -E "Oops|BUG:"'
+  ─────────────────────────────────────────────────────────────────────────
+
+=== Test 4: Sustained file I/O across migration (dd_migtest, ~10min) ===
+  Starting dd_migtest on almanode1 (x.x.x.x) -- single open fd to a plain file,
+  os.urandom()-generated data (getrandom(2), no lingering fd to a character device),
+  fsync'd writes every tick. Tests the ghost-file wormhole path directly, not just process
+  presence: the fd was opened on $NODE1 before migration, so every write after migration
+  must be RPC'd back through mattx_fileio.c to keep landing there.
+
+  mattx@almanode1 (x.x.x.x)$ ps -eo pid,ppid,user,stat,%cpu,etime,cmd --no-headers | grep -iE -- 'dd_migtest' | grep -v grep
+         6676       1 mattx    S     0.1       00:05 python3 /tmp/dd_migtest.py
+  Log tail from almanode1:
+    dd_migtest PID=6676 starting on almanode1.local
+
+  ─────────────────────────────────────────────────────
+  Starting migration of dd_migtest [PID 6676]
+    from : almanode1 (x.x.x.x)
+    to   : almanode2   (x.x.x.x)  [node ID 378]
+    tool : raw /proc/mattx/admin   (run on almanode1)
+  ─────────────────────────────────────────────────────
+
+[FAIL] test4: dd_migtest not actually running on almanode2 after migration
+  dmesg tail on almanode1:
+    [  136.031549] MattX:[EXTRACT] Packed 1 threads into the Gang Blueprint!
+    [  136.034635] MattX:[EXTRACT] 0 of 5 fds go as 'open it again at the target' (the others stay proxies)
+    [  136.039615] MattX:[MIGRATE] Sending blueprint to Node 378. Waiting for READY signal...
+    [  145.232366] MattX:[ADMIN] Manual recall requested: PID 5277 to HOME
+    [  145.233259] MattX: [RECALL] PID 5277 is not in the export registry. Cannot recall.
+    [  152.924968] MattX: [ADMIN] Manual migration requested: PID 5761 to Node 378
+    [  198.044159] MattX:[MIGRATE] Node 378 never answered the blueprint of PID 5277 (no READY within 60 s), dropping this migration.
+    [  198.051334] MattX:[EXTRACT] Initiating state capture for PID 5761 (servertestpoll)...
+    [  198.056472] MattX:[DRAIN] Injected Task Work into PID 5761. Waiting for stable state...
+    [  198.075167] MattX:[DRAIN] PID 5761 is now stable and frozen at the user-space boundary!
+    [  198.078972] MattX:[EXTRACT] Captured Identity -> UID: 1000, GID: 1001
+    [  198.082257] MattX:[EXTRACT] Captured process name: 'servertestpoll'
+    [  198.085360] MattX:[EXTRACT] Captured 4 open File Descriptors.
+    [  198.193144] MattX:[EXTRACT] FPU capture TID 5761: 968 bytes (blueprint buffer 4096), XSTATE_BV 0x202, XCOMP_BV 0x800000000000021f
+    [  198.199221] MattX:[DEBUG] Mother Source RIP (0x7fdc08f489c4) contains: 48 3d 00 f0 ff ff 77 4c
+    [  198.205165] MattX:[EXTRACT] Packed 1 threads into the Gang Blueprint!
+    [  198.208859] MattX:[EXTRACT] 0 of 4 fds go as 'open it again at the target' (the others stay proxies)
+    [  198.217736] MattX:[MIGRATE] Sending blueprint to Node 378. Waiting for READY signal...
+    [  226.007797] MattX: [ADMIN] Manual migration requested: PID 6236 to Node 378
+    [  240.296043] MattX: [ADMIN] Manual migration requested: PID 6676 to Node 378
+[PASS] test4: no oops on almanode1
+[PASS] test4: no oops on almanode2
+
+  To reproduce manually, set these in your shell first:
+    export MATTX_KEY="<path-to-test>/keys/mattx_test"
+    # AlmaLinux: N1=x.x.x.x  N2=x.x.x.x
+    # Debian:    N1=x.x.x.x  N2=x.x.x.x
+    export N1=x.x.x.x
+    export N2=x.x.x.x
+    export SSH="ssh -i $MATTX_KEY -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mattx@"
+    export N2_ID=$($SSH${N2} 'cat /proc/mattx/nodes' | awk '/\(Local\)/{print $1}')
+
+  ── Test 4 repro: sustained file I/O across migration (dd_migtest) ───────
+    # 1. Upload the workload and start it on node1; note the PID
+    $SSH${N1} 'cat > /tmp/dd_migtest.py' <<'PY'
+import os, time, hashlib
+OUT = "/tmp/dd_migtest.dat"; CHUNK = 64*1024; TICKS = 600; INTERVAL = 1.0
+pid = os.getpid()
+print("dd_migtest PID={} starting on {}".format(pid, os.uname().nodename), flush=True)
+h = hashlib.sha256(); total = 0
+with open(OUT, "wb") as f:
+    for i in range(1, TICKS + 1):
+        data = os.urandom(CHUNK); f.write(data); f.flush(); os.fsync(f.fileno())
+        h.update(data); total += len(data)
+        if i % 10 == 0:
+            print("tick {}/{} bytes={} sha256={}".format(i, TICKS, total, h.hexdigest()), flush=True)
+        time.sleep(INTERVAL)
+print("dd_migtest DONE bytes={} sha256={}".format(total, h.hexdigest()), flush=True)
+PY
+    $SSH${N1} 'nohup python3 /tmp/dd_migtest.py >/tmp/dd_migtest.log 2>&1 & echo $!'
+    export PID=<pid-from-above>
+
+    # 2. Forward migration; file keeps growing on node1 even though the
+    #    process is now running (frozen Deputy + Surrogate) on node2
+    $SSH${N1} "echo 'migrate $PID $N2_ID' | sudo tee /proc/mattx/admin"; sleep 8
+    $SSH${N2} 'ps -eo stat,cmd | grep dd_migtest'   # expect STAT != T (actually running)
+    $SSH${N1} 'stat -c%s /tmp/dd_migtest.dat'        # expect: growing on repeat checks
+
+    # 3. Return migration -- MUST use "home", sent to node1 (the home node),
+    #    NOT a numeric node id sent to node2. The kernel looks up the
+    #    Surrogate's own local PID via its guest registry automatically
+    #    (mattx_trigger_recall -> mattx_capture_and_return_state); this is a
+    #    distinct code path from admin_write's general forward-migrate
+    #    branch where mattx#8's NULL-deref/deadlock live.
+    $SSH${N1} "echo 'migrate $PID home' | sudo tee /proc/mattx/admin"; sleep 8
+    $SSH${N1} 'ps -eo stat,cmd | grep dd_migtest'    # expect STAT != T, back on node1
+    $SSH${N1} 'stat -c%s /tmp/dd_migtest.dat'         # expect: still growing
+
+    # Cleanup + oops check
+    $SSH${N1} "pkill -9 -f '[d]d_migtest.py' 2>/dev/null; true"
+    $SSH${N2} "pkill -9 -f '[d]d_migtest.py' 2>/dev/null; true"
+    $SSH${N1} 'sudo dmesg | grep -E "Oops|BUG:"'
+    $SSH${N2} 'sudo dmesg | grep -E "Oops|BUG:"'
+  ─────────────────────────────────────────────────────────────────────────
+
+==============================
+Results: 11 passed, 5 failed
+==============================

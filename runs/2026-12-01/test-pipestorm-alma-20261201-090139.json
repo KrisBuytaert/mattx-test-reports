@@ -1,0 +1,230 @@
+{
+  "schema": "mattx-test-run/1",
+  "id": "test-pipestorm-alma-20261201-090139",
+  "suite": "test-pipestorm",
+  "distro": "alma",
+  "report": "test-pipestorm-alma-20261201-090139.txt",
+  "started": "2026-12-01T08:01:39Z",
+  "finished": "2026-12-01T08:06:24Z",
+  "duration_s": 285.8,
+  "outcome": "fail",
+  "completed": true,
+  "node_unreachable_lines": 0,
+  "counts": {
+    "total": 27,
+    "passed": 18,
+    "failed": 9
+  },
+  "mattx": {
+    "commit": "de25a39d70a32aba1c1af398bbf93b7428dd02b3",
+    "source": "brainmatt/mattx@2.0-dev",
+    "branch": "2.0-dev"
+  },
+  "environment": {
+    "kernel": "6.12.0-211.65.1.el10_2.x86_64",
+    "kernels": {
+      "almanode1": "6.12.0-211.65.1.el10_2.x86_64",
+      "almanode2": "6.12.0-211.65.1.el10_2.x86_64"
+    },
+    "glibc": {
+      "almanode1": "2.39"
+    }
+  },
+  "ci": {
+    "run_url": "https://forgejo.lab.kribu.be/vox/mattx-testsuite/actions/runs/365",
+    "run_id": "575",
+    "run_number": "365",
+    "workflow": "mattx-ci"
+  },
+  "cases": [
+    {
+      "id": "pipestorm-rs-baseline-on-almanode1-5-lines-recei",
+      "name": "pipestorm rs: baseline on almanode1, 5 lines received",
+      "outcome": "pass",
+      "finished": "2026-12-01T08:01:58Z",
+      "duration_s": 20.0
+    },
+    {
+      "id": "pipestorm-rs-migration-did-not-happen-no-pipesto",
+      "name": "pipestorm rs: migration did not happen, no pipestorm threads on almanode2",
+      "outcome": "fail",
+      "finished": "2026-12-01T08:02:35Z",
+      "duration_s": 36.2
+    },
+    {
+      "id": "pipestorm-rs-no-thread-stopped-on-almanode2",
+      "name": "pipestorm rs: no thread stopped on almanode2",
+      "outcome": "pass",
+      "finished": "2026-12-01T08:02:35Z",
+      "duration_s": 0.2
+    },
+    {
+      "id": "pipestorm-rs-only-0-lines-in-25s-after-the-migra",
+      "name": "pipestorm rs: only 0 lines in 25s after the migration (need >= 4): the reader stopped receiving",
+      "outcome": "fail",
+      "finished": "2026-12-01T08:02:35Z",
+      "duration_s": 0.0
+    },
+    {
+      "id": "pipestorm-rs-no-watchdog-report",
+      "name": "pipestorm rs: no watchdog report",
+      "outcome": "pass",
+      "finished": "2026-12-01T08:02:36Z",
+      "duration_s": 0.7
+    },
+    {
+      "id": "pipestorm-rp-baseline-on-almanode1-5-lines-recei",
+      "name": "pipestorm rp: baseline on almanode1, 5 lines received",
+      "outcome": "pass",
+      "finished": "2026-12-01T08:02:54Z",
+      "duration_s": 18.8
+    },
+    {
+      "id": "pipestorm-rp-migration-did-not-happen-no-pipesto",
+      "name": "pipestorm rp: migration did not happen, no pipestorm threads on almanode2",
+      "outcome": "fail",
+      "finished": "2026-12-01T08:03:31Z",
+      "duration_s": 36.1
+    },
+    {
+      "id": "pipestorm-rp-no-thread-stopped-on-almanode2",
+      "name": "pipestorm rp: no thread stopped on almanode2",
+      "outcome": "pass",
+      "finished": "2026-12-01T08:03:31Z",
+      "duration_s": 0.2
+    },
+    {
+      "id": "pipestorm-rp-only-0-lines-in-25s-after-the-migra",
+      "name": "pipestorm rp: only 0 lines in 25s after the migration (need >= 4): the reader stopped receiving",
+      "outcome": "fail",
+      "finished": "2026-12-01T08:03:31Z",
+      "duration_s": 0.0
+    },
+    {
+      "id": "pipestorm-rp-no-watchdog-report",
+      "name": "pipestorm rp: no watchdog report",
+      "outcome": "pass",
+      "finished": "2026-12-01T08:03:32Z",
+      "duration_s": 0.8
+    },
+    {
+      "id": "pipestorm-ss-baseline-on-almanode1-5-lines-recei",
+      "name": "pipestorm ss: baseline on almanode1, 5 lines received",
+      "outcome": "pass",
+      "finished": "2026-12-01T08:03:51Z",
+      "duration_s": 19.0
+    },
+    {
+      "id": "pipestorm-ss-migration-did-not-happen-no-pipesto",
+      "name": "pipestorm ss: migration did not happen, no pipestorm threads on almanode2",
+      "outcome": "fail",
+      "finished": "2026-12-01T08:04:27Z",
+      "duration_s": 36.3
+    },
+    {
+      "id": "pipestorm-ss-no-thread-stopped-on-almanode2",
+      "name": "pipestorm ss: no thread stopped on almanode2",
+      "outcome": "pass",
+      "finished": "2026-12-01T08:04:27Z",
+      "duration_s": 0.3
+    },
+    {
+      "id": "pipestorm-ss-only-0-lines-in-25s-after-the-migra",
+      "name": "pipestorm ss: only 0 lines in 25s after the migration (need >= 4): the reader stopped receiving",
+      "outcome": "fail",
+      "finished": "2026-12-01T08:04:27Z",
+      "duration_s": 0.0
+    },
+    {
+      "id": "pipestorm-ss-no-watchdog-report",
+      "name": "pipestorm ss: no watchdog report",
+      "outcome": "pass",
+      "finished": "2026-12-01T08:04:28Z",
+      "duration_s": 0.7
+    },
+    {
+      "id": "pipestorm-sc-baseline-on-almanode1-5-lines-recei",
+      "name": "pipestorm sc: baseline on almanode1, 5 lines received",
+      "outcome": "pass",
+      "finished": "2026-12-01T08:04:47Z",
+      "duration_s": 18.7
+    },
+    {
+      "id": "pipestorm-sc-migration-did-not-happen-no-pipesto",
+      "name": "pipestorm sc: migration did not happen, no pipestorm threads on almanode2",
+      "outcome": "fail",
+      "finished": "2026-12-01T08:05:23Z",
+      "duration_s": 36.2
+    },
+    {
+      "id": "pipestorm-sc-no-thread-stopped-on-almanode2",
+      "name": "pipestorm sc: no thread stopped on almanode2",
+      "outcome": "pass",
+      "finished": "2026-12-01T08:05:23Z",
+      "duration_s": 0.3
+    },
+    {
+      "id": "pipestorm-sc-only-2-lines-in-25s-after-the-migra",
+      "name": "pipestorm sc: only 2 lines in 25s after the migration (need >= 4): the reader stopped receiving",
+      "outcome": "fail",
+      "finished": "2026-12-01T08:05:23Z",
+      "duration_s": 0.0
+    },
+    {
+      "id": "pipestorm-sc-no-watchdog-report",
+      "name": "pipestorm sc: no watchdog report",
+      "outcome": "pass",
+      "finished": "2026-12-01T08:05:24Z",
+      "duration_s": 0.9
+    },
+    {
+      "id": "pipestorm-pc-baseline-on-almanode1-5-lines-recei",
+      "name": "pipestorm pc: baseline on almanode1, 5 lines received",
+      "outcome": "pass",
+      "finished": "2026-12-01T08:05:43Z",
+      "duration_s": 19.0
+    },
+    {
+      "id": "pipestorm-pc-migration-did-not-happen-no-pipesto",
+      "name": "pipestorm pc: migration did not happen, no pipestorm threads on almanode2",
+      "outcome": "fail",
+      "finished": "2026-12-01T08:06:19Z",
+      "duration_s": 36.1
+    },
+    {
+      "id": "pipestorm-pc-no-thread-stopped-on-almanode2",
+      "name": "pipestorm pc: no thread stopped on almanode2",
+      "outcome": "pass",
+      "finished": "2026-12-01T08:06:19Z",
+      "duration_s": 0.3
+    },
+    {
+      "id": "pipestorm-pc-4-lines-received-in-25s-after-the-m",
+      "name": "pipestorm pc: 4 lines received in 25s after the migration",
+      "outcome": "pass",
+      "finished": "2026-12-01T08:06:19Z",
+      "duration_s": 0.0
+    },
+    {
+      "id": "pipestorm-pc-no-watchdog-report",
+      "name": "pipestorm pc: no watchdog report",
+      "outcome": "pass",
+      "finished": "2026-12-01T08:06:20Z",
+      "duration_s": 0.3
+    },
+    {
+      "id": "pipestorm",
+      "name": "no oops on almanode1",
+      "outcome": "pass",
+      "finished": "2026-12-01T08:06:24Z",
+      "duration_s": 4.4
+    },
+    {
+      "id": "pipestorm",
+      "name": "no oops on almanode2",
+      "outcome": "pass",
+      "finished": "2026-12-01T08:06:24Z",
+      "duration_s": 0.3
+    }
+  ]
+}

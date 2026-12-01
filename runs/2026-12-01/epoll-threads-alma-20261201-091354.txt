@@ -1,0 +1,58 @@
+==============================
+mattx commit: de25a39d70a32aba1c1af398bbf93b7428dd02b3
+mattx source: brainmatt/mattx@2.0-dev
+almanode1 kernel: 6.12.0-211.65.1.el10_2.x86_64
+almanode1 glibc: 2.39 glibc-2.39-142.el10_2.alma.1.x86_64 
+almanode2 kernel: 6.12.0-211.65.1.el10_2.x86_64
+mattx module on almanode1: loaded 80A92CC7E6E27C8EA1357EF = built 80A92CC7E6E27C8EA1357EF (OK)
+mattx module on almanode2: loaded 80A92CC7E6E27C8EA1357EF = built 80A92CC7E6E27C8EA1357EF (OK)
+==============================
+=== epoll_wait(-1) in one thread, eventfd writer in another, across migration (mattx#14) ===
+[PASS] epoll-1: 4 events on almanode1 before the migration
+[FAIL] epoll-2: no progress on almanode2 after the migration (4 -> 4 events in 30 s): process stuck (state: )
+  --- diagnostics (after the migration) ---
+  threads on almanode1:
+      48370 Tl   do_signal_stop         epoll_threads
+      48371 Tl   do_signal_stop         epoll_threads
+  threads on almanode2:
+  almanode1 dmesg (RECALL/IMPORT/HIJACK/WORMHOLE/oops), last 12:
+    [ 1990.353766] MattX: [RECALL] PID 45232 is not in the export registry. Cannot recall.
+  almanode2 dmesg (RECALL/EXTRACT/DRAIN/RPC), last 12:
+    [    5.016426] systemd[1]: Listening on rpcbind.socket - RPCbind Server Activation Socket.
+    [    5.018665] systemd[1]: Reached target rpcbind.target - RPC Port Mapper.
+    [    5.056388] systemd[1]: auth-rpcgss-module.service - Kernel Module supporting RPCSEC_GSS was skipped because of an unmet condition check (ConditionPathExists=/etc/krb5
+    [    7.061312] RPC: Registered named UNIX socket transport module.
+    [    7.061984] RPC: Registered udp transport module.
+    [    7.062465] RPC: Registered tcp transport module.
+    [    7.062961] RPC: Registered tcp-with-tls transport module.
+    [    7.063527] RPC: Registered tcp NFSv4.1 backchannel transport module.
+  almanode1 mattx_recv threads:
+    42649 mattx_recv_379 S
+    42652 mattx_recv_378 S
+    50084 bash S
+[FAIL] epoll-3: no progress after the recall home (4 -> 4 events in 30 s)
+  --- diagnostics (after the recall) ---
+  threads on almanode1:
+      48370 Tl   do_signal_stop         epoll_threads
+      48371 Tl   do_signal_stop         epoll_threads
+  threads on almanode2:
+  almanode1 dmesg (RECALL/IMPORT/HIJACK/WORMHOLE/oops), last 12:
+    [ 1990.353766] MattX: [RECALL] PID 45232 is not in the export registry. Cannot recall.
+    [ 2208.951291] MattX: [RECALL] PID 48370 is not in the export registry. Cannot recall.
+  almanode2 dmesg (RECALL/EXTRACT/DRAIN/RPC), last 12:
+    [    5.016426] systemd[1]: Listening on rpcbind.socket - RPCbind Server Activation Socket.
+    [    5.018665] systemd[1]: Reached target rpcbind.target - RPC Port Mapper.
+    [    5.056388] systemd[1]: auth-rpcgss-module.service - Kernel Module supporting RPCSEC_GSS was skipped because of an unmet condition check (ConditionPathExists=/etc/krb5
+    [    7.061312] RPC: Registered named UNIX socket transport module.
+    [    7.061984] RPC: Registered udp transport module.
+    [    7.062465] RPC: Registered tcp transport module.
+    [    7.062961] RPC: Registered tcp-with-tls transport module.
+    [    7.063527] RPC: Registered tcp NFSv4.1 backchannel transport module.
+  almanode1 mattx_recv threads:
+    42649 mattx_recv_379 S
+    42652 mattx_recv_378 S
+    51629 bash S
+[PASS] epoll: no kernel oops on almanode1
+[PASS] epoll: no kernel oops on almanode2
+
+Epoll-Threads Results: 3 passed, 2 failed

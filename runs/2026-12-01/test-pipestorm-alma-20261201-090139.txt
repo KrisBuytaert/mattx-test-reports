@@ -1,0 +1,122 @@
+==============================
+mattx commit: de25a39d70a32aba1c1af398bbf93b7428dd02b3
+mattx source: brainmatt/mattx@2.0-dev
+almanode1 kernel: 6.12.0-211.65.1.el10_2.x86_64
+almanode1 glibc: 2.39 glibc-2.39-142.el10_2.alma.1.x86_64 
+almanode2 kernel: 6.12.0-211.65.1.el10_2.x86_64
+mattx module on almanode1: loaded 80A92CC7E6E27C8EA1357EF = built 80A92CC7E6E27C8EA1357EF (OK)
+mattx module on almanode2: loaded 80A92CC7E6E27C8EA1357EF = built 80A92CC7E6E27C8EA1357EF (OK)
+==============================
+=== pipestorm (colibri hang shapes, mattx#74) on alma cluster ===
+
+--- mode rs ---
+[PASS] pipestorm rs: baseline on almanode1, 5 lines received
+
+  ─────────────────────────────────────────────────────
+  Starting migration of pipestorm -m rs [PID 33314]
+    from : almanode1 (x.x.x.x)
+    to   : almanode2   (x.x.x.x)  [node ID 378]
+    tool : raw /proc/mattx/admin   (run on almanode1)
+  ─────────────────────────────────────────────────────
+[FAIL] pipestorm rs: migration did not happen, no pipestorm threads on almanode2
+[PASS] pipestorm rs: no thread stopped on almanode2
+[FAIL] pipestorm rs: only 0 lines in 25s after the migration (need >= 4): the reader stopped receiving
+    [T1] RX via read: "3 1796112110491" age=0ms (total 3)
+    [STAT] t=6s T1 loops=4 (+1) T2 loops=60 (+20) lines=3 idle=0s
+    [STAT] t=8s T1 loops=4 (+0) T2 loops=80 (+20) lines=3 idle=2s
+    [T1] RX via read: "4 1796112113491" age=0ms (total 4)
+    [STAT] t=10s T1 loops=5 (+1) T2 loops=100 (+20) lines=4 idle=1s
+    [T1] RX via read: "5 1796112116492" age=0ms (total 5)
+    [STAT] t=12s T1 loops=6 (+1) T2 loops=120 (+20) lines=5 idle=0s
+    [STAT] t=14s T1 loops=6 (+0) T2 loops=140 (+20) lines=5 idle=2s
+    node2 * state= wchan= syscall=
+[PASS] pipestorm rs: no watchdog report
+
+--- mode rp ---
+[PASS] pipestorm rp: baseline on almanode1, 5 lines received
+
+  ─────────────────────────────────────────────────────
+  Starting migration of pipestorm -m rp [PID 33864]
+    from : almanode1 (x.x.x.x)
+    to   : almanode2   (x.x.x.x)  [node ID 378]
+    tool : raw /proc/mattx/admin   (run on almanode1)
+  ─────────────────────────────────────────────────────
+[FAIL] pipestorm rp: migration did not happen, no pipestorm threads on almanode2
+[PASS] pipestorm rp: no thread stopped on almanode2
+[FAIL] pipestorm rp: only 0 lines in 25s after the migration (need >= 4): the reader stopped receiving
+    [STAT] t=12s T1 loops=6 (+1) T2 loops=120 (+20) lines=5 idle=0s
+    [STAT] t=14s T1 loops=6 (+0) T2 loops=140 (+20) lines=5 idle=2s
+    [T1] RX via read: "6 1796112175565" age=0ms (total 6)
+    [STAT] t=16s T1 loops=7 (+1) T2 loops=160 (+20) lines=6 idle=1s
+    [T1] RX via read: "7 1796112178565" age=0ms (total 7)
+    [STAT] t=18s T1 loops=8 (+1) T2 loops=180 (+20) lines=7 idle=0s
+    [STAT] t=20s T1 loops=8 (+0) T2 loops=200 (+20) lines=7 idle=2s
+    [T1] RX via read: "8 1796112181566" age=0ms (total 8)
+    node2 * state= wchan= syscall=
+[PASS] pipestorm rp: no watchdog report
+
+--- mode ss ---
+[PASS] pipestorm ss: baseline on almanode1, 5 lines received
+
+  ─────────────────────────────────────────────────────
+  Starting migration of pipestorm -m ss [PID 34440]
+    from : almanode1 (x.x.x.x)
+    to   : almanode2   (x.x.x.x)  [node ID 378]
+    tool : raw /proc/mattx/admin   (run on almanode1)
+  ─────────────────────────────────────────────────────
+[FAIL] pipestorm ss: migration did not happen, no pipestorm threads on almanode2
+[PASS] pipestorm ss: no thread stopped on almanode2
+[FAIL] pipestorm ss: only 0 lines in 25s after the migration (need >= 4): the reader stopped receiving
+    [T1] RX via select: "7 1796112234636" age=1ms (total 7)
+    [STAT] t=18s T1 loops=182 (+20) T2 loops=180 (+19) lines=7 idle=0s
+    [STAT] t=20s T1 loops=201 (+19) T2 loops=200 (+20) lines=7 idle=2s
+    [T1] RX via select: "8 1796112237637" age=0ms (total 8)
+    [STAT] t=22s T1 loops=222 (+21) T2 loops=220 (+20) lines=8 idle=1s
+    [T1] RX via select: "9 1796112240637" age=0ms (total 9)
+    [STAT] t=24s T1 loops=242 (+20) T2 loops=240 (+20) lines=9 idle=0s
+    [STAT] t=26s T1 loops=261 (+19) T2 loops=260 (+20) lines=9 idle=2s
+    node2 * state= wchan= syscall=
+[PASS] pipestorm ss: no watchdog report
+
+--- mode sc ---
+[PASS] pipestorm sc: baseline on almanode1, 5 lines received
+
+  ─────────────────────────────────────────────────────
+  Starting migration of pipestorm -m sc [PID 34987]
+    from : almanode1 (x.x.x.x)
+    to   : almanode2   (x.x.x.x)  [node ID 378]
+    tool : raw /proc/mattx/admin   (run on almanode1)
+  ─────────────────────────────────────────────────────
+[FAIL] pipestorm sc: migration did not happen, no pipestorm threads on almanode2
+[PASS] pipestorm sc: no thread stopped on almanode2
+[FAIL] pipestorm sc: only 2 lines in 25s after the migration (need >= 4): the reader stopped receiving
+    [T1] RX via select: "9 1796112296801" age=0ms (total 9)
+    [STAT] t=24s T1 loops=242 (+20) T2 loops=5431 (+456) lines=9 idle=0s
+    [STAT] t=26s T1 loops=262 (+20) T2 loops=5879 (+448) lines=9 idle=2s
+    [T1] RX via select: "10 1796112299802" age=0ms (total 10)
+    [STAT] t=28s T1 loops=282 (+20) T2 loops=6323 (+444) lines=10 idle=1s
+    [T1] RX via select: "11 1796112302802" age=0ms (total 11)
+    [STAT] t=30s T1 loops=302 (+20) T2 loops=6771 (+448) lines=11 idle=0s
+    [STAT] t=32s T1 loops=322 (+20) T2 loops=7218 (+447) lines=11 idle=2s
+    node2 * state= wchan= syscall=
+[PASS] pipestorm sc: no watchdog report
+
+--- mode pc ---
+[PASS] pipestorm pc: baseline on almanode1, 5 lines received
+
+  ─────────────────────────────────────────────────────
+  Starting migration of pipestorm -m pc [PID 35559]
+    from : almanode1 (x.x.x.x)
+    to   : almanode2   (x.x.x.x)  [node ID 378]
+    tool : raw /proc/mattx/admin   (run on almanode1)
+  ─────────────────────────────────────────────────────
+[FAIL] pipestorm pc: migration did not happen, no pipestorm threads on almanode2
+[PASS] pipestorm pc: no thread stopped on almanode2
+[PASS] pipestorm pc: 4 lines received in 25s after the migration
+[PASS] pipestorm pc: no watchdog report
+[PASS] pipestorm: no oops on almanode1
+[PASS] pipestorm: no oops on almanode2
+
+==============================
+Pipestorm Results: 18 passed, 9 failed
+==============================

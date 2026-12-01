@@ -1,0 +1,163 @@
+==============================
+mattx commit: de25a39d70a32aba1c1af398bbf93b7428dd02b3
+mattx source: brainmatt/mattx@2.0-dev
+almanode1 kernel: 6.12.0-211.65.1.el10_2.x86_64
+almanode1 glibc: 2.39 glibc-2.39-142.el10_2.alma.1.x86_64 
+almanode2 kernel: 6.12.0-211.65.1.el10_2.x86_64
+mattx module on almanode1: loaded 80A92CC7E6E27C8EA1357EF = built 80A92CC7E6E27C8EA1357EF (OK)
+mattx module on almanode2: loaded 80A92CC7E6E27C8EA1357EF = built 80A92CC7E6E27C8EA1357EF (OK)
+==============================
+=== dsmtest (SysV shared memory) tests on alma cluster ===
+
+=== Test 1: dsmtest completes cleanly with no migration ===
+  Waiting up to 130s for baseline completion (10s countdown + 100 x 1s loops)...
+[FAIL] dsm-1: baseline loop sequence not clean (got 99 entries) -- test's own assumptions are broken, treat Test 2 results with suspicion
+  Log tail:
+    [PID 7476] Loop 99 - Read from SHM: '99 MattX DSM Magic! Loop 99'
+    [PID 7476] Loops complete. Detaching memory...
+    [PID 7476] Removing Shared Memory Segment...
+    [PID 7476] dsmtest finished cleanly. Goodbye!
+    ==================================================
+    dsmtest: Spawned child worker with PID 7476.
+    dsmtest: Parent exiting to detach from terminal.
+    ==================================================
+    [Manager] Waiting for worker. Press Ctrl-C to terminate the cluster job.
+    [Manager] Worker finished. Exiting.
+[PASS] dsm-1: baseline shared-memory segment removed cleanly
+
+=== Test 2: migrate dsmtest worker mid-loop, verify DSM survives ===
+  Loops completed before migration: 0 (last: )
+
+  --- ps snapshot: baseline, before migration (pattern: 'dsmtest') ---
+  mattx@almanode1 (x.x.x.x)$ ps -eo pid,ppid,user,stat,%cpu,etime,cmd --no-headers | grep -iE -- 'dsmtest' | grep -v grep
+        10033       1 mattx    S     0.0       00:15 dsmtest
+        10034   10033 mattx    S     0.0       00:15 dsmtest
+  mattx@almanode2 (x.x.x.x)$ ps -eo pid,ppid,user,stat,%cpu,etime,cmd --no-headers | grep -iE -- 'dsmtest' | grep -v grep
+      (no process matching 'dsmtest' on almanode2)
+
+  ─────────────────────────────────────────────────────
+  Starting migration of dsmtest [PID 10034]
+    from : almanode1 (x.x.x.x)
+    to   : almanode2   (x.x.x.x)  [node ID 378]
+    tool : raw /proc/mattx/admin   (run on almanode1)
+  ─────────────────────────────────────────────────────
+  Waiting up to 130s more for completion on whichever node it lands on...
+
+  --- ps snapshot: after migration, wait ended (pattern: 'dsmtest') ---
+  mattx@almanode1 (x.x.x.x)$ ps -eo pid,ppid,user,stat,%cpu,etime,cmd --no-headers | grep -iE -- 'dsmtest' | grep -v grep
+        10033       1 mattx    S     0.0       02:44 dsmtest
+        10034   10033 mattx    T     0.0       02:44 dsmtest
+  mattx@almanode2 (x.x.x.x)$ ps -eo pid,ppid,user,stat,%cpu,etime,cmd --no-headers | grep -iE -- 'dsmtest' | grep -v grep
+      (no process matching 'dsmtest' on almanode2)
+  mattx@almanode1 (x.x.x.x) dmesg — migration (almanode1 -> almanode2):
+      [  198.085360] MattX:[EXTRACT] Captured 4 open File Descriptors.
+      [  198.193144] MattX:[EXTRACT] FPU capture TID 5761: 968 bytes (blueprint buffer 4096), XSTATE_BV 0x202, XCOMP_BV 0x800000000000021f
+      [  198.205165] MattX:[EXTRACT] Packed 1 threads into the Gang Blueprint!
+      [  198.208859] MattX:[EXTRACT] 0 of 4 fds go as 'open it again at the target' (the others stay proxies)
+      [  198.217736] MattX:[MIGRATE] Sending blueprint to Node 378. Waiting for READY signal...
+      [  259.484519] MattX:[MIGRATE] Node 378 never answered the blueprint of PID 5761 (no READY within 60 s), dropping this migration.
+      [  259.486101] MattX:[EXTRACT] PID 6236 (migtest) has already exited, nothing to migrate.
+      [  259.487462] MattX:[EXTRACT] PID 6676 (python3) has already exited, nothing to migrate.
+      [  387.498281] MattX:[EXTRACT] Initiating state capture for PID 10034 (dsmtest)...
+      [  387.499844] MattX:[DRAIN] Injected Task Work into PID 10034. Waiting for stable state...
+      [  387.513958] MattX:[DRAIN] PID 10034 is now stable and frozen at the user-space boundary!
+      [  387.515181] MattX:[EXTRACT] Captured Identity -> UID: 1000, GID: 1001
+      [  387.516434] MattX:[EXTRACT] Captured process name: 'dsmtest'
+      [  387.517563] MattX:[EXTRACT] Captured 3 open File Descriptors.
+      [  387.622948] MattX:[EXTRACT] FPU capture TID 10034: 968 bytes (blueprint buffer 4096), XSTATE_BV 0x202, XCOMP_BV 0x800000000000021f
+      [  387.628349] MattX:[EXTRACT] Packed 1 threads into the Gang Blueprint!
+      [  387.631840] MattX:[EXTRACT] Found System V SHM Segment at 0x7ff1ce0d7000 (ID: 1)
+      [  387.634233] MattX:[EXTRACT] 0 of 3 fds go as 'open it again at the target' (the others stay proxies)
+      [  387.636493] MattX:[MIGRATE] Sending blueprint to Node 378. Waiting for READY signal...
+      [  447.901086] MattX:[MIGRATE] Node 378 never answered the blueprint of PID 10034 (no READY within 60 s), dropping this migration.
+  mattx@almanode2 (x.x.x.x) dmesg — migration (almanode1 -> almanode2):
+      [    7.695828] MattX:[COMM] Listener socket bound and listening on port 7226.
+      [   27.896796] MattX:[COMM] Receiver thread for Node 379 entering Zombie Halt...
+      [   27.898726] MattX:[COMM] Receiver thread officially exiting for Node 379
+      [   77.621067] MattX:[COMM] Receiver thread for Node 377 entering Zombie Halt...
+      [   85.003963] MattX:[COMM] Receiver thread officially exiting for Node 377
+      [   85.007691] MattX:[COMM] Receiver thread for Node 379 entering Zombie Halt...
+      [   85.010975] MattX:[COMM] Receiver thread officially exiting for Node 379
+      [   87.717697] MattX: [IMPORT] Network handlers registered.
+      [   88.263632] MattX: [EXPORT] Network handlers registered.
+      [   88.266241] MattX:[COMM] Listener socket bound and listening on port 7226.
+      [   90.798002] MattX:[COMM] Receiver thread for Node 377 entering Zombie Halt...
+      [   90.799744] MattX:[COMM] Receiver thread officially exiting for Node 377
+      [   98.884372] MattX:[COMM] Receiver thread for Node 379 entering Zombie Halt...
+      [  103.299562] MattX:[COMM] Receiver thread officially exiting for Node 379
+      [  114.005303] MattX:[IMPORT] Received Blueprint for PID 5277. Saving to pending...
+      [  234.901266] MattX:[IMPORT] The incoming migration from Node 377 did not finish within 120 s, dropping it.
+      [  234.906337] MattX:[IMPORT] Received Blueprint for PID 5761. Saving to pending...
+      [  357.781750] MattX:[IMPORT] The incoming migration from Node 377 did not finish within 120 s, dropping it.
+      [  365.595985] MattX:[IMPORT] Received Blueprint for PID 10034. Saving to pending...
+      [  488.853718] MattX:[IMPORT] The incoming migration from Node 377 did not finish within 120 s, dropping it.
+[FAIL] dsm-2: dsmtest did not reach completion within the wait budget after migration -- suspected hang (ps liveness alone would not have caught this, see header comment)
+  Log tail:
+
+=== Test 3: migrate dsmtest worker BEFORE any SHM syscall (shmget/shmat wormhole) ===
+  Confirmed: worker still in its startup countdown, no SHM syscalls made yet.
+
+  ─────────────────────────────────────────────────────
+  Starting migration of dsmtest [PID 13456]
+    from : almanode1 (x.x.x.x)
+    to   : almanode2   (x.x.x.x)  [node ID 378]
+    tool : raw /proc/mattx/admin   (run on almanode1)
+  ─────────────────────────────────────────────────────
+  Waiting up to 130s for completion on whichever node it lands on...
+
+  --- ps snapshot: test 3, after wait ended (pattern: 'dsmtest') ---
+  mattx@almanode1 (x.x.x.x)$ ps -eo pid,ppid,user,stat,%cpu,etime,cmd --no-headers | grep -iE -- 'dsmtest' | grep -v grep
+        13455       1 mattx    S     0.0       02:31 dsmtest
+        13456   13455 mattx    T     0.0       02:31 dsmtest
+  mattx@almanode2 (x.x.x.x)$ ps -eo pid,ppid,user,stat,%cpu,etime,cmd --no-headers | grep -iE -- 'dsmtest' | grep -v grep
+      (no process matching 'dsmtest' on almanode2)
+  mattx@almanode1 (x.x.x.x) dmesg — test 3 migration (almanode1 -> almanode2):
+      [  387.515181] MattX:[EXTRACT] Captured Identity -> UID: 1000, GID: 1001
+      [  387.516434] MattX:[EXTRACT] Captured process name: 'dsmtest'
+      [  387.517563] MattX:[EXTRACT] Captured 3 open File Descriptors.
+      [  387.622948] MattX:[EXTRACT] FPU capture TID 10034: 968 bytes (blueprint buffer 4096), XSTATE_BV 0x202, XCOMP_BV 0x800000000000021f
+      [  387.628349] MattX:[EXTRACT] Packed 1 threads into the Gang Blueprint!
+      [  387.631840] MattX:[EXTRACT] Found System V SHM Segment at 0x7ff1ce0d7000 (ID: 1)
+      [  387.634233] MattX:[EXTRACT] 0 of 3 fds go as 'open it again at the target' (the others stay proxies)
+      [  387.636493] MattX:[MIGRATE] Sending blueprint to Node 378. Waiting for READY signal...
+      [  447.901086] MattX:[MIGRATE] Node 378 never answered the blueprint of PID 10034 (no READY within 60 s), dropping this migration.
+      [  540.944651] MattX:[EXTRACT] Initiating state capture for PID 13456 (dsmtest)...
+      [  540.946111] MattX:[DRAIN] Injected Task Work into PID 13456. Waiting for stable state...
+      [  540.958183] MattX:[DRAIN] PID 13456 is now stable and frozen at the user-space boundary!
+      [  540.959303] MattX:[EXTRACT] Captured Identity -> UID: 1000, GID: 1001
+      [  540.960223] MattX:[EXTRACT] Captured process name: 'dsmtest'
+      [  540.961037] MattX:[EXTRACT] Captured 3 open File Descriptors.
+      [  541.068229] MattX:[EXTRACT] FPU capture TID 13456: 968 bytes (blueprint buffer 4096), XSTATE_BV 0x202, XCOMP_BV 0x800000000000021f
+      [  541.074555] MattX:[EXTRACT] Packed 1 threads into the Gang Blueprint!
+      [  541.076538] MattX:[EXTRACT] 0 of 3 fds go as 'open it again at the target' (the others stay proxies)
+      [  541.079753] MattX:[MIGRATE] Sending blueprint to Node 378. Waiting for READY signal...
+      [  603.549402] MattX:[MIGRATE] Node 378 never answered the blueprint of PID 13456 (no READY within 60 s), dropping this migration.
+  mattx@almanode2 (x.x.x.x) dmesg — test 3 migration (almanode1 -> almanode2):
+      [   27.898726] MattX:[COMM] Receiver thread officially exiting for Node 379
+      [   77.621067] MattX:[COMM] Receiver thread for Node 377 entering Zombie Halt...
+      [   85.003963] MattX:[COMM] Receiver thread officially exiting for Node 377
+      [   85.007691] MattX:[COMM] Receiver thread for Node 379 entering Zombie Halt...
+      [   85.010975] MattX:[COMM] Receiver thread officially exiting for Node 379
+      [   87.717697] MattX: [IMPORT] Network handlers registered.
+      [   88.263632] MattX: [EXPORT] Network handlers registered.
+      [   88.266241] MattX:[COMM] Listener socket bound and listening on port 7226.
+      [   90.798002] MattX:[COMM] Receiver thread for Node 377 entering Zombie Halt...
+      [   90.799744] MattX:[COMM] Receiver thread officially exiting for Node 377
+      [   98.884372] MattX:[COMM] Receiver thread for Node 379 entering Zombie Halt...
+      [  103.299562] MattX:[COMM] Receiver thread officially exiting for Node 379
+      [  114.005303] MattX:[IMPORT] Received Blueprint for PID 5277. Saving to pending...
+      [  234.901266] MattX:[IMPORT] The incoming migration from Node 377 did not finish within 120 s, dropping it.
+      [  234.906337] MattX:[IMPORT] Received Blueprint for PID 5761. Saving to pending...
+      [  357.781750] MattX:[IMPORT] The incoming migration from Node 377 did not finish within 120 s, dropping it.
+      [  365.595985] MattX:[IMPORT] Received Blueprint for PID 10034. Saving to pending...
+      [  488.853718] MattX:[IMPORT] The incoming migration from Node 377 did not finish within 120 s, dropping it.
+      [  519.040475] MattX:[IMPORT] Received Blueprint for PID 13456. Saving to pending...
+      [  640.405548] MattX:[IMPORT] The incoming migration from Node 377 did not finish within 120 s, dropping it.
+[FAIL] dsm-3: dsmtest did not reach completion within the wait budget after early migration -- suspected hang (matches known issue brainmatt/mattx#18: shmget() through the wormhole fails with EFAULT and the worker never proceeds)
+  Log tail:
+[PASS] dsm-2/3: no kernel oops on almanode1
+[PASS] dsm-2/3: no kernel oops on almanode2
+
+==============================
+DSM Results: 3 passed, 3 failed
+==============================

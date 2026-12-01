@@ -1,0 +1,83 @@
+{
+  "schema": "mattx-test-run/1",
+  "id": "dsm-alma-20261201-084214",
+  "suite": "dsm",
+  "distro": "alma",
+  "report": "dsm-alma-20261201-084214.txt",
+  "started": "2026-12-01T07:42:14Z",
+  "finished": "2026-12-01T07:49:33Z",
+  "duration_s": 439.5,
+  "outcome": "fail",
+  "completed": true,
+  "node_unreachable_lines": 0,
+  "counts": {
+    "total": 6,
+    "passed": 3,
+    "failed": 3
+  },
+  "mattx": {
+    "commit": "de25a39d70a32aba1c1af398bbf93b7428dd02b3",
+    "source": "brainmatt/mattx@2.0-dev",
+    "branch": "2.0-dev"
+  },
+  "environment": {
+    "kernel": "6.12.0-211.65.1.el10_2.x86_64",
+    "kernels": {
+      "almanode1": "6.12.0-211.65.1.el10_2.x86_64",
+      "almanode2": "6.12.0-211.65.1.el10_2.x86_64"
+    },
+    "glibc": {
+      "almanode1": "2.39"
+    }
+  },
+  "ci": {
+    "run_url": "https://forgejo.lab.kribu.be/vox/mattx-testsuite/actions/runs/365",
+    "run_id": "575",
+    "run_number": "365",
+    "workflow": "mattx-ci"
+  },
+  "cases": [
+    {
+      "id": "dsm-1",
+      "name": "baseline loop sequence not clean (got 99 entries) -- test's own assumptions are broken, treat Test 2 results with suspicion",
+      "outcome": "fail",
+      "finished": "2026-12-01T07:44:10Z",
+      "duration_s": 116.6
+    },
+    {
+      "id": "dsm-1",
+      "name": "baseline shared-memory segment removed cleanly",
+      "outcome": "pass",
+      "finished": "2026-12-01T07:44:11Z",
+      "duration_s": 0.6
+    },
+    {
+      "id": "dsm-2",
+      "name": "dsmtest did not reach completion within the wait budget after migration -- suspected hang (ps liveness alone would not have caught this, see header comment)",
+      "outcome": "fail",
+      "finished": "2026-12-01T07:46:58Z",
+      "duration_s": 167.3
+    },
+    {
+      "id": "dsm-3",
+      "name": "dsmtest did not reach completion within the wait budget after early migration -- suspected hang (matches known issue brainmatt/mattx#18: shmget() through the wormhole fails with EFAULT and the worker never proceeds)",
+      "outcome": "fail",
+      "finished": "2026-12-01T07:49:32Z",
+      "duration_s": 153.7
+    },
+    {
+      "id": "dsm-2-3-no-kernel-oops-on-almanode1",
+      "name": "dsm-2/3: no kernel oops on almanode1",
+      "outcome": "pass",
+      "finished": "2026-12-01T07:49:33Z",
+      "duration_s": 1.1
+    },
+    {
+      "id": "dsm-2-3-no-kernel-oops-on-almanode2",
+      "name": "dsm-2/3: no kernel oops on almanode2",
+      "outcome": "pass",
+      "finished": "2026-12-01T07:49:33Z",
+      "duration_s": 0.3
+    }
+  ]
+}

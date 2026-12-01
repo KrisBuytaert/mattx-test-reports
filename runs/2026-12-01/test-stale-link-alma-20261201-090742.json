@@ -1,0 +1,62 @@
+{
+  "schema": "mattx-test-run/1",
+  "id": "test-stale-link-alma-20261201-090742",
+  "suite": "test-stale-link",
+  "distro": "alma",
+  "report": "test-stale-link-alma-20261201-090742.txt",
+  "started": "2026-12-01T08:07:42Z",
+  "finished": "2026-12-01T08:08:20Z",
+  "duration_s": 38.2,
+  "outcome": "fail",
+  "completed": true,
+  "node_unreachable_lines": 0,
+  "counts": {
+    "total": 3,
+    "passed": 2,
+    "failed": 1
+  },
+  "mattx": {
+    "commit": "de25a39d70a32aba1c1af398bbf93b7428dd02b3",
+    "source": "brainmatt/mattx@2.0-dev",
+    "branch": "2.0-dev"
+  },
+  "environment": {
+    "kernel": "6.12.0-211.65.1.el10_2.x86_64",
+    "kernels": {
+      "almanode1": "6.12.0-211.65.1.el10_2.x86_64",
+      "almanode2": "6.12.0-211.65.1.el10_2.x86_64"
+    },
+    "glibc": {
+      "almanode1": "2.39"
+    }
+  },
+  "ci": {
+    "run_url": "https://forgejo.lab.kribu.be/vox/mattx-testsuite/actions/runs/365",
+    "run_id": "575",
+    "run_number": "365",
+    "workflow": "mattx-ci"
+  },
+  "cases": [
+    {
+      "id": "test5",
+      "name": "migtest not actually running on almanode2 after migration",
+      "outcome": "fail",
+      "finished": "2026-12-01T08:08:19Z",
+      "duration_s": 37.1
+    },
+    {
+      "id": "test5",
+      "name": "no oops on almanode1",
+      "outcome": "pass",
+      "finished": "2026-12-01T08:08:19Z",
+      "duration_s": 0.8
+    },
+    {
+      "id": "test5",
+      "name": "no oops on almanode2",
+      "outcome": "pass",
+      "finished": "2026-12-01T08:08:20Z",
+      "duration_s": 0.3
+    }
+  ]
+}

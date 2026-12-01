@@ -1,0 +1,153 @@
+{
+  "schema": "mattx-test-run/1",
+  "id": "run-tests-alma-20261201-084008",
+  "suite": "run-tests",
+  "distro": "alma",
+  "report": "run-tests-alma-20261201-084008.txt",
+  "started": "2026-12-01T07:40:08Z",
+  "finished": "2026-12-01T07:42:11Z",
+  "duration_s": 123.7,
+  "outcome": "fail",
+  "completed": true,
+  "node_unreachable_lines": 0,
+  "counts": {
+    "total": 16,
+    "passed": 11,
+    "failed": 5
+  },
+  "mattx": {
+    "commit": "de25a39d70a32aba1c1af398bbf93b7428dd02b3",
+    "source": "brainmatt/mattx@2.0-dev",
+    "branch": "2.0-dev"
+  },
+  "environment": {
+    "kernel": "6.12.0-211.65.1.el10_2.x86_64",
+    "kernels": {
+      "almanode1": "6.12.0-211.65.1.el10_2.x86_64",
+      "almanode2": "6.12.0-211.65.1.el10_2.x86_64"
+    },
+    "glibc": {
+      "almanode1": "2.39"
+    }
+  },
+  "ci": {
+    "run_url": "https://forgejo.lab.kribu.be/vox/mattx-testsuite/actions/runs/365",
+    "run_id": "575",
+    "run_number": "365",
+    "workflow": "mattx-ci"
+  },
+  "cases": [
+    {
+      "id": "test1",
+      "name": "Deputy missing on almanode1",
+      "outcome": "fail",
+      "finished": "2026-12-01T07:40:21Z",
+      "duration_s": 13.2
+    },
+    {
+      "id": "test1",
+      "name": "migtest not on almanode2",
+      "outcome": "fail",
+      "finished": "2026-12-01T07:40:21Z",
+      "duration_s": 0.2
+    },
+    {
+      "id": "test1",
+      "name": "migtest returned to almanode1",
+      "outcome": "pass",
+      "finished": "2026-12-01T07:40:30Z",
+      "duration_s": 8.7
+    },
+    {
+      "id": "test1",
+      "name": "no oops on almanode1",
+      "outcome": "pass",
+      "finished": "2026-12-01T07:40:30Z",
+      "duration_s": 0.6
+    },
+    {
+      "id": "test1",
+      "name": "no oops on almanode2",
+      "outcome": "pass",
+      "finished": "2026-12-01T07:40:31Z",
+      "duration_s": 0.3
+    },
+    {
+      "id": "test2",
+      "name": "server reachable on almanode1 before migration",
+      "outcome": "pass",
+      "finished": "2026-12-01T07:40:34Z",
+      "duration_s": 3.1
+    },
+    {
+      "id": "test2",
+      "name": "servertestpoll not on almanode2 (known issue: brainmatt/mattx#19)",
+      "outcome": "fail",
+      "finished": "2026-12-01T07:41:43Z",
+      "duration_s": 69.3
+    },
+    {
+      "id": "test2",
+      "name": "no oops on almanode1",
+      "outcome": "pass",
+      "finished": "2026-12-01T07:41:44Z",
+      "duration_s": 0.7
+    },
+    {
+      "id": "test2",
+      "name": "no oops on almanode2",
+      "outcome": "pass",
+      "finished": "2026-12-01T07:41:44Z",
+      "duration_s": 0.3
+    },
+    {
+      "id": "test3",
+      "name": "lost at cycle 1 (forward migration)",
+      "outcome": "fail",
+      "finished": "2026-12-01T07:41:53Z",
+      "duration_s": 9.3
+    },
+    {
+      "id": "test3",
+      "name": "migtest alive after 5 full cycles",
+      "outcome": "pass",
+      "finished": "2026-12-01T07:41:54Z",
+      "duration_s": 0.2
+    },
+    {
+      "id": "test3",
+      "name": "no oops on almanode1",
+      "outcome": "pass",
+      "finished": "2026-12-01T07:41:54Z",
+      "duration_s": 0.6
+    },
+    {
+      "id": "test3",
+      "name": "no oops on almanode2",
+      "outcome": "pass",
+      "finished": "2026-12-01T07:41:54Z",
+      "duration_s": 0.3
+    },
+    {
+      "id": "test4",
+      "name": "dd_migtest not actually running on almanode2 after migration",
+      "outcome": "fail",
+      "finished": "2026-12-01T07:42:10Z",
+      "duration_s": 15.5
+    },
+    {
+      "id": "test4",
+      "name": "no oops on almanode1",
+      "outcome": "pass",
+      "finished": "2026-12-01T07:42:11Z",
+      "duration_s": 1.1
+    },
+    {
+      "id": "test4",
+      "name": "no oops on almanode2",
+      "outcome": "pass",
+      "finished": "2026-12-01T07:42:11Z",
+      "duration_s": 0.3
+    }
+  ]
+}
