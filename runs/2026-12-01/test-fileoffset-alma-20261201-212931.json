@@ -1,0 +1,97 @@
+{
+  "schema": "mattx-test-run/1",
+  "id": "test-fileoffset-alma-20261201-212931",
+  "suite": "test-fileoffset",
+  "distro": "alma",
+  "report": "test-fileoffset-alma-20261201-212931.txt",
+  "started": "2026-12-01T20:29:31Z",
+  "finished": "2026-12-01T20:30:15Z",
+  "duration_s": 44.8,
+  "outcome": "pass",
+  "completed": true,
+  "node_unreachable_lines": 0,
+  "counts": {
+    "total": 8,
+    "passed": 8,
+    "failed": 0
+  },
+  "mattx": {
+    "commit": "1c0c16694ece6c809a1f8ab4d6761f89c7a94364",
+    "source": "brainmatt/mattx@2.0-dev",
+    "branch": "2.0-dev"
+  },
+  "environment": {
+    "kernel": "6.12.0-211.65.1.el10_2.x86_64",
+    "kernels": {
+      "almanode1": "6.12.0-211.65.1.el10_2.x86_64",
+      "almanode2": "6.12.0-211.65.1.el10_2.x86_64"
+    },
+    "glibc": {
+      "almanode1": "2.39"
+    }
+  },
+  "ci": {
+    "run_url": "https://forgejo.lab.kribu.be/vox/mattx-testsuite/actions/runs/376",
+    "run_id": "586",
+    "run_number": "376",
+    "workflow": "mattx-ci"
+  },
+  "cases": [
+    {
+      "id": "fileoffset",
+      "name": "process hosted on almanode2",
+      "outcome": "pass",
+      "finished": "2026-12-01T20:29:53Z",
+      "duration_s": 22.9
+    },
+    {
+      "id": "fileoffset",
+      "name": "inherited stderr file continued at the right offset (7 lines before, 17 in all, in order)",
+      "outcome": "pass",
+      "finished": "2026-12-01T20:29:54Z",
+      "duration_s": 0.3
+    },
+    {
+      "id": "fileoffset",
+      "name": "pwrite64/pread64 work on the inherited fd after the migration (17 pread=HEADER preadv=HEADER)",
+      "outcome": "pass",
+      "finished": "2026-12-01T20:29:54Z",
+      "duration_s": 0.2
+    },
+    {
+      "id": "fileoffset",
+      "name": "pwrite landed at the offset of the caller after the migration (header intact, marker p0018)",
+      "outcome": "pass",
+      "finished": "2026-12-01T20:29:54Z",
+      "duration_s": 0.4
+    },
+    {
+      "id": "fileoffset",
+      "name": "preadv at an offset reads there after the migration",
+      "outcome": "pass",
+      "finished": "2026-12-01T20:29:54Z",
+      "duration_s": 0.0
+    },
+    {
+      "id": "fileoffset",
+      "name": "pread64 of a pipe returns ESPIPE after the migration, process keeps running (6 -> 18 lines)",
+      "outcome": "pass",
+      "finished": "2026-12-01T20:30:14Z",
+      "duration_s": 19.8
+    },
+    {
+      "id": "fileoffset",
+      "name": "no oops on almanode1",
+      "outcome": "pass",
+      "finished": "2026-12-01T20:30:15Z",
+      "duration_s": 0.8
+    },
+    {
+      "id": "fileoffset",
+      "name": "no oops on almanode2",
+      "outcome": "pass",
+      "finished": "2026-12-01T20:30:15Z",
+      "duration_s": 0.3
+    }
+  ]
+}
