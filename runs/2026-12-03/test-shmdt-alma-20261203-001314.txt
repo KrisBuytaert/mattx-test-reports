@@ -1,0 +1,20 @@
+==============================
+mattx commit: 5f40e7e58be1b6faf4a8e42781884df2b9c6bbb3
+mattx source: brainmatt/mattx@2.0-dev
+almanode1 kernel: 6.12.0-211.65.1.el10_2.x86_64
+almanode1 glibc: 2.39 glibc-2.39-142.el10_2.alma.1.x86_64 
+almanode2 kernel: 6.12.0-211.65.1.el10_2.x86_64
+mattx module on almanode1: loaded 82E14EFA56D0A2D5D0B4FF8 = built 82E14EFA56D0A2D5D0B4FF8 (OK)
+mattx module on almanode2: loaded 82E14EFA56D0A2D5D0B4FF8 = built 82E14EFA56D0A2D5D0B4FF8 (OK)
+==============================
+=== shmdt() of an ordinary process on alma nodes (mattx#84) ===
+[FAIL] shmdt on almanode1 (touch/delay 1 0): touch=1 delay=0 shmdt=-1 errno=22 (Invalid argument) (mattx#84)
+[FAIL] shmdt on almanode1 (touch/delay 0 0): touch=0 delay=0 shmdt=-1 errno=22 (Invalid argument) (mattx#84)
+[FAIL] shmdt on almanode1 (touch/delay 1 3): touch=1 delay=3 shmdt=-1 errno=22 (Invalid argument) (mattx#84)
+[FAIL] shmdt on almanode2 (touch/delay 1 0): touch=1 delay=0 shmdt=-1 errno=22 (Invalid argument) (mattx#84)
+[FAIL] shmdt on almanode2 (touch/delay 0 0): touch=0 delay=0 shmdt=-1 errno=22 (Invalid argument) (mattx#84)
+[FAIL] shmdt on almanode2 (touch/delay 1 3): touch=1 delay=3 shmdt=-1 errno=22 (Invalid argument) (mattx#84)
+
+==============================
+Shmdt Results: 0 passed, 6 failed
+==============================
