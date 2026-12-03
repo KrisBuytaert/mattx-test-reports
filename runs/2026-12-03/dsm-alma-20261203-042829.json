@@ -1,0 +1,118 @@
+{
+  "schema": "mattx-test-run/1",
+  "id": "dsm-alma-20261203-042829",
+  "suite": "dsm",
+  "distro": "alma",
+  "report": "dsm-alma-20261203-042829.txt",
+  "started": "2026-12-03T03:28:29Z",
+  "finished": "2026-12-03T03:34:16Z",
+  "duration_s": 347.9,
+  "outcome": "pass",
+  "completed": true,
+  "node_unreachable_lines": 0,
+  "counts": {
+    "total": 11,
+    "passed": 11,
+    "failed": 0
+  },
+  "mattx": {
+    "commit": "a3102593094889ba933e4d7f0d482eaf39468b38",
+    "source": "brainmatt/mattx@2.0-dev",
+    "branch": "2.0-dev"
+  },
+  "environment": {
+    "kernel": "6.12.0-211.65.1.el10_2.x86_64",
+    "kernels": {
+      "almanode1": "6.12.0-211.65.1.el10_2.x86_64",
+      "almanode2": "6.12.0-211.65.1.el10_2.x86_64"
+    },
+    "glibc": {
+      "almanode1": "2.39"
+    }
+  },
+  "ci": {
+    "run_url": "https://forgejo.lab.kribu.be/vox/mattx-testsuite/actions/runs/391",
+    "run_id": "601",
+    "run_number": "391",
+    "workflow": "mattx-ci"
+  },
+  "cases": [
+    {
+      "id": "dsm-1",
+      "name": "baseline produced 100 continuous, self-consistent loops with no migration",
+      "outcome": "pass",
+      "finished": "2026-12-03T03:30:24Z",
+      "duration_s": 115.8
+    },
+    {
+      "id": "dsm-1",
+      "name": "baseline shared-memory segment removed cleanly",
+      "outcome": "pass",
+      "finished": "2026-12-03T03:30:25Z",
+      "duration_s": 0.5
+    },
+    {
+      "id": "dsm-2",
+      "name": "all 100 loops continuous and self-consistent across migration",
+      "outcome": "pass",
+      "finished": "2026-12-03T03:32:20Z",
+      "duration_s": 115.0
+    },
+    {
+      "id": "dsm-2",
+      "name": "shared-memory segment removed cleanly after migration (shmid still valid post-move)",
+      "outcome": "pass",
+      "finished": "2026-12-03T03:32:20Z",
+      "duration_s": 0.2
+    },
+    {
+      "id": "dsm-3",
+      "name": "shmget() succeeded post-migration (shmget wormhole hook engaged)",
+      "outcome": "pass",
+      "finished": "2026-12-03T03:34:14Z",
+      "duration_s": 114.3
+    },
+    {
+      "id": "dsm-3",
+      "name": "shmat() succeeded post-migration (shmat wormhole hook engaged)",
+      "outcome": "pass",
+      "finished": "2026-12-03T03:34:14Z",
+      "duration_s": 0.2
+    },
+    {
+      "id": "dsm-3",
+      "name": "all 100 loops continuous and self-consistent, entirely as a Surrogate",
+      "outcome": "pass",
+      "finished": "2026-12-03T03:34:15Z",
+      "duration_s": 0.2
+    },
+    {
+      "id": "dsm-3",
+      "name": "shmdt() succeeded post-migration (shmdt wormhole hook engaged)",
+      "outcome": "pass",
+      "finished": "2026-12-03T03:34:15Z",
+      "duration_s": 0.2
+    },
+    {
+      "id": "dsm-3",
+      "name": "shmctl(IPC_RMID) succeeded post-migration (shmctl wormhole hook engaged)",
+      "outcome": "pass",
+      "finished": "2026-12-03T03:34:15Z",
+      "duration_s": 0.2
+    },
+    {
+      "id": "dsm-2-3-no-kernel-oops-on-almanode1",
+      "name": "dsm-2/3: no kernel oops on almanode1",
+      "outcome": "pass",
+      "finished": "2026-12-03T03:34:16Z",
+      "duration_s": 1.0
+    },
+    {
+      "id": "dsm-2-3-no-kernel-oops-on-almanode2",
+      "name": "dsm-2/3: no kernel oops on almanode2",
+      "outcome": "pass",
+      "finished": "2026-12-03T03:34:16Z",
+      "duration_s": 0.3
+    }
+  ]
+}
