@@ -1,0 +1,62 @@
+{
+  "schema": "mattx-test-run/1",
+  "id": "test-stale-link-fed-20261206-040029",
+  "suite": "test-stale-link",
+  "distro": "fed",
+  "report": "test-stale-link-fed-20261206-040029.txt",
+  "started": "2026-12-06T03:00:29Z",
+  "finished": "2026-12-06T03:00:45Z",
+  "duration_s": 16.4,
+  "outcome": "pass",
+  "completed": true,
+  "node_unreachable_lines": 0,
+  "counts": {
+    "total": 3,
+    "passed": 3,
+    "failed": 0
+  },
+  "mattx": {
+    "commit": "089171ad9d0c5c1eca81e2a9f8f090c7c7841fb9",
+    "source": "brainmatt/mattx@2.0-dev",
+    "branch": "2.0-dev"
+  },
+  "environment": {
+    "kernel": "7.2.11-200.fc44.x86_64",
+    "kernels": {
+      "fednode1": "7.2.11-200.fc44.x86_64",
+      "fednode2": "7.2.11-200.fc44.x86_64"
+    },
+    "glibc": {
+      "fednode1": "2.43"
+    }
+  },
+  "ci": {
+    "run_url": "https://forgejo.lab.kribu.be/vox/mattx-testsuite/actions/runs/401",
+    "run_id": "611",
+    "run_number": "401",
+    "workflow": "mattx-ci-other-distros"
+  },
+  "cases": [
+    {
+      "id": "test5",
+      "name": "migtest migrated normally to fednode2 (stale-link condition not present this run)",
+      "outcome": "pass",
+      "finished": "2026-12-06T03:00:44Z",
+      "duration_s": 15.6
+    },
+    {
+      "id": "test5",
+      "name": "no oops on fednode1",
+      "outcome": "pass",
+      "finished": "2026-12-06T03:00:45Z",
+      "duration_s": 0.6
+    },
+    {
+      "id": "test5",
+      "name": "no oops on fednode2",
+      "outcome": "pass",
+      "finished": "2026-12-06T03:00:45Z",
+      "duration_s": 0.2
+    }
+  ]
+}

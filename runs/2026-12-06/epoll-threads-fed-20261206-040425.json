@@ -1,0 +1,76 @@
+{
+  "schema": "mattx-test-run/1",
+  "id": "epoll-threads-fed-20261206-040425",
+  "suite": "epoll-threads",
+  "distro": "fed",
+  "report": "epoll-threads-fed-20261206-040425.txt",
+  "started": "2026-12-06T03:04:25Z",
+  "finished": "2026-12-06T03:05:08Z",
+  "duration_s": 43.4,
+  "outcome": "pass",
+  "completed": true,
+  "node_unreachable_lines": 0,
+  "counts": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0
+  },
+  "mattx": {
+    "commit": "089171ad9d0c5c1eca81e2a9f8f090c7c7841fb9",
+    "source": "brainmatt/mattx@2.0-dev",
+    "branch": "2.0-dev"
+  },
+  "environment": {
+    "kernel": "7.2.11-200.fc44.x86_64",
+    "kernels": {
+      "fednode1": "7.2.11-200.fc44.x86_64",
+      "fednode2": "7.2.11-200.fc44.x86_64"
+    },
+    "glibc": {
+      "fednode1": "2.43"
+    }
+  },
+  "ci": {
+    "run_url": "https://forgejo.lab.kribu.be/vox/mattx-testsuite/actions/runs/401",
+    "run_id": "611",
+    "run_number": "401",
+    "workflow": "mattx-ci-other-distros"
+  },
+  "cases": [
+    {
+      "id": "epoll-1",
+      "name": "3 events on fednode1 before the migration",
+      "outcome": "pass",
+      "finished": "2026-12-06T03:04:33Z",
+      "duration_s": 8.5
+    },
+    {
+      "id": "epoll-2",
+      "name": "the process keeps producing events on fednode2 (10 -> 20)",
+      "outcome": "pass",
+      "finished": "2026-12-06T03:04:49Z",
+      "duration_s": 16.0
+    },
+    {
+      "id": "epoll-3",
+      "name": "still producing events after the recall home (28 -> 38)",
+      "outcome": "pass",
+      "finished": "2026-12-06T03:05:07Z",
+      "duration_s": 17.9
+    },
+    {
+      "id": "epoll",
+      "name": "no kernel oops on fednode1",
+      "outcome": "pass",
+      "finished": "2026-12-06T03:05:08Z",
+      "duration_s": 0.8
+    },
+    {
+      "id": "epoll",
+      "name": "no kernel oops on fednode2",
+      "outcome": "pass",
+      "finished": "2026-12-06T03:05:08Z",
+      "duration_s": 0.2
+    }
+  ]
+}

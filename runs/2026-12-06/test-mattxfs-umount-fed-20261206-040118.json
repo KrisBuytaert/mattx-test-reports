@@ -1,0 +1,145 @@
+{
+  "schema": "mattx-test-run/1",
+  "id": "test-mattxfs-umount-fed-20261206-040118",
+  "suite": "test-mattxfs-umount",
+  "distro": "fed",
+  "report": "test-mattxfs-umount-fed-20261206-040118.txt",
+  "started": "2026-12-06T03:01:18Z",
+  "finished": "2026-12-06T03:01:25Z",
+  "duration_s": 7.5,
+  "outcome": "pass",
+  "completed": true,
+  "node_unreachable_lines": 0,
+  "counts": {
+    "total": 15,
+    "passed": 15,
+    "failed": 0
+  },
+  "mattx": {
+    "commit": "089171ad9d0c5c1eca81e2a9f8f090c7c7841fb9",
+    "source": "brainmatt/mattx@2.0-dev",
+    "branch": "2.0-dev"
+  },
+  "environment": {
+    "kernel": "7.2.11-200.fc44.x86_64",
+    "kernels": {
+      "fednode1": "7.2.11-200.fc44.x86_64"
+    },
+    "glibc": {
+      "fednode1": "2.43"
+    }
+  },
+  "ci": {
+    "run_url": "https://forgejo.lab.kribu.be/vox/mattx-testsuite/actions/runs/401",
+    "run_id": "611",
+    "run_number": "401",
+    "workflow": "mattx-ci-other-distros"
+  },
+  "cases": [
+    {
+      "id": "umount-1",
+      "name": "looked up 358 directory entries below /mattxfs",
+      "outcome": "pass",
+      "finished": "2026-12-06T03:01:20Z",
+      "duration_s": 2.9
+    },
+    {
+      "id": "umount-1",
+      "name": "umount /mattxfs returned",
+      "outcome": "pass",
+      "finished": "2026-12-06T03:01:21Z",
+      "duration_s": 0.2
+    },
+    {
+      "id": "umount-1",
+      "name": "fednode1 did not reboot",
+      "outcome": "pass",
+      "finished": "2026-12-06T03:01:21Z",
+      "duration_s": 0.2
+    },
+    {
+      "id": "umount-1",
+      "name": "no 'Busy inodes'/oops/BUG in dmesg on fednode1",
+      "outcome": "pass",
+      "finished": "2026-12-06T03:01:21Z",
+      "duration_s": 0.2
+    },
+    {
+      "id": "umount-1",
+      "name": "/mattxfs mounted again",
+      "outcome": "pass",
+      "finished": "2026-12-06T03:01:21Z",
+      "duration_s": 0.4
+    },
+    {
+      "id": "umount-2",
+      "name": "looked up 358 directory entries below /mattxfs",
+      "outcome": "pass",
+      "finished": "2026-12-06T03:01:22Z",
+      "duration_s": 0.8
+    },
+    {
+      "id": "umount-2",
+      "name": "umount /mattxfs returned",
+      "outcome": "pass",
+      "finished": "2026-12-06T03:01:22Z",
+      "duration_s": 0.2
+    },
+    {
+      "id": "umount-2",
+      "name": "fednode1 did not reboot",
+      "outcome": "pass",
+      "finished": "2026-12-06T03:01:23Z",
+      "duration_s": 0.2
+    },
+    {
+      "id": "umount-2",
+      "name": "no 'Busy inodes'/oops/BUG in dmesg on fednode1",
+      "outcome": "pass",
+      "finished": "2026-12-06T03:01:23Z",
+      "duration_s": 0.2
+    },
+    {
+      "id": "umount-2",
+      "name": "/mattxfs mounted again",
+      "outcome": "pass",
+      "finished": "2026-12-06T03:01:23Z",
+      "duration_s": 0.4
+    },
+    {
+      "id": "umount-3",
+      "name": "looked up 358 directory entries below /mattxfs",
+      "outcome": "pass",
+      "finished": "2026-12-06T03:01:24Z",
+      "duration_s": 0.8
+    },
+    {
+      "id": "umount-3",
+      "name": "umount /mattxfs returned",
+      "outcome": "pass",
+      "finished": "2026-12-06T03:01:24Z",
+      "duration_s": 0.2
+    },
+    {
+      "id": "umount-3",
+      "name": "fednode1 did not reboot",
+      "outcome": "pass",
+      "finished": "2026-12-06T03:01:24Z",
+      "duration_s": 0.2
+    },
+    {
+      "id": "umount-3",
+      "name": "no 'Busy inodes'/oops/BUG in dmesg on fednode1",
+      "outcome": "pass",
+      "finished": "2026-12-06T03:01:25Z",
+      "duration_s": 0.2
+    },
+    {
+      "id": "umount-3",
+      "name": "/mattxfs mounted again",
+      "outcome": "pass",
+      "finished": "2026-12-06T03:01:25Z",
+      "duration_s": 0.4
+    }
+  ]
+}
