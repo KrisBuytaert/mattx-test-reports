@@ -1,0 +1,406 @@
+==============================
+mattx commit: 089171ad9d0c5c1eca81e2a9f8f090c7c7841fb9
+mattx source: brainmatt/mattx@2.0-dev
+almanode1 kernel: 6.12.0-211.65.1.el10_2.x86_64
+almanode1 glibc: 2.39 glibc-2.39-142.el10_2.alma.1.x86_64 
+almanode2 kernel: 6.12.0-211.65.1.el10_2.x86_64
+mattx module on almanode1: loaded 0AF1C29175649C233357F27 = built 0AF1C29175649C233357F27 (OK)
+mattx module on almanode2: loaded 0AF1C29175649C233357F27 = built 0AF1C29175649C233357F27 (OK)
+==============================
+=== dsmtest (SysV shared memory) tests on alma cluster ===
+
+=== Test 1: dsmtest completes cleanly with no migration ===
+  Waiting up to 130s for baseline completion (10s countdown + 100 x 1s loops)...
+[PASS] dsm-1: baseline produced 100 continuous, self-consistent loops with no migration
+[PASS] dsm-1: baseline shared-memory segment removed cleanly
+
+=== Test 2: migrate dsmtest worker mid-loop, verify DSM survives ===
+  Loops completed before migration: 0 (last: )
+
+  --- ps snapshot: baseline, before migration (pattern: 'dsmtest') ---
+  mattx@almanode1 (x.x.x.x)$ ps -eo pid,ppid,user,stat,%cpu,etime,cmd --no-headers | grep -iE -- 'dsmtest' | grep -v grep
+        14583       1 mattx    S     0.0       00:15 dsmtest
+        14584   14583 mattx    S     0.0       00:15 dsmtest
+  mattx@almanode2 (x.x.x.x)$ ps -eo pid,ppid,user,stat,%cpu,etime,cmd --no-headers | grep -iE -- 'dsmtest' | grep -v grep
+      (no process matching 'dsmtest' on almanode2)
+
+  ─────────────────────────────────────────────────────
+  Starting migration of dsmtest [PID 14584]
+    from : almanode1 (x.x.x.x)
+    to   : almanode2   (x.x.x.x)  [node ID 378]
+    tool : raw /proc/mattx/admin   (run on almanode1)
+  ─────────────────────────────────────────────────────
+  Waiting up to 130s more for completion on whichever node it lands on...
+
+  --- ps snapshot: after migration, wait ended (pattern: 'dsmtest') ---
+  mattx@almanode1 (x.x.x.x)$ ps -eo pid,ppid,user,stat,%cpu,etime,cmd --no-headers | grep -iE -- 'dsmtest' | grep -v grep
+      (no process matching 'dsmtest' on almanode1)
+  mattx@almanode2 (x.x.x.x)$ ps -eo pid,ppid,user,stat,%cpu,etime,cmd --no-headers | grep -iE -- 'dsmtest' | grep -v grep
+      (no process matching 'dsmtest' on almanode2)
+  mattx@almanode1 (x.x.x.x) dmesg — migration (almanode1 -> almanode2):
+      [  452.373851] MattX:[MIGRATE] -> VMA 20 finished. Sent 11 pages.
+      [  452.375476] MattX:[MIGRATE] Processing VMA 22/24: 0x7fd01093a000 - 0x7fd01093c000 (Size: 8192 bytes, ~2 pages, Flags: 0x8100071)
+      [  452.377117] MattX:[MIGRATE] -> VMA 21: Entering page extraction loop...
+      [  452.378273] MattX:[MIGRATE] -> VMA 21: Sending page 0/2 (Offset: 0x0, Payload: 4112 bytes)...
+      [  452.380122] MattX:[MIGRATE] -> VMA 21 finished. Sent 2 pages.
+      [  452.381692] MattX:[MIGRATE] Processing VMA 23/24: 0x7fd01093c000 - 0x7fd01093e000 (Size: 8192 bytes, ~2 pages, Flags: 0x8100073)
+      [  452.383412] MattX:[MIGRATE] -> VMA 22: Entering page extraction loop...
+      [  452.384652] MattX:[MIGRATE] -> VMA 22: Sending page 0/2 (Offset: 0x0, Payload: 4112 bytes)...
+      [  452.386548] MattX:[MIGRATE] -> VMA 22 finished. Sent 2 pages.
+      [  452.388084] MattX:[MIGRATE] Processing VMA 24/24: 0x7ffde8af0000 - 0x7ffde8b11000 (Size: 135168 bytes, ~33 pages, Flags: 0x100173)
+      [  452.389737] MattX:[MIGRATE] -> VMA 23: Entering page extraction loop...
+      [  452.390865] MattX:[MIGRATE] -> VMA 23: Sending page 0/33 (Offset: 0x0, Payload: 4112 bytes)...
+      [  452.392830] MattX:[MIGRATE] -> VMA 23 finished. Sent 33 pages.
+      [  452.394333] MattX:[MIGRATE] Pipeline stats: 613 total, 607 sent, 6 skipped, 0 net errors
+      [  452.396807] MattX:[MIGRATE] =====================================================
+      [  452.397962] MattX:[MIGRATE] Data pipeline complete. Sending DONE signal.
+      [  452.399360] MattX:[REGISTRY] PID 14584 registered as Exported to Node 378.
+      [  545.809998] MattX: [FUNERAL] Received exit notice for Deputy PID 14584 from Node 378 (wait status 0x0)
+      [  545.812583] MattX: [FUNERAL] Deputy PID 14584 was woken for its native funeral
+      [  545.812618] MattX:[FUNERAL] Deputy TID 14584 dies natively with wait status 0x0
+  mattx@almanode2 (x.x.x.x) dmesg — migration (almanode1 -> almanode2):
+      [  249.115028] MattX:[MIGRATE] Processing VMA 45/45: 0x7ffd62fe8000 - 0x7ffd63009000 (Size: 135168 bytes, ~33 pages, Flags: 0x100173)
+      [  249.116481] MattX:[MIGRATE] -> VMA 44: Entering page extraction loop...
+      [  249.117432] MattX:[MIGRATE] -> VMA 44: Sending page 0/33 (Offset: 0x0, Payload: 4112 bytes)...
+      [  249.119089] MattX:[MIGRATE] -> VMA 44 finished. Sent 33 pages.
+      [  249.120199] MattX:[MIGRATE] Pipeline stats: 5522 total, 5522 sent, 0 skipped, 0 net errors
+      [  249.121297] MattX:[MIGRATE] =====================================================
+      [  249.122320] MattX:[MIGRATE] Return pipeline complete. Sending RETURN_DONE signal.
+      [  249.123353] MattX:[RECALL] Executing local Surrogate PID 5774...
+      [  249.124932] MattX:[FUNERAL] Surrogate TGID 5774 leaves with wait status 0x9 (recorded, ringing the bell)
+      [  431.113305] MattX:[IMPORT] Received Blueprint for PID 14584. Saving to pending...
+      [  431.118605] MattX:[DRAIN] Injected Task Work into PID 7846. Waiting for stable state...
+      [  431.131094] MattX:[DRAIN] PID 7846 is now stable and frozen at the user-space boundary!
+      [  431.309741] MattX:[IMPORT] All memory transferred! Total pages injected: 607
+      [  431.310877] MattX:[IMPORT] Commencing full brain transplant on PID 7846...
+      [  431.314119] MattX:[IMPORT] FPU restore TID 7846 (remote TID 14584): 968 bytes, last_cpu was 0, task_cpu is 0 -> register reload forced
+      [  431.317322] MattX:[IMPORT] Successfully injected 3 Fake FDs (0 of them opened natively, the rest proxies)!
+      [  431.321222] MattX:[IMPORT] Registered clock-offset fixup for PID 7846: -20844429696 ns (1 threads)
+      [  431.322812] MattX:[IMPORT] Armed DSM Tripwire at 0x7fd0108fc000 (ID: 4, Size: 4096)
+      [  431.324998] MattX:[IMPORT] IT'S ALIVE! Waking 1 threads in Gang PID 7846
+      [  524.705801] MattX:[FUNERAL] Surrogate TGID 7846 leaves with wait status 0x0 (recorded, ringing the bell)
+[PASS] dsm-2: all 100 loops continuous and self-consistent across migration
+[PASS] dsm-2: shared-memory segment removed cleanly after migration (shmid still valid post-move)
+  Full log:
+    [PID 14584] dsmtest worker started.
+    [PID 14584] Waiting 10 seconds for Funny Matt to migrate me...
+    [PID 14584] T-minus 10 seconds...
+    [PID 14584] T-minus 9 seconds...
+    [PID 14584] T-minus 8 seconds...
+    [PID 14584] T-minus 7 seconds...
+    [PID 14584] T-minus 6 seconds...
+    [PID 14584] T-minus 5 seconds...
+    [PID 14584] T-minus 4 seconds...
+    [PID 14584] T-minus 3 seconds...
+    [PID 14584] T-minus 2 seconds...
+    [PID 14584] T-minus 1 seconds...
+    [PID 14584] Waking up! Creating Shared Memory Segment...
+    [PID 14584] shmget successful! SHMID: 4
+    [PID 14584] shmat successful! Attached at virtual address: 0x7fd0108fc000
+    [PID 14584] Starting 100 Read/Write loops...
+    [PID 14584] Loop 0 - Read from SHM: '0 MattX DSM Magic! Loop 0'
+    [PID 14584] Loop 1 - Read from SHM: '1 MattX DSM Magic! Loop 1'
+    [PID 14584] Loop 2 - Read from SHM: '2 MattX DSM Magic! Loop 2'
+    [PID 14584] Loop 3 - Read from SHM: '3 MattX DSM Magic! Loop 3'
+    [PID 14584] Loop 4 - Read from SHM: '4 MattX DSM Magic! Loop 4'
+    [PID 14584] Loop 5 - Read from SHM: '5 MattX DSM Magic! Loop 5'
+    [PID 14584] Loop 6 - Read from SHM: '6 MattX DSM Magic! Loop 6'
+    [PID 14584] Loop 7 - Read from SHM: '7 MattX DSM Magic! Loop 7'
+    [PID 14584] Loop 8 - Read from SHM: '8 MattX DSM Magic! Loop 8'
+    [PID 14584] Loop 9 - Read from SHM: '9 MattX DSM Magic! Loop 9'
+    [PID 14584] Loop 10 - Read from SHM: '10 MattX DSM Magic! Loop 10'
+    [PID 14584] Loop 11 - Read from SHM: '11 MattX DSM Magic! Loop 11'
+    [PID 14584] Loop 12 - Read from SHM: '12 MattX DSM Magic! Loop 12'
+    [PID 14584] Loop 13 - Read from SHM: '13 MattX DSM Magic! Loop 13'
+    [PID 14584] Loop 14 - Read from SHM: '14 MattX DSM Magic! Loop 14'
+    [PID 14584] Loop 15 - Read from SHM: '15 MattX DSM Magic! Loop 15'
+    [PID 14584] Loop 16 - Read from SHM: '16 MattX DSM Magic! Loop 16'
+    [PID 14584] Loop 17 - Read from SHM: '17 MattX DSM Magic! Loop 17'
+    [PID 14584] Loop 18 - Read from SHM: '18 MattX DSM Magic! Loop 18'
+    [PID 14584] Loop 19 - Read from SHM: '19 MattX DSM Magic! Loop 19'
+    [PID 14584] Loop 20 - Read from SHM: '20 MattX DSM Magic! Loop 20'
+    [PID 14584] Loop 21 - Read from SHM: '21 MattX DSM Magic! Loop 21'
+    [PID 14584] Loop 22 - Read from SHM: '22 MattX DSM Magic! Loop 22'
+    [PID 14584] Loop 23 - Read from SHM: '23 MattX DSM Magic! Loop 23'
+    [PID 14584] Loop 24 - Read from SHM: '24 MattX DSM Magic! Loop 24'
+    [PID 14584] Loop 25 - Read from SHM: '25 MattX DSM Magic! Loop 25'
+    [PID 14584] Loop 26 - Read from SHM: '26 MattX DSM Magic! Loop 26'
+    [PID 14584] Loop 27 - Read from SHM: '27 MattX DSM Magic! Loop 27'
+    [PID 14584] Loop 28 - Read from SHM: '28 MattX DSM Magic! Loop 28'
+    [PID 14584] Loop 29 - Read from SHM: '29 MattX DSM Magic! Loop 29'
+    [PID 14584] Loop 30 - Read from SHM: '30 MattX DSM Magic! Loop 30'
+    [PID 14584] Loop 31 - Read from SHM: '31 MattX DSM Magic! Loop 31'
+    [PID 14584] Loop 32 - Read from SHM: '32 MattX DSM Magic! Loop 32'
+    [PID 14584] Loop 33 - Read from SHM: '33 MattX DSM Magic! Loop 33'
+    [PID 14584] Loop 34 - Read from SHM: '34 MattX DSM Magic! Loop 34'
+    [PID 14584] Loop 35 - Read from SHM: '35 MattX DSM Magic! Loop 35'
+    [PID 14584] Loop 36 - Read from SHM: '36 MattX DSM Magic! Loop 36'
+    [PID 14584] Loop 37 - Read from SHM: '37 MattX DSM Magic! Loop 37'
+    [PID 14584] Loop 38 - Read from SHM: '38 MattX DSM Magic! Loop 38'
+    [PID 14584] Loop 39 - Read from SHM: '39 MattX DSM Magic! Loop 39'
+    [PID 14584] Loop 40 - Read from SHM: '40 MattX DSM Magic! Loop 40'
+    [PID 14584] Loop 41 - Read from SHM: '41 MattX DSM Magic! Loop 41'
+    [PID 14584] Loop 42 - Read from SHM: '42 MattX DSM Magic! Loop 42'
+    [PID 14584] Loop 43 - Read from SHM: '43 MattX DSM Magic! Loop 43'
+    [PID 14584] Loop 44 - Read from SHM: '44 MattX DSM Magic! Loop 44'
+    [PID 14584] Loop 45 - Read from SHM: '45 MattX DSM Magic! Loop 45'
+    [PID 14584] Loop 46 - Read from SHM: '46 MattX DSM Magic! Loop 46'
+    [PID 14584] Loop 47 - Read from SHM: '47 MattX DSM Magic! Loop 47'
+    [PID 14584] Loop 48 - Read from SHM: '48 MattX DSM Magic! Loop 48'
+    [PID 14584] Loop 49 - Read from SHM: '49 MattX DSM Magic! Loop 49'
+    [PID 14584] Loop 50 - Read from SHM: '50 MattX DSM Magic! Loop 50'
+    [PID 14584] Loop 51 - Read from SHM: '51 MattX DSM Magic! Loop shmdt failed: Invalid argument
+    51'
+    [PID 14584] Loop 52 - Read from SHM: '52 MattX DSM Magic! Loop 52'
+    [PID 14584] Loop 53 - Read from SHM: '53 MattX DSM Magic! Loop 53'
+    [PID 14584] Loop 54 - Read from SHM: '54 MattX DSM Magic! Loop 54'
+    [PID 14584] Loop 55 - Read from SHM: '55 MattX DSM Magic! Loop 55'
+    [PID 14584] Loop 56 - Read from SHM: '56 MattX DSM Magic! Loop 56'
+    [PID 14584] Loop 57 - Read from SHM: '57 MattX DSM Magic! Loop 57'
+    [PID 14584] Loop 58 - Read from SHM: '58 MattX DSM Magic! Loop 58'
+    [PID 14584] Loop 59 - Read from SHM: '59 MattX DSM Magic! Loop 59'
+    [PID 14584] Loop 60 - Read from SHM: '60 MattX DSM Magic! Loop 60'
+    [PID 14584] Loop 61 - Read from SHM: '61 MattX DSM Magic! Loop 61'
+    [PID 14584] Loop 62 - Read from SHM: '62 MattX DSM Magic! Loop 62'
+    [PID 14584] Loop 63 - Read from SHM: '63 MattX DSM Magic! Loop 63'
+    [PID 14584] Loop 64 - Read from SHM: '64 MattX DSM Magic! Loop 64'
+    [PID 14584] Loop 65 - Read from SHM: '65 MattX DSM Magic! Loop 65'
+    [PID 14584] Loop 66 - Read from SHM: '66 MattX DSM Magic! Loop 66'
+    [PID 14584] Loop 67 - Read from SHM: '67 MattX DSM Magic! Loop 67'
+    [PID 14584] Loop 68 - Read from SHM: '68 MattX DSM Magic! Loop 68'
+    [PID 14584] Loop 69 - Read from SHM: '69 MattX DSM Magic! Loop 69'
+    [PID 14584] Loop 70 - Read from SHM: '70 MattX DSM Magic! Loop 70'
+    [PID 14584] Loop 71 - Read from SHM: '71 MattX DSM Magic! Loop 71'
+    [PID 14584] Loop 72 - Read from SHM: '72 MattX DSM Magic! Loop 72'
+    [PID 14584] Loop 73 - Read from SHM: '73 MattX DSM Magic! Loop 73'
+    [PID 14584] Loop 74 - Read from SHM: '74 MattX DSM Magic! Loop 74'
+    [PID 14584] Loop 75 - Read from SHM: '75 MattX DSM Magic! Loop 75'
+    [PID 14584] Loop 76 - Read from SHM: '76 MattX DSM Magic! Loop 76'
+    [PID 14584] Loop 77 - Read from SHM: '77 MattX DSM Magic! Loop 77'
+    [PID 14584] Loop 78 - Read from SHM: '78 MattX DSM Magic! Loop 78'
+    [PID 14584] Loop 79 - Read from SHM: '79 MattX DSM Magic! Loop 79'
+    [PID 14584] Loop 80 - Read from SHM: '80 MattX DSM Magic! Loop 80'
+    [PID 14584] Loop 81 - Read from SHM: '81 MattX DSM Magic! Loop 81'
+    [PID 14584] Loop 82 - Read from SHM: '82 MattX DSM Magic! Loop 82'
+    [PID 14584] Loop 83 - Read from SHM: '83 MattX DSM Magic! Loop 83'
+    [PID 14584] Loop 84 - Read from SHM: '84 MattX DSM Magic! Loop 84'
+    [PID 14584] Loop 85 - Read from SHM: '85 MattX DSM Magic! Loop 85'
+    [PID 14584] Loop 86 - Read from SHM: '86 MattX DSM Magic! Loop 86'
+    [PID 14584] Loop 87 - Read from SHM: '87 MattX DSM Magic! Loop 87'
+    [PID 14584] Loop 88 - Read from SHM: '88 MattX DSM Magic! Loop 88'
+    [PID 14584] Loop 89 - Read from SHM: '89 MattX DSM Magic! Loop 89'
+    [PID 14584] Loop 90 - Read from SHM: '90 MattX DSM Magic! Loop 90'
+    [PID 14584] Loop 91 - Read from SHM: '91 MattX DSM Magic! Loop 91'
+    [PID 14584] Loop 92 - Read from SHM: '92 MattX DSM Magic! Loop 92'
+    [PID 14584] Loop 93 - Read from SHM: '93 MattX DSM Magic! Loop 93'
+    [PID 14584] Loop 94 - Read from SHM: '94 MattX DSM Magic! Loop 94'
+    [PID 14584] Loop 95 - Read from SHM: '95 MattX DSM Magic! Loop 95'
+    [PID 14584] Loop 96 - Read from SHM: '96 MattX DSM Magic! Loop 96'
+    [PID 14584] Loop 97 - Read from SHM: '97 MattX DSM Magic! Loop 97'
+    [PID 14584] Loop 98 - Read from SHM: '98 MattX DSM Magic! Loop 98'
+    [PID 14584] Loop 99 - Read from SHM: '99 MattX DSM Magic! Loop 99'
+    [PID 14584] Loops complete. Detaching memory...
+    [PID 14584] Removing Shared Memory Segment...
+    [PID 14584] dsmtest finished cleanly. Goodbye!
+    ==================================================
+    dsmtest: Spawned child worker with PID 14584.
+    dsmtest: Parent exiting to detach from terminal.
+    ==================================================
+    [Manager] Waiting for worker. Press Ctrl-C to terminate the cluster job.
+    [Manager] Worker finished. Exiting.
+
+=== Test 3: migrate dsmtest worker BEFORE any SHM syscall (shmget/shmat wormhole) ===
+  Confirmed: worker still in its startup countdown, no SHM syscalls made yet.
+
+  ─────────────────────────────────────────────────────
+  Starting migration of dsmtest [PID 19645]
+    from : almanode1 (x.x.x.x)
+    to   : almanode2   (x.x.x.x)  [node ID 378]
+    tool : raw /proc/mattx/admin   (run on almanode1)
+  ─────────────────────────────────────────────────────
+  Waiting up to 130s for completion on whichever node it lands on...
+
+  --- ps snapshot: test 3, after wait ended (pattern: 'dsmtest') ---
+  mattx@almanode1 (x.x.x.x)$ ps -eo pid,ppid,user,stat,%cpu,etime,cmd --no-headers | grep -iE -- 'dsmtest' | grep -v grep
+      (no process matching 'dsmtest' on almanode1)
+  mattx@almanode2 (x.x.x.x)$ ps -eo pid,ppid,user,stat,%cpu,etime,cmd --no-headers | grep -iE -- 'dsmtest' | grep -v grep
+      (no process matching 'dsmtest' on almanode2)
+  mattx@almanode1 (x.x.x.x) dmesg — test 3 migration (almanode1 -> almanode2):
+      [  642.069128] MattX:[RECALL] Carving missing memory hole: 0x7ff75a0fc000 (Size: 16384)
+      [  642.070357] MattX:[RECALL] Carving missing memory hole: 0x7ff75a100000 (Size: 8192)
+      [  642.071555] MattX:[RECALL] Carving missing memory hole: 0x7ff75a102000 (Size: 8192)
+      [  642.072746] MattX:[RECALL] Carving missing memory hole: 0x7ff75a104000 (Size: 4096)
+      [  642.074979] MattX:[RECALL] Carving missing memory hole: 0x7ff75a105000 (Size: 159744)
+      [  642.076568] MattX:[RECALL] Carving missing memory hole: 0x7ff75a12c000 (Size: 45056)
+      [  642.078103] MattX:[RECALL] Carving missing memory hole: 0x7ff75a137000 (Size: 8192)
+      [  642.079621] MattX:[RECALL] Carving missing memory hole: 0x7ff75a139000 (Size: 8192)
+      [  642.081112] MattX:[RECALL] Carving missing memory hole: 0x7fff3b8f3000 (Size: 135168)
+      [  642.082634] MattX: [RECALL] Sending READY_FOR_DATA signal to Node 378...
+      [  642.725283] MattX:[IMPORT] Return memory transferred successfully! Pages: 33157
+      [  642.726162] MattX:[RECALL] Deputy PID 22987 is stopped (waited 0 ms), injecting its registers
+      [  642.728793] MattX:[RECALL] Inject TID 22987 <- remote TID 8710: RIP 0x7f05d18842c4 RSP 0x7ffc4c2dbf00 RAX 0x1b52 ORIG_AX 0xffffffffffffffff FLAGS 0x202
+      [  642.730240] MattX:[RECALL] FPU restore TID 22987 (remote TID 8710): 968 bytes, last_cpu was 0, task_cpu is 0 -> register reload forced
+      [  642.732820] MattX:[IMPORT] Deputy Brain Restored. New Mother RIP: 0x7f05d18842c4
+      [  642.734966] MattX:[IMPORT] Registered RETURN clock-offset fixup for PID 22987: 22029196344 ns (1 threads)
+      [  642.736440] MattX:[IMPORT] Welcome home! Waking Gang Deputy PID 22987
+      [  662.080893] MattX: [FUNERAL] Received exit notice for Deputy PID 19645 from Node 378 (wait status 0x0)
+      [  662.083196] MattX: [FUNERAL] Deputy PID 19645 was woken for its native funeral
+      [  662.085557] MattX:[FUNERAL] Deputy TID 19645 dies natively with wait status 0x0
+  mattx@almanode2 (x.x.x.x) dmesg — test 3 migration (almanode1 -> almanode2):
+      [  621.612987] MattX:[MIGRATE] Processing VMA 53/56: 0x7ff75a137000 - 0x7ff75a139000 (Size: 8192 bytes, ~2 pages, Flags: 0x8100071)
+      [  621.614349] MattX:[MIGRATE] -> Skipping VMA 52 (Read-Only, non-exec during Return)
+      [  621.616279] MattX:[MIGRATE] Processing VMA 54/56: 0x7ff75a139000 - 0x7ff75a13b000 (Size: 8192 bytes, ~2 pages, Flags: 0x8100073)
+      [  621.617651] MattX:[MIGRATE] -> VMA 53: Entering page extraction loop...
+      [  621.618612] MattX:[MIGRATE] -> VMA 53: Sending page 0/2 (Offset: 0x0, Payload: 4112 bytes)...
+      [  621.620156] MattX:[MIGRATE] -> VMA 53 finished. Sent 2 pages.
+      [  621.621350] MattX:[MIGRATE] Processing VMA 55/56: 0x7ffc4c2c0000 - 0x7ffc4c314000 (Size: 344064 bytes, ~84 pages, Flags: 0x8100177)
+      [  621.622745] MattX:[MIGRATE] -> VMA 54: Entering page extraction loop...
+      [  621.623692] MattX:[MIGRATE] -> VMA 54: Sending page 0/84 (Offset: 0x0, Payload: 4112 bytes)...
+      [  621.625498] MattX:[MIGRATE] -> VMA 54 finished. Sent 84 pages.
+      [  621.626667] MattX:[MIGRATE] Processing VMA 56/56: 0x7fff3b8f3000 - 0x7fff3b914000 (Size: 135168 bytes, ~33 pages, Flags: 0x100173)
+      [  621.628066] MattX:[MIGRATE] -> VMA 55: Entering page extraction loop...
+      [  621.628998] MattX:[MIGRATE] -> VMA 55: Sending page 0/33 (Offset: 0x0, Payload: 4112 bytes)...
+      [  621.630655] MattX:[MIGRATE] -> VMA 55 finished. Sent 33 pages.
+      [  621.631758] MattX:[MIGRATE] Pipeline stats: 33157 total, 33157 sent, 0 skipped, 0 net errors
+      [  621.632842] MattX:[MIGRATE] =====================================================
+      [  621.633823] MattX:[MIGRATE] Return pipeline complete. Sending RETURN_DONE signal.
+      [  621.634845] MattX:[RECALL] Executing local Surrogate PID 8710...
+      [  621.636074] MattX:[FUNERAL] Surrogate TGID 8710 leaves with wait status 0x9 (recorded, ringing the bell)
+      [  640.977173] MattX:[FUNERAL] Surrogate TGID 8381 leaves with wait status 0x0 (recorded, ringing the bell)
+[PASS] dsm-3: shmget() succeeded post-migration (shmget wormhole hook engaged)
+[PASS] dsm-3: shmat() succeeded post-migration (shmat wormhole hook engaged)
+[PASS] dsm-3: all 100 loops continuous and self-consistent, entirely as a Surrogate
+[PASS] dsm-3: shmdt() succeeded post-migration (shmdt wormhole hook engaged)
+[PASS] dsm-3: shmctl(IPC_RMID) succeeded post-migration (shmctl wormhole hook engaged)
+  Full log:
+    [PID 19645] dsmtest worker started.
+    [PID 19645] Waiting 10 seconds for Funny Matt to migrate me...
+    [PID 19645] T-minus 10 seconds...
+    [PID 19645] T-minus 9 seconds...
+    [PID 19645] T-minus 8 seconds...
+    [PID 19645] T-minus 7 seconds...
+    [PID 19645] T-minus 6 seconds...
+    [PID 19645] T-minus 5 seconds...
+    [PID 19645] T-minus 4 seconds...
+    [PID 19645] T-minus 3 seconds...
+    [PID 19645] T-minus 2 seconds...
+    [PID 19645] T-minus 1 seconds...
+    [PID 19645] Waking up! Creating Shared Memory Segment...
+    [PID 19645] shmget successful! SHMID: 5
+    [PID 19645] shmat successful! Attached at virtual address: 0x7f7a57194000
+    [PID 19645] Starting 100 Read/Write loops...
+    [PID 19645] Loop 0 - Read from SHM: '0 MattX DSM Magic! Loop 0'
+    [PID 19645] Loop 1 - Read from SHM: '1 MattX DSM Magic! Loop 1'
+    [PID 19645] Loop 2 - Read from SHM: '2 MattX DSM Magic! Loop 2'
+    [PID 19645] Loop 3 - Read from SHM: '3 MattX DSM Magic! Loop 3'
+    [PID 19645] Loop 4 - Read from SHM: '4 MattX DSM Magic! Loop 4'
+    [PID 19645] Loop 5 - Read from SHM: '5 MattX DSM Magic! Loop 5'
+    [PID 19645] Loop 6 - Read from SHM: '6 MattX DSM Magic! Loop 6'
+    [PID 19645] Loop 7 - Read from SHM: '7 MattX DSM Magic! Loop 7'
+    [PID 19645] Loop 8 - Read from SHM: '8 MattX DSM Magic! Loop 8'
+    [PID 19645] Loop 9 - Read from SHM: '9 MattX DSM Magic! Loop 9'
+    [PID 19645] Loop 10 - Read from SHM: '10 MattX DSM Magic! Loop 10'
+    [PID 19645] Loop 11 - Read from SHM: '11 MattX DSM Magic! Loop 11'
+    [PID 19645] Loop 12 - Read from SHM: '12 MattX DSM Magic! Loop 12'
+    [PID 19645] Loop 13 - Read from SHM: '13 MattX DSM Magic! Loop 13'
+    [PID 19645] Loop 14 - Read from SHM: '14 MattX DSM Magic! Loop 14'
+    [PID 19645] Loop 15 - Read from SHM: '15 MattX DSM Magic! Loop 15'
+    [PID 19645] Loop 16 - Read from SHM: '16 MattX DSM Magic! Loop 16'
+    [PID 19645] Loop 17 - Read from SHM: '17 MattX DSM Magic! Loop 17'
+    [PID 19645] Loop 18 - Read from SHM: '18 MattX DSM Magic! Loop 18'
+    [PID 19645] Loop 19 - Read from SHM: '19 MattX DSM Magic! Loop 19'
+    [PID 19645] Loop 20 - Read from SHM: '20 MattX DSM Magic! Loop 20'
+    [PID 19645] Loop 21 - Read from SHM: '21 MattX DSM Magic! Loop 21'
+    [PID 19645] Loop 22 - Read from SHM: '22 MattX DSM Magic! Loop 22'
+    [PID 19645] Loop 23 - Read from SHM: '23 MattX DSM Magic! Loop 23'
+    [PID 19645] Loop 24 - Read from SHM: '24 MattX DSM Magic! Loop 24'
+    [PID 19645] Loop 25 - Read from SHM: '25 MattX DSM Magic! Loop 25'
+    [PID 19645] Loop 26 - Read from SHM: '26 MattX DSM Magic! Loop 26'
+    [PID 19645] Loop 27 - Read from SHM: '27 MattX DSM Magic! Loop 27'
+    [PID 19645] Loop 28 - Read from SHM: '28 MattX DSM Magic! Loop 28'
+    [PID 19645] Loop 29 - Read from SHM: '29 MattX DSM Magic! Loop 29'
+    [PID 19645] Loop 30 - Read from SHM: '30 MattX DSM Magic! Loop 30'
+    [PID 19645] Loop 31 - Read from SHM: '31 MattX DSM Magic! Loop 31'
+    [PID 19645] Loop 32 - Read from SHM: '32 MattX DSM Magic! Loop 32'
+    [PID 19645] Loop 33 - Read from SHM: '33 MattX DSM Magic! Loop 33'
+    [PID 19645] Loop 34 - Read from SHM: '34 MattX DSM Magic! Loop 34'
+    [PID 19645] Loop 35 - Read from SHM: '35 MattX DSM Magic! Loop 35'
+    [PID 19645] Loop 36 - Read from SHM: '36 MattX DSM Magic! Loop 36'
+    [PID 19645] Loop 37 - Read from SHM: '37 MattX DSM Magic! Loop 37'
+    [PID 19645] Loop 38 - Read from SHM: '38 MattX DSM Magic! Loop 38'
+    [PID 19645] Loop 39 - Read from SHM: '39 MattX DSM Magic! Loop 39'
+    [PID 19645] Loop 40 - Read from SHM: '40 MattX DSM Magic! Loop 40'
+    [PID 19645] Loop 41 - Read from SHM: '41 MattX DSM Magic! Loop 41'
+    [PID 19645] Loop 42 - Read from SHM: '42 MattX DSM Magic! Loop 42'
+    [PID 19645] Loop 43 - Read from SHM: '43 MattX DSM Magic! Loop 43'
+    [PID 19645] Loop 44 - Read from SHM: '44 MattX DSM Magic! Loop 44'
+    [PID 19645] Loop 45 - Read from SHM: '45 MattX DSM Magic! Loop 45'
+    [PID 19645] Loop 46 - Read from SHM: '46 MattX DSM Magic! Loop 46'
+    [PID 19645] Loop 47 - Read from SHM: '47 MattX DSM Magic! Loop 47'
+    [PID 19645] Loop 48 - Read from SHM: '48 MattX DSM Magic! Loop 48'
+    [PID 19645] Loop 49 - Read from SHM: '49 MattX DSM Magic! Loop 49'
+    [PID 19645] Loop 50 - Read from SHM: '50 MattX DSM Magic! Loop 50'
+    [PID 19645] Loop 51 - Read from SHM: '51 MattX DSM Magic! Loop 51'
+    [PID 19645] Loop 52 - Read from SHM: '52 MattX DSM Magic! Loop 52'
+    [PID 19645] Loop 53 - Read from SHM: '53 MattX DSM Magic! Loop 53'
+    [PID 19645] Loop 54 - Read from SHM: '54 MattX DSM Magic! Loop 54'
+    [PID 19645] Loop 55 - Read from SHM: '55 MattX DSM Magic! Loop 55'
+    [PID 19645] Loop 56 - Read from SHM: '56 MattX DSM Magic! Loop 56'
+    [PID 19645] Loop 57 - Read from SHM: '57 MattX DSM Magic! Loop 57'
+    [PID 19645] Loop 58 - Read from SHM: '58 MattX DSM Magic! Loop 58'
+    [PID 19645] Loop 59 - Read from SHM: '59 MattX DSM Magic! Loop 59'
+    [PID 19645] Loop 60 - Read from SHM: '60 MattX DSM Magic! Loop 60'
+    [PID 19645] Loop 61 - Read from SHM: '61 MattX DSM Magic! Loop 61'
+    [PID 19645] Loop 62 - Read from SHM: '62 MattX DSM Magic! Loop 62'
+    [PID 19645] Loop 63 - Read from SHM: '63 MattX DSM Magic! Loop 63'
+    [PID 19645] Loop 64 - Read from SHM: '64 MattX DSM Magic! Loop 64'
+    [PID 19645] Loop 65 - Read from SHM: '65 MattX DSM Magic! Loop 65'
+    [PID 19645] Loop 66 - Read from SHM: '66 MattX DSM Magic! Loop 66'
+    [PID 19645] Loop 67 - Read from SHM: '67 MattX DSM Magic! Loop 67'
+    [PID 19645] Loop 68 - Read from SHM: '68 MattX DSM Magic! Loop 68'
+    [PID 19645] Loop 69 - Read from SHM: '69 MattX DSM Magic! Loop 69'
+    [PID 19645] Loop 70 - Read from SHM: '70 MattX DSM Magic! Loop 70'
+    [PID 19645] Loop 71 - Read from SHM: '71 MattX DSM Magic! Loop 71'
+    [PID 19645] Loop 72 - Read from SHM: '72 MattX DSM Magic! Loop 72'
+    [PID 19645] Loop 73 - Read from SHM: '73 MattX DSM Magic! Loop 73'
+    [PID 19645] Loop 74 - Read from SHM: '74 MattX DSM Magic! Loop 74'
+    [PID 19645] Loop 75 - Read from SHM: '75 MattX DSM Magic! Loop 75'
+    [PID 19645] Loop 76 - Read from SHM: '76 MattX DSM Magic! Loop 76'
+    [PID 19645] Loop 77 - Read from SHM: '77 MattX DSM Magic! Loop 77'
+    [PID 19645] Loop 78 - Read from SHM: '78 MattX DSM Magic! Loop 78'
+    [PID 19645] Loop 79 - Read from SHM: '79 MattX DSM Magic! Loop 79'
+    [PID 19645] Loop 80 - Read from SHM: '80 MattX DSM Magic! Loop 80'
+    [PID 19645] Loop 81 - Read from SHM: '81 MattX DSM Magic! Loop 81'
+    [PID 19645] Loop 82 - Read from SHM: '82 MattX DSM Magic! Loop 82'
+    [PID 19645] Loop 83 - Read from SHM: '83 MattX DSM Magic! Loop 83'
+    [PID 19645] Loop 84 - Read from SHM: '84 MattX DSM Magic! Loop 84'
+    [PID 19645] Loop 85 - Read from SHM: '85 MattX DSM Magic! Loop 85'
+    [PID 19645] Loop 86 - Read from SHM: '86 MattX DSM Magic! Loop 86'
+    [PID 19645] Loop 87 - Read from SHM: '87 MattX DSM Magic! Loop 87'
+    [PID 19645] Loop 88 - Read from SHM: '88 MattX DSM Magic! Loop 88'
+    [PID 19645] Loop 89 - Read from SHM: '89 MattX DSM Magic! Loop 89'
+    [PID 19645] Loop 90 - Read from SHM: '90 MattX DSM Magic! Loop 90'
+    [PID 19645] Loop 91 - Read from SHM: '91 MattX DSM Magic! Loop 91'
+    [PID 19645] Loop 92 - Read from SHM: '92 MattX DSM Magic! Loop 92'
+    [PID 19645] Loop 93 - Read from SHM: '93 MattX DSM Magic! Loop 93'
+    [PID 19645] Loop 94 - Read from SHM: '94 MattX DSM Magic! Loop 94'
+    [PID 19645] Loop 95 - Read from SHM: '95 MattX DSM Magic! Loop 95'
+    [PID 19645] Loop 96 - Read from SHM: '96 MattX DSM Magic! Loop 96'
+    [PID 19645] Loop 97 - Read from SHM: '97 MattX DSM Magic! Loop 97'
+    [PID 19645] Loop 98 - Read from SHM: '98 MattX DSM Magic! Loop 98'
+    [PID 19645] Loop 99 - Read from SHM: '99 MattX DSM Magic! Loop 99'
+    [PID 19645] Loops complete. Detaching memory...
+    [PID 19645] Removing Shared Memory Segment...
+    [PID 19645] dsmtest finished cleanly. Goodbye!
+    ==================================================
+    dsmtest: Spawned child worker with PID 19645.
+    dsmtest: Parent exiting to detach from terminal.
+    ==================================================
+    [Manager] Waiting for worker. Press Ctrl-C to terminate the cluster job.
+    [Manager] Worker finished. Exiting.
+[PASS] dsm-2/3: no kernel oops on almanode1
+[PASS] dsm-2/3: no kernel oops on almanode2
+
+==============================
+DSM Results: 11 passed, 0 failed
+==============================
