@@ -1,0 +1,264 @@
+==============================
+mattx commit: 089171ad9d0c5c1eca81e2a9f8f090c7c7841fb9
+mattx source: brainmatt/mattx@2.0-dev
+ubunode1 kernel: 7.0.0-43-generic
+ubunode1 glibc: 2.43 
+ubunode2 kernel: 7.0.0-43-generic
+mattx module on ubunode1: loaded 664D00B4198CAEDE32815F5 = built 664D00B4198CAEDE32815F5 (OK)
+mattx module on ubunode2: loaded 664D00B4198CAEDE32815F5 = built 664D00B4198CAEDE32815F5 (OK)
+==============================
+[setup] cleaning up stale test processes...
+
+=== Pre-flight: cluster state ===
+  Cluster OK
+    ubunode1: ID=945  IP=x.x.x.x
+    ubunode2: ID=946  IP=x.x.x.x
+
+=== Test 1: Basic migration (migtest) ===
+
+  mattx@ubunode1 (x.x.x.x)$ ps -eo pid,ppid,user,stat,%cpu,etime,cmd --no-headers | grep -iE -- 'migtest' | grep -v grep
+         4845       1 mattx    S     0.0       00:02 migtest
+         4846    4845 mattx    R    97.1       00:02 migtest
+
+  ─────────────────────────────────────────────────────
+  Starting migration of migtest [PID 4846]
+    from : ubunode1 (x.x.x.x)
+    to   : ubunode2   (x.x.x.x)  [node ID 946]
+    tool : raw /proc/mattx/admin   (run on ubunode1)
+  ─────────────────────────────────────────────────────
+
+  After forward migration:
+  Deputy export tracker on ubunode1 (/proc/mattx/remote):
+   4846:946  ← Deputy PID 4846 is exported to node 946
+  mattx@ubunode2 (x.x.x.x)$ ps -eo pid,ppid,user,stat,%cpu,etime,cmd --no-headers | grep -iE -- 'migtest' | grep -v grep
+         3521       2 mattx    R    47.3       00:03 migtest
+[PASS] test1: Deputy present on ubunode1 (/proc/mattx/remote)
+[PASS] test1: Surrogate running on ubunode2
+
+  ─────────────────────────────────────────────────────
+  Starting migration of migtest [PID 4846]
+    from : ubunode2 (x.x.x.x)
+    to   : ubunode1   (x.x.x.x)  [node ID home]
+    (admin command issued on ubunode1, the home node -- not on ubunode2, where the job actually is)
+    tool : raw /proc/mattx/admin   (run on ubunode1)
+  ─────────────────────────────────────────────────────
+
+  After return migration:
+  mattx@ubunode1 (x.x.x.x)$ ps -eo pid,ppid,user,stat,%cpu,etime,cmd --no-headers | grep -iE -- 'migtest' | grep -v grep
+         4845       1 mattx    S     0.0       00:15 migtest
+         4846    4845 mattx    R    37.5       00:15 migtest
+[PASS] test1: migtest returned to ubunode1
+[PASS] test1: no oops on ubunode1
+[PASS] test1: no oops on ubunode2
+
+=== Test 2: Network wormhole (servertestpoll) ===
+
+  mattx@ubunode1 (x.x.x.x)$ ps -eo pid,ppid,user,stat,%cpu,etime,cmd --no-headers | grep -iE -- 'servertestpoll' | grep -v grep
+         5527       1 mattx    S     0.0       00:02 servertestpoll
+         5528    5527 mattx    S     0.0       00:02 servertestpoll
+  Checking TCP reachability on x.x.x.x:8080 before migration...
+[PASS] test2: server reachable on ubunode1 before migration
+
+  ─────────────────────────────────────────────────────
+  Starting migration of servertestpoll [PID 5528]
+    from : ubunode1 (x.x.x.x)
+    to   : ubunode2   (x.x.x.x)  [node ID 946]
+    tool : raw /proc/mattx/admin   (run on ubunode1)
+  ─────────────────────────────────────────────────────
+  Waiting for migration to complete (up to 60s)...
+
+  After migration:
+  Deputy export tracker on ubunode1 (/proc/mattx/remote):
+   5528:946  ← Deputy PID 5528 is exported to node 946
+  mattx@ubunode2 (x.x.x.x)$ ps -eo pid,ppid,user,stat,%cpu,etime,cmd --no-headers | grep -iE -- 'servertestpoll' | grep -v grep
+         3775       2 mattx    S     0.0       00:00 servertestpoll
+[PASS] test2: Surrogate running on ubunode2
+  Checking TCP reachability on x.x.x.x:8080 through wormhole (up to 20s)...
+[PASS] test2: wormhole still serves on ubunode1 IP (x.x.x.x:8080)
+[PASS] test2: no oops on ubunode1
+[PASS] test2: no oops on ubunode2
+
+=== Test 3: Pingpong (5 cycles) ===
+
+  mattx@ubunode1 (x.x.x.x)$ ps -eo pid,ppid,user,stat,%cpu,etime,cmd --no-headers | grep -iE -- 'migtest' | grep -v grep
+         5945       1 mattx    S     0.0       00:02 migtest
+         5946    5945 mattx    R    97.1       00:02 migtest
+
+  -- Cycle 1/5 --
+
+  ─────────────────────────────────────────────────────
+  Starting migration of migtest [PID 5946]
+    from : ubunode1 (x.x.x.x)
+    to   : ubunode2   (x.x.x.x)  [node ID 946]
+    tool : raw /proc/mattx/admin   (run on ubunode1)
+  ─────────────────────────────────────────────────────
+  mattx@ubunode2 (x.x.x.x)$ ps -eo pid,ppid,user,stat,%cpu,etime,cmd --no-headers | grep -iE -- 'migtest' | grep -v grep
+         4078       2 mattx    R    44.9       00:06 migtest
+[PASS] test3: cycle 1 forward — migtest on ubunode2
+
+  ─────────────────────────────────────────────────────
+  Starting migration of migtest [PID 5946]
+    from : ubunode2 (x.x.x.x)
+    to   : ubunode1   (x.x.x.x)  [node ID home]
+    (admin command issued on ubunode1, the home node -- not on ubunode2, where the job actually is)
+    tool : raw /proc/mattx/admin   (run on ubunode1)
+  ─────────────────────────────────────────────────────
+  mattx@ubunode1 (x.x.x.x)$ ps -eo pid,ppid,user,stat,%cpu,etime,cmd --no-headers | grep -iE -- 'migtest' | grep -v grep
+         5945       1 mattx    S     0.0       00:16 migtest
+         5946    5945 mattx    R    56.9       00:16 migtest
+[PASS] test3: cycle 1 return — migtest back on ubunode1
+
+  -- Cycle 2/5 --
+
+  ─────────────────────────────────────────────────────
+  Starting migration of migtest [PID 5946]
+    from : ubunode1 (x.x.x.x)
+    to   : ubunode2   (x.x.x.x)  [node ID 946]
+    tool : raw /proc/mattx/admin   (run on ubunode1)
+  ─────────────────────────────────────────────────────
+  mattx@ubunode2 (x.x.x.x)$ ps -eo pid,ppid,user,stat,%cpu,etime,cmd --no-headers | grep -iE -- 'migtest' | grep -v grep
+         4232       2 mattx    R    46.3       00:06 migtest
+[PASS] test3: cycle 2 forward — migtest on ubunode2
+
+  ─────────────────────────────────────────────────────
+  Starting migration of migtest [PID 5946]
+    from : ubunode2 (x.x.x.x)
+    to   : ubunode1   (x.x.x.x)  [node ID home]
+    (admin command issued on ubunode1, the home node -- not on ubunode2, where the job actually is)
+    tool : raw /proc/mattx/admin   (run on ubunode1)
+  ─────────────────────────────────────────────────────
+  mattx@ubunode1 (x.x.x.x)$ ps -eo pid,ppid,user,stat,%cpu,etime,cmd --no-headers | grep -iE -- 'migtest' | grep -v grep
+         5945       1 mattx    S     0.0       00:30 migtest
+         5946    5945 mattx    R    53.0       00:30 migtest
+[PASS] test3: cycle 2 return — migtest back on ubunode1
+
+  -- Cycle 3/5 --
+
+  ─────────────────────────────────────────────────────
+  Starting migration of migtest [PID 5946]
+    from : ubunode1 (x.x.x.x)
+    to   : ubunode2   (x.x.x.x)  [node ID 946]
+    tool : raw /proc/mattx/admin   (run on ubunode1)
+  ─────────────────────────────────────────────────────
+  mattx@ubunode2 (x.x.x.x)$ ps -eo pid,ppid,user,stat,%cpu,etime,cmd --no-headers | grep -iE -- 'migtest' | grep -v grep
+         4409       2 mattx    T    48.0       00:07 migtest
+[PASS] test3: cycle 3 forward — migtest on ubunode2
+
+  ─────────────────────────────────────────────────────
+  Starting migration of migtest [PID 5946]
+    from : ubunode2 (x.x.x.x)
+    to   : ubunode1   (x.x.x.x)  [node ID home]
+    (admin command issued on ubunode1, the home node -- not on ubunode2, where the job actually is)
+    tool : raw /proc/mattx/admin   (run on ubunode1)
+  ─────────────────────────────────────────────────────
+  mattx@ubunode1 (x.x.x.x)$ ps -eo pid,ppid,user,stat,%cpu,etime,cmd --no-headers | grep -iE -- 'migtest' | grep -v grep
+         5945       1 mattx    S     0.0       00:44 migtest
+         5946    5945 mattx    R    50.9       00:44 migtest
+[PASS] test3: cycle 3 return — migtest back on ubunode1
+
+  -- Cycle 4/5 --
+
+  ─────────────────────────────────────────────────────
+  Starting migration of migtest [PID 5946]
+    from : ubunode1 (x.x.x.x)
+    to   : ubunode2   (x.x.x.x)  [node ID 946]
+    tool : raw /proc/mattx/admin   (run on ubunode1)
+  ─────────────────────────────────────────────────────
+  mattx@ubunode2 (x.x.x.x)$ ps -eo pid,ppid,user,stat,%cpu,etime,cmd --no-headers | grep -iE -- 'migtest' | grep -v grep
+         4561       2 mattx    R    46.2       00:06 migtest
+[PASS] test3: cycle 4 forward — migtest on ubunode2
+
+  ─────────────────────────────────────────────────────
+  Starting migration of migtest [PID 5946]
+    from : ubunode2 (x.x.x.x)
+    to   : ubunode1   (x.x.x.x)  [node ID home]
+    (admin command issued on ubunode1, the home node -- not on ubunode2, where the job actually is)
+    tool : raw /proc/mattx/admin   (run on ubunode1)
+  ─────────────────────────────────────────────────────
+[FAIL] test3: lost at cycle 4 (return migration)
+[FAIL] test3: process died during pingpong
+[PASS] test3: no oops on ubunode1
+[PASS] test3: no oops on ubunode2
+
+  To reproduce manually, set these in your shell first:
+    export MATTX_KEY="<path-to-test>/keys/mattx_test"
+    # AlmaLinux: N1=x.x.x.x  N2=x.x.x.x
+    # Debian:    N1=x.x.x.x  N2=x.x.x.x
+    export N1=x.x.x.x
+    export N2=x.x.x.x
+    export SSH="ssh -i $MATTX_KEY -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mattx@"
+    export N2_ID=$($SSH${N2} 'cat /proc/mattx/nodes' | awk '/\(Local\)/{print $1}')
+
+  ── Test 3 repro: pingpong stress (5 cycles) ─────────────────────────────
+    # 1. Start migtest on node1; note the child PID
+    $SSH${N1} 'migtest &>/tmp/pingpong.log & sleep 2; pgrep migtest | tail -1'
+    export PID=<child-pid-from-above>
+
+    # 2. Repeat these 4 commands 5 times (one full cycle each):
+    $SSH${N1} "echo 'migrate $PID $N2_ID' | sudo tee /proc/mattx/admin"; sleep 6
+    $SSH${N2} 'ps aux | grep migtest'        # expect: Surrogate on node2
+    $SSH${N1} "echo 'migrate $PID home' | sudo tee /proc/mattx/admin"; sleep 6
+    $SSH${N1} 'ps aux | grep migtest'        # expect: back on node1
+
+    # 3. After all cycles, process must still be alive
+    $SSH${N1} 'ps aux | grep migtest'
+
+    # Cleanup + oops check
+    $SSH${N1} "pkill migtest 2>/dev/null; true"
+    $SSH${N1} 'sudo dmesg | grep -E "Oops|BUG:"'
+    $SSH${N2} 'sudo dmesg | grep -E "Oops|BUG:"'
+  ─────────────────────────────────────────────────────────────────────────
+
+=== Test 4: Sustained file I/O across migration (dd_migtest, ~10min) ===
+  Starting dd_migtest on ubunode1 (x.x.x.x) -- single open fd to a plain file,
+  os.urandom()-generated data (getrandom(2), no lingering fd to a character device),
+  fsync'd writes every tick. Tests the ghost-file wormhole path directly, not just process
+  presence: the fd was opened on $NODE1 before migration, so every write after migration
+  must be RPC'd back through mattx_fileio.c to keep landing there.
+
+  mattx@ubunode1 (x.x.x.x)$ ps -eo pid,ppid,user,stat,%cpu,etime,cmd --no-headers | grep -iE -- 'dd_migtest' | grep -v grep
+         7444       1 mattx    S     0.3       00:05 python3 /tmp/dd_migtest.py
+  Log tail from ubunode1:
+    dd_migtest PID=7444 starting on ubunode1
+
+  ─────────────────────────────────────────────────────
+  Starting migration of dd_migtest [PID 7444]
+    from : ubunode1 (x.x.x.x)
+    to   : ubunode2   (x.x.x.x)  [node ID 946]
+    tool : raw /proc/mattx/admin   (run on ubunode1)
+  ─────────────────────────────────────────────────────
+
+  mattx@ubunode2 (x.x.x.x)$ ps -eo pid,ppid,user,stat,%cpu,etime,cmd --no-headers | grep -iE -- 'dd_migtest' | grep -v grep
+         4838       2 mattx    S     0.0       00:08 python3 /tmp/dd_migtest.py
+  Log tail (stdout forwarded via MattX wormhole):
+    dd_migtest PID=7444 starting on ubunode1
+    tick 10/600  node=ubunode1  pid=7444  bytes=655360  sha256=c86635b06595a0e957b5a9af41076b9dede50cc857069e3ffa5dd354532a3e02
+[PASS] test4: dd_migtest migrated to ubunode2
+  mattx@ubunode2 (x.x.x.x)$ ps -eo pid,ppid,user,stat,%cpu,etime,cmd --no-headers | grep -iE -- 'dd_migtest' | grep -v grep
+         4838       2 mattx    S     0.0       00:30 python3 /tmp/dd_migtest.py
+[PASS] test4: dd_migtest still running on ubunode2, file on ubunode1 still growing (983040 -> 2359296 bytes)
+
+  ─────────────────────────────────────────────────────
+  Starting migration of dd_migtest [PID 7444]
+    from : ubunode2 (x.x.x.x)
+    to   : ubunode1   (x.x.x.x)  [node ID home]
+    (admin command issued on ubunode1, the home node -- not on ubunode2, where the job actually is)
+    tool : raw /proc/mattx/admin   (run on ubunode1)
+  ─────────────────────────────────────────────────────
+
+  mattx@ubunode1 (x.x.x.x)$ ps -eo pid,ppid,user,stat,%cpu,etime,cmd --no-headers | grep -iE -- 'dd_migtest' | grep -v grep
+         7444       1 mattx    S     0.0       00:45 python3 /tmp/dd_migtest.py
+  Log tail:
+    dd_migtest PID=7444 starting on ubunode1
+    tick 10/600  node=ubunode1  pid=7444  bytes=655360  sha256=c86635b06595a0e957b5a9af41076b9dede50cc857069e3ffa5dd354532a3e02
+    tick 20/600  node=ubunode1  pid=7444  bytes=1310720  sha256=c9dfb0961c345c37be521028535649e3ee245e20611a74c86a538445336204c1
+    tick 30/600  node=ubunode1  pid=7444  bytes=1966080  sha256=dd4f888d5fe57d561b2dc49f2cc5417056cabd653c30fe4ec1b1232e1359bdfe
+    tick 40/600  node=ubunode1  pid=7444  bytes=2621440  sha256=199e4b62fe72ed1ce3d35d5b3f0433acac9de278247f07687793b95441e431c0
+[PASS] test4: dd_migtest migrated back to ubunode1
+[PASS] test4: dd_migtest still running on ubunode1 after return, file still growing (2949120 -> 4259840 bytes) -- round trip complete
+[PASS] test4: no oops on ubunode1
+[PASS] test4: no oops on ubunode2
+
+==============================
+Results: 25 passed, 2 failed
+==============================

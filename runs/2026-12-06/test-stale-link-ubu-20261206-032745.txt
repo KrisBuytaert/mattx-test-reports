@@ -1,0 +1,30 @@
+==============================
+mattx commit: 089171ad9d0c5c1eca81e2a9f8f090c7c7841fb9
+mattx source: brainmatt/mattx@2.0-dev
+ubunode1 kernel: 7.0.0-43-generic
+ubunode1 glibc: 2.43 
+ubunode2 kernel: 7.0.0-43-generic
+mattx module on ubunode1: loaded 664D00B4198CAEDE32815F5 = built 664D00B4198CAEDE32815F5 (OK)
+mattx module on ubunode2: loaded 664D00B4198CAEDE32815F5 = built 664D00B4198CAEDE32815F5 (OK)
+==============================
+=== Test 5: migration against a stale cluster link (peer service bounce) ===
+  mattx@ubunode1 (x.x.x.x)$ ps -eo pid,ppid,user,stat,%cpu,etime,cmd --no-headers | grep -iE -- 'migtest' | grep -v grep
+        30826       1 mattx    S     0.0       00:02 migtest
+        30827   30826 mattx    R    95.7       00:02 migtest
+
+  ─────────────────────────────────────────────────────
+  Starting migration of migtest [PID 30827]
+    from : ubunode1 (x.x.x.x)
+    to   : ubunode2   (x.x.x.x)  [node ID 946]
+    tool : raw /proc/mattx/admin   (run on ubunode1)
+  ─────────────────────────────────────────────────────
+  ► stale-link condition did not reproduce this run (send succeeded) -- falling back to a normal migration assertion
+  mattx@ubunode2 (x.x.x.x)$ ps -eo pid,ppid,user,stat,%cpu,etime,cmd --no-headers | grep -iE -- 'migtest' | grep -v grep
+         7841       2 mattx    T    42.4       00:05 migtest
+[PASS] test5: migtest migrated normally to ubunode2 (stale-link condition not present this run)
+[PASS] test5: no oops on ubunode1
+[PASS] test5: no oops on ubunode2
+
+==============================
+Stale-Link Results: 3 passed, 0 failed
+==============================
