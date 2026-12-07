@@ -1,0 +1,83 @@
+{
+  "schema": "mattx-test-run/1",
+  "id": "test-shmdt-alma-20261207-141224",
+  "suite": "test-shmdt",
+  "distro": "alma",
+  "report": "test-shmdt-alma-20261207-141224.txt",
+  "started": "2026-12-07T13:12:24Z",
+  "finished": "2026-12-07T13:12:35Z",
+  "duration_s": 11.5,
+  "outcome": "pass",
+  "completed": true,
+  "node_unreachable_lines": 0,
+  "counts": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0
+  },
+  "mattx": {
+    "commit": "089171ad9d0c5c1eca81e2a9f8f090c7c7841fb9",
+    "source": "brainmatt/mattx@2.0-dev",
+    "branch": "2.0-dev"
+  },
+  "environment": {
+    "kernel": "6.12.0-211.65.1.el10_2.x86_64",
+    "kernels": {
+      "almanode1": "6.12.0-211.65.1.el10_2.x86_64",
+      "almanode2": "6.12.0-211.65.1.el10_2.x86_64"
+    },
+    "glibc": {
+      "almanode1": "2.39"
+    }
+  },
+  "ci": {
+    "run_url": "https://forgejo.lab.kribu.be/vox/mattx-testsuite/actions/runs/410",
+    "run_id": "620",
+    "run_number": "410",
+    "workflow": "mattx-ci"
+  },
+  "cases": [
+    {
+      "id": "shmdt-on-almanode1-touch-delay-1-0-touch-1-delay",
+      "name": "shmdt on almanode1 (touch/delay 1 0): touch=1 delay=0 shmdt=0 errno=0 (ok)",
+      "outcome": "pass",
+      "finished": "2026-12-07T13:12:27Z",
+      "duration_s": 3.7
+    },
+    {
+      "id": "shmdt-on-almanode1-touch-delay-0-0-touch-0-delay",
+      "name": "shmdt on almanode1 (touch/delay 0 0): touch=0 delay=0 shmdt=0 errno=0 (ok)",
+      "outcome": "pass",
+      "finished": "2026-12-07T13:12:27Z",
+      "duration_s": 0.2
+    },
+    {
+      "id": "shmdt-on-almanode1-touch-delay-1-3-touch-1-delay",
+      "name": "shmdt on almanode1 (touch/delay 1 3): touch=1 delay=3 shmdt=0 errno=0 (ok)",
+      "outcome": "pass",
+      "finished": "2026-12-07T13:12:31Z",
+      "duration_s": 3.3
+    },
+    {
+      "id": "shmdt-on-almanode2-touch-delay-1-0-touch-1-delay",
+      "name": "shmdt on almanode2 (touch/delay 1 0): touch=1 delay=0 shmdt=0 errno=0 (ok)",
+      "outcome": "pass",
+      "finished": "2026-12-07T13:12:31Z",
+      "duration_s": 0.8
+    },
+    {
+      "id": "shmdt-on-almanode2-touch-delay-0-0-touch-0-delay",
+      "name": "shmdt on almanode2 (touch/delay 0 0): touch=0 delay=0 shmdt=0 errno=0 (ok)",
+      "outcome": "pass",
+      "finished": "2026-12-07T13:12:32Z",
+      "duration_s": 0.2
+    },
+    {
+      "id": "shmdt-on-almanode2-touch-delay-1-3-touch-1-delay",
+      "name": "shmdt on almanode2 (touch/delay 1 3): touch=1 delay=3 shmdt=0 errno=0 (ok)",
+      "outcome": "pass",
+      "finished": "2026-12-07T13:12:35Z",
+      "duration_s": 3.3
+    }
+  ]
+}
