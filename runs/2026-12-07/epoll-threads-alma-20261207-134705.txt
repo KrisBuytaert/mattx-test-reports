@@ -1,0 +1,89 @@
+==============================
+mattx commit: 1be8473bac6725654f5ba3bdc6915d79a7df79a1
+mattx source: brainmatt/mattx@main
+almanode1 kernel: 6.12.0-211.65.1.el10_2.x86_64
+almanode1 glibc: 2.39 glibc-2.39-142.el10_2.alma.1.x86_64 
+almanode2 kernel: 6.12.0-211.65.1.el10_2.x86_64
+mattx module on almanode1: loaded B4B852187B6D6FC07404338 = built B4B852187B6D6FC07404338 (OK)
+mattx module on almanode2: loaded B4B852187B6D6FC07404338 = built B4B852187B6D6FC07404338 (OK)
+==============================
+=== epoll_wait(-1) in one thread, eventfd writer in another, across migration (mattx#14) ===
+[PASS] epoll-1: 4 events on almanode1 before the migration
+[FAIL] epoll-2: no progress on almanode2 after the migration (4 -> 4 events in 30 s): process stuck (state: Tl )
+  --- diagnostics (after the migration) ---
+  threads on almanode1:
+      40997 Tl   do_signal_stop         epoll_threads
+      40998 Tl   do_signal_stop         epoll_threads
+  threads on almanode2:
+      15585 Tl   -                      epoll_threads
+      15586 Tl   -                      epoll_threads
+  almanode1 dmesg (RECALL/IMPORT/HIJACK/WORMHOLE/oops), last 12:
+    [ 1422.699970] MattX:[RECALL] Carving missing memory hole: 0x7f0fdd81f000 (Size: 258048)
+    [ 1422.701192] MattX:[RECALL] Carving missing memory hole: 0x7ffda6d52000 (Size: 135168)
+    [ 1422.702376] MattX: [RECALL] Sending READY_FOR_DATA signal to Node 378...
+    [ 1423.004750] MattX:[IMPORT] Return memory transferred successfully! Pages: 9635
+    [ 1423.005703] MattX:[RECALL] TID word 0x7f0e2ae52990: remote TID 15003 -> local TID 39394
+    [ 1423.007278] MattX:[RECALL] TID word 0x7f0e2a651990: remote TID 15004 -> local TID 39395
+    [ 1423.008756] MattX:[RECALL] TID word 0x7f0e29e50990: remote TID 15005 -> local TID 39396
+    [ 1423.009707] MattX:[RECALL] TID word 0x7f0e2964f990: remote TID 15006 -> local TID 39397
+    [ 1423.011181] MattX:[IMPORT] Deputy Brain Restored. New Mother RIP: 0x7f0fdd6e5ec3
+    [ 1423.012093] MattX:[IMPORT] Registered RETURN clock-offset fixup for PID 39229: 23705328661 ns (5 threads)
+    [ 1423.013143] MattX:[IMPORT] Welcome home! Waking Gang Deputy PID 39229
+    [ 1501.649348] MattX:[WORMHOLE] kernel_write failed for FD 3 with error -22
+  almanode2 dmesg (RECALL/EXTRACT/DRAIN/RPC), last 12:
+    [ 1400.486998] MattX:[MIGRATE] -> VMA 43: Sending page 0/39 (Offset: 0x0, Payload: 4112 bytes)...
+    [ 1400.496797] MattX:[MIGRATE] -> VMA 46: Sending page 0/2 (Offset: 0x0, Payload: 4112 bytes)...
+    [ 1400.501848] MattX:[MIGRATE] -> VMA 47: Sending page 0/522 (Offset: 0x0, Payload: 4112 bytes)...
+    [ 1400.505473] MattX:[MIGRATE] -> VMA 47: Sending page 256/522 (Offset: 0x100000, Payload: 4112 bytes)...
+    [ 1400.507726] MattX:[MIGRATE] -> VMA 47: Sending page 512/522 (Offset: 0x200000, Payload: 4112 bytes)...
+    [ 1400.512623] MattX:[MIGRATE] -> VMA 48: Sending page 0/65 (Offset: 0x0, Payload: 4112 bytes)...
+    [ 1400.517784] MattX:[MIGRATE] -> VMA 49: Sending page 0/33 (Offset: 0x0, Payload: 4112 bytes)...
+    [ 1400.522835] MattX:[MIGRATE] -> VMA 50: Sending page 0/33 (Offset: 0x0, Payload: 4112 bytes)...
+    [ 1400.527514] MattX:[MIGRATE] Return pipeline complete. Sending RETURN_DONE signal.
+    [ 1400.528521] MattX:[RECALL] Executing local Surrogate PID 14918...
+    [ 1478.842322] MattX:[DRAIN] Injected Task Work into PID 15585. Waiting for stable state...
+    [ 1478.854836] MattX:[DRAIN] PID 15585 is now stable and frozen at the user-space boundary!
+  almanode1 mattx_recv threads:
+    36667 mattx_recv_378 S
+    36668 mattx_recv_379 S
+[FAIL] epoll-3: no progress after the recall home (4 -> 4 events in 30 s)
+  --- diagnostics (after the recall) ---
+  threads on almanode1:
+      40997 Tl   do_signal_stop         epoll_threads
+      40998 Tl   do_signal_stop         epoll_threads
+  threads on almanode2:
+      15585 Tl   -                      epoll_threads
+      15586 Tl   -                      epoll_threads
+  almanode1 dmesg (RECALL/IMPORT/HIJACK/WORMHOLE/oops), last 12:
+    [ 1547.186699] MattX:[RECALL] Carving missing memory hole: 0x7f88c659e000 (Size: 4096)
+    [ 1547.188251] MattX:[RECALL] Carving missing memory hole: 0x7f88c65a4000 (Size: 8192)
+    [ 1547.189656] MattX:[RECALL] Carving missing memory hole: 0x7f88c65a6000 (Size: 16384)
+    [ 1547.191026] MattX:[RECALL] Carving missing memory hole: 0x7f88c65aa000 (Size: 8192)
+    [ 1547.192334] MattX:[RECALL] Carving missing memory hole: 0x7f88c65ac000 (Size: 8192)
+    [ 1547.193528] MattX:[RECALL] Carving missing memory hole: 0x7f88c65ae000 (Size: 4096)
+    [ 1547.194454] MattX:[RECALL] Carving missing memory hole: 0x7f88c65af000 (Size: 159744)
+    [ 1547.195752] MattX:[RECALL] Carving missing memory hole: 0x7f88c65d6000 (Size: 45056)
+    [ 1547.197003] MattX:[RECALL] Carving missing memory hole: 0x7f88c65e1000 (Size: 8192)
+    [ 1547.198291] MattX:[RECALL] Carving missing memory hole: 0x7f88c65e3000 (Size: 8192)
+    [ 1547.199605] MattX:[RECALL] Carving missing memory hole: 0x7ffe99e59000 (Size: 135168)
+    [ 1547.200992] MattX: [RECALL] Sending READY_FOR_DATA signal to Node 378...
+  almanode2 dmesg (RECALL/EXTRACT/DRAIN/RPC), last 12:
+    [ 1524.762238] MattX:[MIGRATE] -> VMA 7: Sending page 0/290 (Offset: 0x0, Payload: 4112 bytes)...
+    [ 1524.764579] MattX:[MIGRATE] -> VMA 7: Sending page 256/290 (Offset: 0x100000, Payload: 4112 bytes)...
+    [ 1524.770916] MattX:[MIGRATE] -> VMA 8: Sending page 0/2526 (Offset: 0x0, Payload: 4112 bytes)...
+    [ 1524.773795] MattX:[MIGRATE] -> VMA 8: Sending page 256/2526 (Offset: 0x100000, Payload: 4112 bytes)...
+    [ 1524.814179] MattX:[MIGRATE] -> VMA 8: Sending page 512/2526 (Offset: 0x200000, Payload: 4112 bytes)...
+    [ 1524.816021] MattX:[MIGRATE] -> VMA 8: Sending page 768/2526 (Offset: 0x300000, Payload: 4112 bytes)...
+    [ 1524.818881] MattX:[MIGRATE] -> VMA 8: Sending page 1024/2526 (Offset: 0x400000, Payload: 4112 bytes)...
+    [ 1524.895980] MattX:[MIGRATE] -> VMA 8: Sending page 1280/2526 (Offset: 0x500000, Payload: 4112 bytes)...
+    [ 1524.897778] MattX:[MIGRATE] -> VMA 8: Sending page 1536/2526 (Offset: 0x600000, Payload: 4112 bytes)...
+    [ 1524.963456] MattX:[MIGRATE] -> VMA 8: Sending page 1792/2526 (Offset: 0x700000, Payload: 4112 bytes)...
+    [ 1525.085892] MattX:[MIGRATE] -> VMA 8: Sending page 2048/2526 (Offset: 0x800000, Payload: 4112 bytes)...
+    [ 1525.087580] MattX:[MIGRATE] -> VMA 8: Sending page 2304/2526 (Offset: 0x900000, Payload: 4112 bytes)...
+  almanode1 mattx_recv threads:
+    36667 mattx_recv_378 R
+    36668 mattx_recv_379 S
+[PASS] epoll: no kernel oops on almanode1
+[PASS] epoll: no kernel oops on almanode2
+
+Epoll-Threads Results: 3 passed, 2 failed
