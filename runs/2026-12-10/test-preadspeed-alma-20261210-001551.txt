@@ -1,0 +1,26 @@
+==============================
+mattx commit: 6c0ddef178733fa2261c47aafdd0ac4e31a92fd2
+mattx source: brainmatt/mattx@2.0-dev
+almanode1 kernel: 6.12.0-211.65.1.el10_2.x86_64
+almanode1 glibc: 2.39 glibc-2.39-142.el10_2.alma.1.x86_64 
+almanode2 kernel: 6.12.0-211.65.1.el10_2.x86_64
+mattx module on almanode1: loaded E27111F96F41C6DB24F13F8 = built E27111F96F41C6DB24F13F8 (OK)
+mattx module on almanode2: loaded E27111F96F41C6DB24F13F8 = built E27111F96F41C6DB24F13F8 (OK)
+==============================
+=== bulk pread64 of an inherited file after a migration (mattx#74) on alma cluster ===
+
+  ─────────────────────────────────────────────────────
+  Starting migration of preadspeed-prog.py [PID 33755]
+    from : almanode1 (x.x.x.x)
+    to   : almanode2   (x.x.x.x)  [node ID 378]
+    tool : raw /proc/mattx/admin   (run on almanode1)
+  ─────────────────────────────────────────────────────
+[PASS] preadspeed: process hosted on almanode2
+[PASS] preadspeed: 32 MB read back intact after the migration
+[PASS] preadspeed: bulk pread64 of the migrated process runs at 8.935 MB/s (>= 2)
+[PASS] preadspeed: no oops on almanode1
+[PASS] preadspeed: no oops on almanode2
+
+==============================
+PreadSpeed Results: 5 passed, 0 failed
+==============================
