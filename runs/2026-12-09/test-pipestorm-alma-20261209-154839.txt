@@ -1,0 +1,141 @@
+==============================
+mattx commit: 1be8473bac6725654f5ba3bdc6915d79a7df79a1
+mattx source: brainmatt/mattx@main
+almanode1 kernel: 6.12.0-211.65.1.el10_2.x86_64
+almanode1 glibc: 2.39 glibc-2.39-142.el10_2.alma.1.x86_64 
+almanode2 kernel: 6.12.0-211.65.1.el10_2.x86_64
+mattx module on almanode1: loaded B4B852187B6D6FC07404338 = built B4B852187B6D6FC07404338 (OK)
+mattx module on almanode2: loaded B4B852187B6D6FC07404338 = built B4B852187B6D6FC07404338 (OK)
+==============================
+=== pipestorm (colibri hang shapes, mattx#74) on alma cluster ===
+
+--- mode rs ---
+[PASS] pipestorm rs: baseline on almanode1, 5 lines received
+
+  ─────────────────────────────────────────────────────
+  Starting migration of pipestorm -m rs [PID 19008]
+    from : almanode1 (x.x.x.x)
+    to   : almanode2   (x.x.x.x)  [node ID 378]
+    tool : raw /proc/mattx/admin   (run on almanode1)
+  ─────────────────────────────────────────────────────
+[PASS] pipestorm rs: reader hosted on almanode2 (3 threads)
+[PASS] pipestorm rs: no thread stopped on almanode2
+[FAIL] pipestorm rs: only 0 lines in 25s after the migration (need >= 4): the reader stopped receiving
+    [T1] read error: Bad file descriptor
+    [T1] read error: Bad file descriptor
+    [T1] read error: Bad file descriptor
+    [T1] read error: Bad file descriptor
+    [T1] read error: Bad file descriptor
+    [T1] read error: Bad file descriptor
+    [T1] read error: Bad file descriptor
+    [T1] read error: Bad file descriptor
+    node2 5249 state=S wchan=hrtimer_nanosleep syscall=230 0x0 0x0 0x7ffd666ac160 0x7ffd666ac16
+    node2 5250 state=R wchan=0 syscall=running
+    node2 5251 state=R wchan=0 syscall=running
+[PASS] pipestorm rs: no watchdog report
+
+--- mode rp ---
+[PASS] pipestorm rp: baseline on almanode1, 5 lines received
+
+  ─────────────────────────────────────────────────────
+  Starting migration of pipestorm -m rp [PID 19605]
+    from : almanode1 (x.x.x.x)
+    to   : almanode2   (x.x.x.x)  [node ID 378]
+    tool : raw /proc/mattx/admin   (run on almanode1)
+  ─────────────────────────────────────────────────────
+[PASS] pipestorm rp: reader hosted on almanode2 (3 threads)
+[PASS] pipestorm rp: no thread stopped on almanode2
+[FAIL] pipestorm rp: only 0 lines in 25s after the migration (need >= 4): the reader stopped receiving
+    [T1] read error: Bad file descriptor
+    [T1] read error: Bad file descriptor
+    [T1] read error: Bad file descriptor
+    [T1] read error: Bad file descriptor
+    [T1] read error: Bad file descriptor
+    [T1] read error: Bad file descriptor
+    [T1] read error: Bad file descriptor
+    [T1] read error: Bad file descriptor
+    node2 5662 state=S wchan=hrtimer_nanosleep syscall=230 0x0 0x0 0x7ffc85692180 0x7ffc8569218
+    node2 5663 state=R wchan=0 syscall=running
+    node2 5664 state=R wchan=0 syscall=running
+[PASS] pipestorm rp: no watchdog report
+
+--- mode ss ---
+[PASS] pipestorm ss: baseline on almanode1, 5 lines received
+
+  ─────────────────────────────────────────────────────
+  Starting migration of pipestorm -m ss [PID 20244]
+    from : almanode1 (x.x.x.x)
+    to   : almanode2   (x.x.x.x)  [node ID 378]
+    tool : raw /proc/mattx/admin   (run on almanode1)
+  ─────────────────────────────────────────────────────
+[PASS] pipestorm ss: reader hosted on almanode2 (3 threads)
+[PASS] pipestorm ss: no thread stopped on almanode2
+[FAIL] pipestorm ss: only 0 lines in 25s after the migration (need >= 4): the reader stopped receiving
+    [T1] read error: Bad file descriptor
+    [T2] read error: Bad file descriptor
+    [T1] read error: Bad file descriptor
+    [T2] read error: Bad file descriptor
+    [T1] read error: Bad file descriptor
+    [T2] read error: Bad file descriptor
+    [T1] read error: Bad file descriptor
+    [T2] read error: Bad file descriptor
+    node2 6076 state=S wchan=hrtimer_nanosleep syscall=230 0x0 0x0 0x7ffea31a99c0 0x7ffea31a99c
+    node2 6077 state=R wchan=0 syscall=running
+    node2 6078 state=R wchan=0 syscall=running
+[PASS] pipestorm ss: no watchdog report
+
+--- mode sc ---
+[PASS] pipestorm sc: baseline on almanode1, 5 lines received
+
+  ─────────────────────────────────────────────────────
+  Starting migration of pipestorm -m sc [PID 20882]
+    from : almanode1 (x.x.x.x)
+    to   : almanode2   (x.x.x.x)  [node ID 378]
+    tool : raw /proc/mattx/admin   (run on almanode1)
+  ─────────────────────────────────────────────────────
+[PASS] pipestorm sc: reader hosted on almanode2 (3 threads)
+[PASS] pipestorm sc: no thread stopped on almanode2
+[FAIL] pipestorm sc: only 0 lines in 25s after the migration (need >= 4): the reader stopped receiving
+    [T1] read error: Bad file descriptor
+    [T1] read error: Bad file descriptor
+    [T1] read error: Bad file descriptor
+    [T1] read error: Bad file descriptor
+    [T1] read error: Bad file descriptor
+    [T1] read error: Bad file descriptor
+    [T1] read error: Bad file descriptor
+    [T1] read error: Bad file descriptor
+    node2 6458 state=S wchan=hrtimer_nanosleep syscall=230 0x0 0x0 0x7fff597830c0 0x7fff597830c
+    node2 6459 state=R wchan=0 syscall=running
+    node2 6460 state=R wchan=0 syscall=running
+[PASS] pipestorm sc: no watchdog report
+
+--- mode pc ---
+[PASS] pipestorm pc: baseline on almanode1, 5 lines received
+
+  ─────────────────────────────────────────────────────
+  Starting migration of pipestorm -m pc [PID 21525]
+    from : almanode1 (x.x.x.x)
+    to   : almanode2   (x.x.x.x)  [node ID 378]
+    tool : raw /proc/mattx/admin   (run on almanode1)
+  ─────────────────────────────────────────────────────
+[PASS] pipestorm pc: reader hosted on almanode2 (3 threads)
+[PASS] pipestorm pc: no thread stopped on almanode2
+[FAIL] pipestorm pc: only 0 lines in 25s after the migration (need >= 4): the reader stopped receiving
+    [T1] read error: Bad file descriptor
+    [T1] read error: Bad file descriptor
+    [T1] read error: Bad file descriptor
+    [T1] read error: Bad file descriptor
+    [T1] read error: Bad file descriptor
+    [T1] read error: Bad file descriptor
+    [T1] read error: Bad file descriptor
+    [T1] read error: Bad file descriptor
+    node2 6873 state=S wchan=hrtimer_nanosleep syscall=230 0x0 0x0 0x7ffcbc7293a0 0x7ffcbc7293a
+    node2 6874 state=R wchan=0 syscall=running
+    node2 6875 state=R wchan=0 syscall=230 0x0 0x0 0x7fc6d8f90de0 0x0 0x0 0x0 0
+[PASS] pipestorm pc: no watchdog report
+[PASS] pipestorm: no oops on almanode1
+[PASS] pipestorm: no oops on almanode2
+
+==============================
+Pipestorm Results: 22 passed, 5 failed
+==============================
