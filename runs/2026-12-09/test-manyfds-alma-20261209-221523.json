@@ -1,0 +1,76 @@
+{
+  "schema": "mattx-test-run/1",
+  "id": "test-manyfds-alma-20261209-221523",
+  "suite": "test-manyfds",
+  "distro": "alma",
+  "report": "test-manyfds-alma-20261209-221523.txt",
+  "started": "2026-12-09T21:15:23Z",
+  "finished": "2026-12-09T21:15:51Z",
+  "duration_s": 28.6,
+  "outcome": "pass",
+  "completed": true,
+  "node_unreachable_lines": 0,
+  "counts": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0
+  },
+  "mattx": {
+    "commit": "bb6f35195629c76ad4f39fceb360d1853f209e05",
+    "source": "brainmatt/mattx@2.0-dev",
+    "branch": "2.0-dev"
+  },
+  "environment": {
+    "kernel": "6.12.0-211.65.1.el10_2.x86_64",
+    "kernels": {
+      "almanode1": "6.12.0-211.65.1.el10_2.x86_64",
+      "almanode2": "6.12.0-211.65.1.el10_2.x86_64"
+    },
+    "glibc": {
+      "almanode1": "2.39"
+    }
+  },
+  "ci": {
+    "run_url": "https://forgejo.lab.kribu.be/vox/mattx-testsuite/actions/runs/423",
+    "run_id": "635",
+    "run_number": "423",
+    "workflow": "mattx-ci"
+  },
+  "cases": [
+    {
+      "id": "manyfds",
+      "name": "process with 600 open files hosted on almanode2",
+      "outcome": "pass",
+      "finished": "2026-12-09T21:15:49Z",
+      "duration_s": 26.6
+    },
+    {
+      "id": "manyfds",
+      "name": "all sampled fds (low, ~256, high, dup 900) read their own file after the migration (11 ticks, 0 bad)",
+      "outcome": "pass",
+      "finished": "2026-12-09T21:15:49Z",
+      "duration_s": 0.3
+    },
+    {
+      "id": "manyfds",
+      "name": "O_APPEND log at a high fd keeps growing on the home node in order (9 -> 20 lines)",
+      "outcome": "pass",
+      "finished": "2026-12-09T21:15:50Z",
+      "duration_s": 0.5
+    },
+    {
+      "id": "manyfds",
+      "name": "no oops on almanode1",
+      "outcome": "pass",
+      "finished": "2026-12-09T21:15:51Z",
+      "duration_s": 0.8
+    },
+    {
+      "id": "manyfds",
+      "name": "no oops on almanode2",
+      "outcome": "pass",
+      "finished": "2026-12-09T21:15:51Z",
+      "duration_s": 0.4
+    }
+  ]
+}
