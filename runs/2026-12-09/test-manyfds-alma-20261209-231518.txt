@@ -1,0 +1,27 @@
+==============================
+mattx commit: 9a562b45658c1e83b722de31356ebf36fd4973e4
+mattx source: brainmatt/mattx@2.0-dev
+almanode1 kernel: 6.12.0-211.65.1.el10_2.x86_64
+almanode1 glibc: 2.39 glibc-2.39-142.el10_2.alma.1.x86_64 
+almanode2 kernel: 6.12.0-211.65.1.el10_2.x86_64
+mattx module on almanode1: loaded CAD3B2CB6C4413BFB7EDDE7 = built CAD3B2CB6C4413BFB7EDDE7 (OK)
+mattx module on almanode2: loaded CAD3B2CB6C4413BFB7EDDE7 = built CAD3B2CB6C4413BFB7EDDE7 (OK)
+==============================
+=== 600 open files (fds > 256) across a migration on alma cluster ===
+  OPEN lowest=3 highest=602 log=603
+
+  ─────────────────────────────────────────────────────
+  Starting migration of manyfds-prog.py [PID 32144]
+    from : almanode1 (x.x.x.x)
+    to   : almanode2   (x.x.x.x)  [node ID 378]
+    tool : raw /proc/mattx/admin   (run on almanode1)
+  ─────────────────────────────────────────────────────
+[PASS] manyfds: process with 600 open files hosted on almanode2
+[PASS] manyfds: all sampled fds (low, ~256, high, dup 900) read their own file after the migration (11 ticks, 0 bad)
+[PASS] manyfds: O_APPEND log at a high fd keeps growing on the home node in order (9 -> 20 lines)
+[PASS] manyfds: no oops on almanode1
+[PASS] manyfds: no oops on almanode2
+
+==============================
+ManyFds Results: 5 passed, 0 failed
+==============================

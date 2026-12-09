@@ -1,0 +1,30 @@
+==============================
+mattx commit: 9a562b45658c1e83b722de31356ebf36fd4973e4
+mattx source: brainmatt/mattx@2.0-dev
+almanode1 kernel: 6.12.0-211.65.1.el10_2.x86_64
+almanode1 glibc: 2.39 glibc-2.39-142.el10_2.alma.1.x86_64 
+almanode2 kernel: 6.12.0-211.65.1.el10_2.x86_64
+mattx module on almanode1: loaded CAD3B2CB6C4413BFB7EDDE7 = built CAD3B2CB6C4413BFB7EDDE7 (OK)
+mattx module on almanode2: loaded CAD3B2CB6C4413BFB7EDDE7 = built CAD3B2CB6C4413BFB7EDDE7 (OK)
+==============================
+=== threadtest 4: threads created on almanode2, then recalled home to almanode1 (mattx#9) ===
+  worker PID 41126 (still in its 15 s startup sleep, no threads yet)
+[PASS] threads-1a: the kernel registered PID 41126 as migrated to node 378
+[PASS] threads-1: worker migrated to almanode2 before it spawned its threads
+  waiting for the 4 threads to be created on almanode2 ...
+[PASS] threads-2: 4 threads created on almanode2 (5 tasks of threadtest there)
+  recalling the worker home to almanode1 ...
+[PASS] threads-3: worker is back on almanode1 after the recall (STAT=Sl, nothing left on almanode2)
+  waiting for the teardown wave (pthread_cancel/pthread_join = futex) ...
+[PASS] threads-4: teardown completed (pthread_join returned, 'Threads destroyed')
+[PASS] threads-5: the worker is still alive after the teardown
+  tail of the worker log:
+    [Worker] Threads spawned. Mother is ticking for 60 seconds...
+      [Thread 0] Born and ticking! (TID: 42159)
+      [Thread 1] Born and ticking! (TID: 42160)
+      [Thread 2] Born and ticking! (TID: 42161)
+      [Thread 3] Born and ticking! (TID: 42162)
+      [Thread 0] (TID: 42159) Still aliv[PASS] threads: no kernel oops on almanode1
+[PASS] threads: no kernel oops on almanode2
+
+Threads Results: 8 passed, 0 failed

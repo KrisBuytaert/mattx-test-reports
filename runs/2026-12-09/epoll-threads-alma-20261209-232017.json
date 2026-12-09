@@ -1,0 +1,83 @@
+{
+  "schema": "mattx-test-run/1",
+  "id": "epoll-threads-alma-20261209-232017",
+  "suite": "epoll-threads",
+  "distro": "alma",
+  "report": "epoll-threads-alma-20261209-232017.txt",
+  "started": "2026-12-09T22:20:17Z",
+  "finished": "2026-12-09T22:21:04Z",
+  "duration_s": 47.1,
+  "outcome": "pass",
+  "completed": true,
+  "node_unreachable_lines": 0,
+  "counts": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0
+  },
+  "mattx": {
+    "commit": "9a562b45658c1e83b722de31356ebf36fd4973e4",
+    "source": "brainmatt/mattx@2.0-dev",
+    "branch": "2.0-dev"
+  },
+  "environment": {
+    "kernel": "6.12.0-211.65.1.el10_2.x86_64",
+    "kernels": {
+      "almanode1": "6.12.0-211.65.1.el10_2.x86_64",
+      "almanode2": "6.12.0-211.65.1.el10_2.x86_64"
+    },
+    "glibc": {
+      "almanode1": "2.39"
+    }
+  },
+  "ci": {
+    "run_url": "https://forgejo.lab.kribu.be/vox/mattx-testsuite/actions/runs/424",
+    "run_id": "636",
+    "run_number": "424",
+    "workflow": "mattx-ci"
+  },
+  "cases": [
+    {
+      "id": "epoll-1",
+      "name": "3 events on almanode1 before the migration",
+      "outcome": "pass",
+      "finished": "2026-12-09T22:20:25Z",
+      "duration_s": 8.1
+    },
+    {
+      "id": "epoll-1b",
+      "name": "the kernel registered PID 43042 as migrated to node 378",
+      "outcome": "pass",
+      "finished": "2026-12-09T22:20:28Z",
+      "duration_s": 2.9
+    },
+    {
+      "id": "epoll-2",
+      "name": "the process keeps producing events on almanode2 (12 -> 22)",
+      "outcome": "pass",
+      "finished": "2026-12-09T22:20:44Z",
+      "duration_s": 16.3
+    },
+    {
+      "id": "epoll-3",
+      "name": "still producing events after the recall home (30 -> 40)",
+      "outcome": "pass",
+      "finished": "2026-12-09T22:21:02Z",
+      "duration_s": 18.6
+    },
+    {
+      "id": "epoll",
+      "name": "no kernel oops on almanode1",
+      "outcome": "pass",
+      "finished": "2026-12-09T22:21:03Z",
+      "duration_s": 0.9
+    },
+    {
+      "id": "epoll",
+      "name": "no kernel oops on almanode2",
+      "outcome": "pass",
+      "finished": "2026-12-09T22:21:04Z",
+      "duration_s": 0.3
+    }
+  ]
+}
