@@ -1,0 +1,30 @@
+==============================
+mattx commit: 39468ca316aa974f45c957a55878334bfa40f339
+mattx source: brainmatt/mattx@2.0-dev
+almanode1 kernel: 6.12.0-211.65.1.el10_2.x86_64
+almanode1 glibc: 2.39 glibc-2.39-142.el10_2.alma.1.x86_64 
+almanode2 kernel: 6.12.0-211.65.1.el10_2.x86_64
+mattx module on almanode1: loaded FD8A98AD63212AB5C41A139 = built FD8A98AD63212AB5C41A139 (OK)
+mattx module on almanode2: loaded FD8A98AD63212AB5C41A139 = built FD8A98AD63212AB5C41A139 (OK)
+==============================
+=== threadtest 4: threads created on almanode2, then recalled home to almanode1 (mattx#9) ===
+  worker PID 41270 (still in its 15 s startup sleep, no threads yet)
+[PASS] threads-1a: the kernel registered PID 41270 as migrated to node 378
+[PASS] threads-1: worker migrated to almanode2 before it spawned its threads
+  waiting for the 4 threads to be created on almanode2 ...
+[PASS] threads-2: 4 threads created on almanode2 (5 tasks of threadtest there)
+  recalling the worker home to almanode1 ...
+[PASS] threads-3: worker is back on almanode1 after the recall (STAT=Sl, nothing left on almanode2)
+  waiting for the teardown wave (pthread_cancel/pthread_join = futex) ...
+[PASS] threads-4: teardown completed (pthread_join returned, 'Threads destroyed')
+[PASS] threads-5: the worker is still alive after the teardown
+  tail of the worker log:
+      [Thread 2] (TID: 15449) Still alive and calculating... (55 seconds)
+    [Worker] Mother Tick 60/60 seconds... (Mother PID: 41270)
+    [Worker] --- TEARING DOWN THREADS (futex / exit) ---
+    [Worker] Threads destroyed. Sleeping 10 seconds before next wave...
+    
+    [Worker] --- SPAWNING 4 THREADS (clone3 / CLONE_VM[PASS] threads: no kernel oops on almanode1
+[PASS] threads: no kernel oops on almanode2
+
+Threads Results: 8 passed, 0 failed
