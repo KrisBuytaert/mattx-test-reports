@@ -1,0 +1,55 @@
+{
+  "schema": "mattx-test-run/1",
+  "id": "test-admin-input-alma-20261213-020358",
+  "suite": "test-admin-input",
+  "distro": "alma",
+  "report": "test-admin-input-alma-20261213-020358.txt",
+  "started": "2026-12-13T01:03:58Z",
+  "finished": "2026-12-13T01:04:10Z",
+  "duration_s": 12.6,
+  "outcome": "pass",
+  "completed": true,
+  "node_unreachable_lines": 0,
+  "counts": {
+    "total": 2,
+    "passed": 2,
+    "failed": 0
+  },
+  "mattx": {
+    "commit": "9b6de0bdb360c94115fe58ed3d727c5d9a6b868e",
+    "source": "brainmatt/mattx@2.0-dev",
+    "branch": "2.0-dev"
+  },
+  "environment": {
+    "kernel": "6.12.0-211.65.1.el10_2.x86_64",
+    "kernels": {
+      "almanode1": "6.12.0-211.65.1.el10_2.x86_64",
+      "almanode2": "6.12.0-211.65.1.el10_2.x86_64"
+    },
+    "glibc": {
+      "almanode1": "2.39"
+    }
+  },
+  "ci": {
+    "run_url": "https://forgejo.lab.kribu.be/vox/mattx-testsuite/actions/runs/432",
+    "run_id": "644",
+    "run_number": "432",
+    "workflow": "mattx-ci"
+  },
+  "cases": [
+    {
+      "id": "admin-27",
+      "name": "(nonexistent pid): almanode1 survived",
+      "outcome": "pass",
+      "finished": "2026-12-13T01:04:05Z",
+      "duration_s": 7.3
+    },
+    {
+      "id": "admin-37",
+      "name": "(zombie pid 40530): almanode1 survived",
+      "outcome": "pass",
+      "finished": "2026-12-13T01:04:10Z",
+      "duration_s": 5.1
+    }
+  ]
+}
