@@ -1,0 +1,55 @@
+{
+  "schema": "mattx-test-run/1",
+  "id": "test-admin-input-fed-20261213-043239",
+  "suite": "test-admin-input",
+  "distro": "fed",
+  "report": "test-admin-input-fed-20261213-043239.txt",
+  "started": "2026-12-13T03:32:39Z",
+  "finished": "2026-12-13T03:32:50Z",
+  "duration_s": 11.1,
+  "outcome": "pass",
+  "completed": true,
+  "node_unreachable_lines": 0,
+  "counts": {
+    "total": 2,
+    "passed": 2,
+    "failed": 0
+  },
+  "mattx": {
+    "commit": "f0c8eb916ed7371506aa24ffde4d7e85fe6896b0",
+    "source": "brainmatt/mattx@2.0-dev",
+    "branch": "2.0-dev"
+  },
+  "environment": {
+    "kernel": "7.2.11-200.fc44.x86_64",
+    "kernels": {
+      "fednode1": "7.2.11-200.fc44.x86_64",
+      "fednode2": "7.2.11-200.fc44.x86_64"
+    },
+    "glibc": {
+      "fednode1": "2.43"
+    }
+  },
+  "ci": {
+    "run_url": "https://forgejo.lab.kribu.be/vox/mattx-testsuite/actions/runs/434",
+    "run_id": "646",
+    "run_number": "434",
+    "workflow": "mattx-ci-other-distros"
+  },
+  "cases": [
+    {
+      "id": "admin-27",
+      "name": "(nonexistent pid): fednode1 survived",
+      "outcome": "pass",
+      "finished": "2026-12-13T03:32:45Z",
+      "duration_s": 6.1
+    },
+    {
+      "id": "admin-37",
+      "name": "(zombie pid 23760): fednode1 survived",
+      "outcome": "pass",
+      "finished": "2026-12-13T03:32:49Z",
+      "duration_s": 4.8
+    }
+  ]
+}

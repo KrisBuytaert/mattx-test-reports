@@ -1,0 +1,49 @@
+==============================
+mattx commit: f0c8eb916ed7371506aa24ffde4d7e85fe6896b0
+mattx source: brainmatt/mattx@2.0-dev
+fednode1 kernel: 7.2.11-200.fc44.x86_64
+fednode1 glibc: 2.43 glibc-2.43-9.fc44.x86_64 
+fednode2 kernel: 7.2.11-200.fc44.x86_64
+mattx module on fednode1: not loaded
+mattx module on fednode2: not loaded
+==============================
+=== epoll_wait(-1) in one thread, eventfd writer in another, across migration (mattx#14) ===
+[PASS] epoll-1: 4 events on fednode1 before the migration
+[PASS] epoll-1b: the kernel registered PID 27418 as migrated to node 498
+[PASS] epoll-2: the process keeps producing events on fednode2 (13 -> 23)
+[FAIL] epoll-3: no progress after the recall home (24 -> 24 events in 30 s)
+  --- diagnostics (after the recall) ---
+  threads on fednode1:
+  threads on fednode2:
+  fednode1 dmesg (RECALL/IMPORT/HIJACK/WORMHOLE/oops), last 12:
+    [  866.165830] MattX:[IMPORT] Return memory transferred successfully! Pages: 2693
+    [  866.167009] MattX:[RECALL] Deputy PID 27418 is stopped (waited 0 ms), injecting its registers
+    [  866.168471] MattX:[SIGNAL] RECALL PID 27418: dispositions applied: SigCgt 0x0000000100000000 -> 0x0000000100000000, SigIgn 0x0000000000000007 -> 0x0000000000000007
+    [  866.171503] MattX:[RECALL] Inject TID 27418 <- remote TID 11437: RIP 0x7ff2eaa4d352 RSP 0x7ffcb907f1d8 RAX 0x20 ORIG_AX 0x1 FLAGS 0x246
+    [  866.173094] MattX:[RECALL] FPU restore TID 27418 (remote TID 11437): 968 bytes, last_cpu was 0, task_cpu is 1 -> register reload forced
+    [  866.174584] MattX:[SIGNAL] RECALL TID 27418 (remote TID 11437): blocked mask 0x0000000000000000 -> 0x0000000000000000
+    [  866.175902] MattX:[RECALL] Inject TID 27419 <- remote TID 11438: RIP 0x7ff2eaa4d352 RSP 0x7ff2ea9cdd98 RAX 0xfffffffffffffdfc ORIG_AX 0xe6 FLAGS 0x246
+    [  866.177506] MattX:[RECALL] FPU restore TID 27419 (remote TID 11438): 968 bytes, last_cpu was 0, task_cpu is 1 -> register reload forced
+    [  866.179055] MattX:[SIGNAL] RECALL TID 27419 (remote TID 11438): blocked mask 0x0000000000000000 -> 0x0000000000000000
+    [  866.184401] MattX:[IMPORT] Deputy Brain Restored. New Mother RIP: 0x7ff2eaa4d352
+    [  866.185850] MattX:[IMPORT] Registered RETURN clock-offset fixup for PID 27418: 1341662142 ns (2 threads)
+    [  866.187453] MattX:[IMPORT] Welcome home! Waking Gang Deputy PID 27418
+  fednode2 dmesg (RECALL/EXTRACT/DRAIN/RPC), last 12:
+    [  865.729448] MattX:[MIGRATE] -> VMA 5: Sending page 512/2559 (Offset: 0x200000, Payload: 4112 bytes)...
+    [  865.732533] MattX:[MIGRATE] -> VMA 5: Sending page 768/2559 (Offset: 0x300000, Payload: 4112 bytes)...
+    [  865.738879] MattX:[MIGRATE] -> VMA 5: Sending page 1024/2559 (Offset: 0x400000, Payload: 4112 bytes)...
+    [  865.742489] MattX:[MIGRATE] -> VMA 5: Sending page 1280/2559 (Offset: 0x500000, Payload: 4112 bytes)...
+    [  865.745264] MattX:[MIGRATE] -> VMA 5: Sending page 1536/2559 (Offset: 0x600000, Payload: 4112 bytes)...
+    [  865.748531] MattX:[MIGRATE] -> VMA 5: Sending page 1792/2559 (Offset: 0x700000, Payload: 4112 bytes)...
+    [  865.753944] MattX:[MIGRATE] -> VMA 5: Sending page 2048/2559 (Offset: 0x800000, Payload: 4112 bytes)...
+    [  865.757726] MattX:[MIGRATE] -> VMA 5: Sending page 2304/2559 (Offset: 0x900000, Payload: 4112 bytes)...
+    [  865.766382] MattX:[MIGRATE] -> VMA 6: Sending page 0/67 (Offset: 0x0, Payload: 4112 bytes)...
+    [  865.773390] MattX:[MIGRATE] -> VMA 7: Sending page 0/33 (Offset: 0x0, Payload: 4112 bytes)...
+    [  865.779429] MattX:[MIGRATE] Return pipeline complete. Sending RETURN_DONE signal.
+    [  865.780878] MattX:[RECALL] Executing local Surrogate PID 11437...
+  fednode1 mattx_recv threads:
+    21825 mattx_recv_498 S
+[PASS] epoll: no kernel oops on fednode1
+[PASS] epoll: no kernel oops on fednode2
+
+Epoll-Threads Results: 5 passed, 1 failed
