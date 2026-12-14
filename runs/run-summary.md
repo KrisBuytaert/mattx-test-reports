@@ -3160,6 +3160,7 @@
 | 6.12.0-211.65.1.el10_2.x86_64 | [b29400237dc4](https://github.com/brainmatt/mattx/commit/b29400237dc41785c89b15ba9564f99d1e69daba) | brainmatt/mattx@2.0-dev | test-admin-input (alma) | 2026-12-14 01:04 | ✅ all 2 passed |
 | 6.12.0-211.65.1.el10_2.x86_64 | [b29400237dc4](https://github.com/brainmatt/mattx/commit/b29400237dc41785c89b15ba9564f99d1e69daba) | brainmatt/mattx@2.0-dev | threads (alma) | 2026-12-14 01:04 | ✅ all 7 passed |
 | 6.12.0-211.65.1.el10_2.x86_64 | [b29400237dc4](https://github.com/brainmatt/mattx/commit/b29400237dc41785c89b15ba9564f99d1e69daba) | brainmatt/mattx@2.0-dev | epoll-threads (alma) | 2026-12-14 01:05 | ✅ all 6 passed |
+| 6.12.0-211.65.1.el10_2.x86_64 | [b29400237dc4](https://github.com/brainmatt/mattx/commit/b29400237dc41785c89b15ba9564f99d1e69daba) | brainmatt/mattx@2.0-dev | eessi-full (alma) | 2026-12-14 01:27 | ❌ 2 failed, 63 passed — FAIL: tensorflow-3: training loop not actually running on almanode2 after migration; nextflow-3: task present and running on almanode2, but tick count did not advance (0 -> 0) -- looks alive but not making progress |
 | 6.12.0-211.65.1.el10_2.x86_64 | b401a0e97721 | unknown | run-tests (alma) | 2026-10-14 22:48 | ✅ all 29 passed |
 | 6.12.0-211.65.1.el10_2.x86_64 | b401a0e97721 | unknown | dsm (alma) | 2026-10-14 22:51 | ✅ all 11 passed |
 | 6.12.0-211.65.1.el10_2.x86_64 | b401a0e97721 | unknown | test-dsm-mesi3 (alma) | 2026-10-14 22:57 | ✅ all 15 passed |
