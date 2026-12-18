@@ -1,0 +1,145 @@
+{
+  "schema": "mattx-test-run/1",
+  "id": "test-mattxfs-umount-alma-20261218-023712",
+  "suite": "test-mattxfs-umount",
+  "distro": "alma",
+  "report": "test-mattxfs-umount-alma-20261218-023712.txt",
+  "started": "2026-12-18T01:37:12Z",
+  "finished": "2026-12-18T01:37:24Z",
+  "duration_s": 12.1,
+  "outcome": "pass",
+  "completed": true,
+  "node_unreachable_lines": 0,
+  "counts": {
+    "total": 15,
+    "passed": 15,
+    "failed": 0
+  },
+  "mattx": {
+    "commit": "c93b985083be9e8ae8e72213c685bca2a2dda831",
+    "source": "brainmatt/mattx@2.0-dev",
+    "branch": "2.0-dev"
+  },
+  "environment": {
+    "kernel": "6.12.0-211.65.1.el10_2.x86_64",
+    "kernels": {
+      "almanode1": "6.12.0-211.65.1.el10_2.x86_64"
+    },
+    "glibc": {
+      "almanode1": "2.39"
+    }
+  },
+  "ci": {
+    "run_url": "https://forgejo.lab.kribu.be/vox/mattx-testsuite/actions/runs/444",
+    "run_id": "656",
+    "run_number": "444",
+    "workflow": "mattx-ci"
+  },
+  "cases": [
+    {
+      "id": "umount-1",
+      "name": "looked up 601 directory entries below /mattxfs",
+      "outcome": "pass",
+      "finished": "2026-12-18T01:37:16Z",
+      "duration_s": 4.7
+    },
+    {
+      "id": "umount-1",
+      "name": "umount /mattxfs returned",
+      "outcome": "pass",
+      "finished": "2026-12-18T01:37:16Z",
+      "duration_s": 0.2
+    },
+    {
+      "id": "umount-1",
+      "name": "almanode1 did not reboot",
+      "outcome": "pass",
+      "finished": "2026-12-18T01:37:17Z",
+      "duration_s": 0.2
+    },
+    {
+      "id": "umount-1",
+      "name": "no 'Busy inodes'/oops/BUG in dmesg on almanode1",
+      "outcome": "pass",
+      "finished": "2026-12-18T01:37:17Z",
+      "duration_s": 0.2
+    },
+    {
+      "id": "umount-1",
+      "name": "/mattxfs mounted again",
+      "outcome": "pass",
+      "finished": "2026-12-18T01:37:18Z",
+      "duration_s": 0.7
+    },
+    {
+      "id": "umount-2",
+      "name": "looked up 601 directory entries below /mattxfs",
+      "outcome": "pass",
+      "finished": "2026-12-18T01:37:19Z",
+      "duration_s": 1.8
+    },
+    {
+      "id": "umount-2",
+      "name": "umount /mattxfs returned",
+      "outcome": "pass",
+      "finished": "2026-12-18T01:37:20Z",
+      "duration_s": 0.2
+    },
+    {
+      "id": "umount-2",
+      "name": "almanode1 did not reboot",
+      "outcome": "pass",
+      "finished": "2026-12-18T01:37:20Z",
+      "duration_s": 0.2
+    },
+    {
+      "id": "umount-2",
+      "name": "no 'Busy inodes'/oops/BUG in dmesg on almanode1",
+      "outcome": "pass",
+      "finished": "2026-12-18T01:37:20Z",
+      "duration_s": 0.3
+    },
+    {
+      "id": "umount-2",
+      "name": "/mattxfs mounted again",
+      "outcome": "pass",
+      "finished": "2026-12-18T01:37:21Z",
+      "duration_s": 0.5
+    },
+    {
+      "id": "umount-3",
+      "name": "looked up 601 directory entries below /mattxfs",
+      "outcome": "pass",
+      "finished": "2026-12-18T01:37:22Z",
+      "duration_s": 1.6
+    },
+    {
+      "id": "umount-3",
+      "name": "umount /mattxfs returned",
+      "outcome": "pass",
+      "finished": "2026-12-18T01:37:23Z",
+      "duration_s": 0.3
+    },
+    {
+      "id": "umount-3",
+      "name": "almanode1 did not reboot",
+      "outcome": "pass",
+      "finished": "2026-12-18T01:37:23Z",
+      "duration_s": 0.2
+    },
+    {
+      "id": "umount-3",
+      "name": "no 'Busy inodes'/oops/BUG in dmesg on almanode1",
+      "outcome": "pass",
+      "finished": "2026-12-18T01:37:23Z",
+      "duration_s": 0.3
+    },
+    {
+      "id": "umount-3",
+      "name": "/mattxfs mounted again",
+      "outcome": "pass",
+      "finished": "2026-12-18T01:37:24Z",
+      "duration_s": 0.5
+    }
+  ]
+}
