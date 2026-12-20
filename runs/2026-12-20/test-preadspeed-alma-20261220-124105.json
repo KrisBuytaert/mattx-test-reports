@@ -1,0 +1,69 @@
+{
+  "schema": "mattx-test-run/1",
+  "id": "test-preadspeed-alma-20261220-124105",
+  "suite": "test-preadspeed",
+  "distro": "alma",
+  "report": "test-preadspeed-alma-20261220-124105.txt",
+  "started": "2026-12-20T11:41:05Z",
+  "finished": "2026-12-20T11:44:23Z",
+  "duration_s": 198.6,
+  "outcome": "fail",
+  "completed": true,
+  "node_unreachable_lines": 0,
+  "counts": {
+    "total": 4,
+    "passed": 3,
+    "failed": 1
+  },
+  "mattx": {
+    "commit": "ba9aca98fbf97ceae69c787b79230e8299121e81",
+    "source": "KrisBuytaert/mattx@fix/serialize-migrations",
+    "branch": "fix/serialize-migrations"
+  },
+  "environment": {
+    "kernel": "6.12.0-211.65.1.el10_2.x86_64",
+    "kernels": {
+      "almanode1": "6.12.0-211.65.1.el10_2.x86_64",
+      "almanode2": "6.12.0-211.65.1.el10_2.x86_64"
+    },
+    "glibc": {
+      "almanode1": "2.39"
+    }
+  },
+  "ci": {
+    "run_url": "https://forgejo.lab.kribu.be/vox/mattx-testsuite/actions/runs/447",
+    "run_id": "659",
+    "run_number": "447",
+    "workflow": "mattx-ci"
+  },
+  "cases": [
+    {
+      "id": "preadspeed",
+      "name": "process hosted on almanode2",
+      "outcome": "pass",
+      "finished": "2026-12-20T11:41:14Z",
+      "duration_s": 9.8
+    },
+    {
+      "id": "preadspeed",
+      "name": "no result after 150s (last progress: PROG 6291456 162.60) -- bulk pread64 of the migrated process is far too slow (mattx#74)",
+      "outcome": "fail",
+      "finished": "2026-12-20T11:44:22Z",
+      "duration_s": 187.3
+    },
+    {
+      "id": "preadspeed",
+      "name": "no oops on almanode1",
+      "outcome": "pass",
+      "finished": "2026-12-20T11:44:23Z",
+      "duration_s": 1.3
+    },
+    {
+      "id": "preadspeed",
+      "name": "no oops on almanode2",
+      "outcome": "pass",
+      "finished": "2026-12-20T11:44:23Z",
+      "duration_s": 0.3
+    }
+  ]
+}
