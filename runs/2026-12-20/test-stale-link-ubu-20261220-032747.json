@@ -1,0 +1,62 @@
+{
+  "schema": "mattx-test-run/1",
+  "id": "test-stale-link-ubu-20261220-032747",
+  "suite": "test-stale-link",
+  "distro": "ubu",
+  "report": "test-stale-link-ubu-20261220-032747.txt",
+  "started": "2026-12-20T02:27:47Z",
+  "finished": "2026-12-20T02:28:08Z",
+  "duration_s": 21.3,
+  "outcome": "pass",
+  "completed": true,
+  "node_unreachable_lines": 0,
+  "counts": {
+    "total": 3,
+    "passed": 3,
+    "failed": 0
+  },
+  "mattx": {
+    "commit": "91a0f5e83adb8731d09bd4c047aa18f68d029561",
+    "source": "brainmatt/mattx@2.0-dev",
+    "branch": "2.0-dev"
+  },
+  "environment": {
+    "kernel": "7.0.0-48-generic",
+    "kernels": {
+      "ubunode1": "7.0.0-48-generic",
+      "ubunode2": "7.0.0-48-generic"
+    },
+    "glibc": {
+      "ubunode1": "2.43"
+    }
+  },
+  "ci": {
+    "run_url": "https://forgejo.lab.kribu.be/vox/mattx-testsuite/actions/runs/446",
+    "run_id": "658",
+    "run_number": "446",
+    "workflow": "mattx-ci-other-distros"
+  },
+  "cases": [
+    {
+      "id": "test5",
+      "name": "migtest migrated normally to ubunode2 (stale-link condition not present this run)",
+      "outcome": "pass",
+      "finished": "2026-12-20T02:28:07Z",
+      "duration_s": 20.3
+    },
+    {
+      "id": "test5",
+      "name": "no oops on ubunode1",
+      "outcome": "pass",
+      "finished": "2026-12-20T02:28:08Z",
+      "duration_s": 0.8
+    },
+    {
+      "id": "test5",
+      "name": "no oops on ubunode2",
+      "outcome": "pass",
+      "finished": "2026-12-20T02:28:08Z",
+      "duration_s": 0.2
+    }
+  ]
+}
