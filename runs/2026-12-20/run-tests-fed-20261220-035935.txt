@@ -1,0 +1,270 @@
+==============================
+mattx commit: 91a0f5e83adb8731d09bd4c047aa18f68d029561
+mattx source: brainmatt/mattx@2.0-dev
+fednode1 kernel: 7.2.11-200.fc44.x86_64
+fednode1 glibc: 2.43 glibc-2.43-9.fc44.x86_64 
+fednode2 kernel: 7.2.11-200.fc44.x86_64
+mattx module on fednode1: not loaded
+mattx module on fednode2: not loaded
+==============================
+[setup] cleaning up stale test processes...
+
+=== Pre-flight: cluster state ===
+  Cluster OK
+    fednode1: ID=497  IP=x.x.x.x
+    fednode2: ID=498  IP=x.x.x.x
+
+=== Test 1: Basic migration (migtest) ===
+
+  mattx@fednode1 (x.x.x.x)$ ps -eo pid,ppid,user,stat,%cpu,etime,cmd --no-headers | grep -iE -- 'migtest' | grep -v grep
+      1442160       1 mattx    S     0.0       00:02 migtest
+      1442161 1442160 mattx    R    96.4       00:02 migtest
+
+  ─────────────────────────────────────────────────────
+  Starting migration of migtest [PID 1442161]
+    from : fednode1 (x.x.x.x)
+    to   : fednode2   (x.x.x.x)  [node ID 498]
+    tool : raw /proc/mattx/admin   (run on fednode1)
+  ─────────────────────────────────────────────────────
+
+  After forward migration:
+  Deputy export tracker on fednode1 (/proc/mattx/remote):
+   1442161:498  ← Deputy PID 1442161 is exported to node 498
+  mattx@fednode2 (x.x.x.x)$ ps -eo pid,ppid,user,stat,%cpu,etime,cmd --no-headers | grep -iE -- 'migtest' | grep -v grep
+      1282449       2 mattx    R    41.4       00:03 migtest
+[PASS] test1: Deputy present on fednode1 (/proc/mattx/remote)
+[PASS] test1: Surrogate running on fednode2
+
+  ─────────────────────────────────────────────────────
+  Starting migration of migtest [PID 1442161]
+    from : fednode2 (x.x.x.x)
+    to   : fednode1   (x.x.x.x)  [node ID home]
+    (admin command issued on fednode1, the home node -- not on fednode2, where the job actually is)
+    tool : raw /proc/mattx/admin   (run on fednode1)
+  ─────────────────────────────────────────────────────
+
+  After return migration:
+  mattx@fednode1 (x.x.x.x)$ ps -eo pid,ppid,user,stat,%cpu,etime,cmd --no-headers | grep -iE -- 'migtest' | grep -v grep
+      1442160       1 mattx    S     0.0       00:15 migtest
+      1442161 1442160 mattx    R    37.1       00:15 migtest
+[PASS] test1: migtest (PID 1442161) returned to fednode1
+[PASS] test1: no oops on fednode1
+[PASS] test1: no oops on fednode2
+
+=== Test 2: Network wormhole (servertestpoll) ===
+[FAIL] test2: servertestpoll worker did not start
+[PASS] test2: no oops on fednode1
+[PASS] test2: no oops on fednode2
+
+  To reproduce manually, set these in your shell first:
+    export MATTX_KEY="<path-to-test>/keys/mattx_test"
+    # AlmaLinux: N1=x.x.x.x  N2=x.x.x.x
+    # Debian:    N1=x.x.x.x  N2=x.x.x.x
+    export N1=x.x.x.x
+    export N2=x.x.x.x
+    export SSH="ssh -i $MATTX_KEY -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null mattx@"
+    export N2_ID=$($SSH${N2} 'cat /proc/mattx/nodes' | awk '/\(Local\)/{print $1}')
+
+  ── Test 2 repro: network wormhole (servertestpoll) ──────────────────────
+    # 1. Start server on node1
+    $SSH${N1} 'servertestpoll &>/tmp/server.log & echo $!'
+    export PID=<pid-from-above>
+
+    # 2. Verify reachable from node2 before migration
+    $SSH${N2} "nc -z $N1 8080 && echo reachable"
+
+    # 3. Migrate to node2
+    $SSH${N1} "echo 'migrate $PID $N2_ID' | sudo tee /proc/mattx/admin"; sleep 5
+    $SSH${N2} 'ps aux | grep servertestpoll'          # expect: Surrogate on node2
+
+    # 4. Wormhole check: still serves on node1's IP after migration
+    $SSH${N2} "nc -z $N1 8080 && echo wormhole-ok"
+
+    # Cleanup + oops check
+    $SSH${N1} "kill $PID 2>/dev/null; true"
+    $SSH${N1} 'sudo dmesg | grep -E "Oops|BUG:"'
+    $SSH${N2} 'sudo dmesg | grep -E "Oops|BUG:"'
+  ─────────────────────────────────────────────────────────────────────────
+
+=== Test 3: Pingpong (5 cycles) ===
+
+  mattx@fednode1 (x.x.x.x)$ ps -eo pid,ppid,user,stat,%cpu,etime,cmd --no-headers | grep -iE -- 'migtest' | grep -v grep
+      1442909       1 mattx    S     0.0       00:02 migtest
+      1442910 1442909 mattx    R    96.7       00:02 migtest
+
+  -- Cycle 1/5 --
+
+  ─────────────────────────────────────────────────────
+  Starting migration of migtest [PID 1442910]
+    from : fednode1 (x.x.x.x)
+    to   : fednode2   (x.x.x.x)  [node ID 498]
+    tool : raw /proc/mattx/admin   (run on fednode1)
+  ─────────────────────────────────────────────────────
+  mattx@fednode2 (x.x.x.x)$ ps -eo pid,ppid,user,stat,%cpu,etime,cmd --no-headers | grep -iE -- 'migtest' | grep -v grep
+      1282680       2 mattx    R    45.2       00:06 migtest
+[PASS] test3: cycle 1 forward — migtest on fednode2
+
+  ─────────────────────────────────────────────────────
+  Starting migration of migtest [PID 1442910]
+    from : fednode2 (x.x.x.x)
+    to   : fednode1   (x.x.x.x)  [node ID home]
+    (admin command issued on fednode1, the home node -- not on fednode2, where the job actually is)
+    tool : raw /proc/mattx/admin   (run on fednode1)
+  ─────────────────────────────────────────────────────
+  mattx@fednode1 (x.x.x.x)$ ps -eo pid,ppid,user,stat,%cpu,etime,cmd --no-headers | grep -iE -- 'migtest' | grep -v grep
+      1442909       1 mattx    S     0.0       00:16 migtest
+      1442910 1442909 mattx    R    54.2       00:16 migtest
+[PASS] test3: cycle 1 return — migtest back on fednode1
+
+  -- Cycle 2/5 --
+
+  ─────────────────────────────────────────────────────
+  Starting migration of migtest [PID 1442910]
+    from : fednode1 (x.x.x.x)
+    to   : fednode2   (x.x.x.x)  [node ID 498]
+    tool : raw /proc/mattx/admin   (run on fednode1)
+  ─────────────────────────────────────────────────────
+  mattx@fednode2 (x.x.x.x)$ ps -eo pid,ppid,user,stat,%cpu,etime,cmd --no-headers | grep -iE -- 'migtest' | grep -v grep
+      1282788       2 mattx    R    44.8       00:06 migtest
+[PASS] test3: cycle 2 forward — migtest on fednode2
+
+  ─────────────────────────────────────────────────────
+  Starting migration of migtest [PID 1442910]
+    from : fednode2 (x.x.x.x)
+    to   : fednode1   (x.x.x.x)  [node ID home]
+    (admin command issued on fednode1, the home node -- not on fednode2, where the job actually is)
+    tool : raw /proc/mattx/admin   (run on fednode1)
+  ─────────────────────────────────────────────────────
+  mattx@fednode1 (x.x.x.x)$ ps -eo pid,ppid,user,stat,%cpu,etime,cmd --no-headers | grep -iE -- 'migtest' | grep -v grep
+      1442909       1 mattx    S     0.0       00:30 migtest
+      1442910 1442909 mattx    R    50.5       00:30 migtest
+[PASS] test3: cycle 2 return — migtest back on fednode1
+
+  -- Cycle 3/5 --
+
+  ─────────────────────────────────────────────────────
+  Starting migration of migtest [PID 1442910]
+    from : fednode1 (x.x.x.x)
+    to   : fednode2   (x.x.x.x)  [node ID 498]
+    tool : raw /proc/mattx/admin   (run on fednode1)
+  ─────────────────────────────────────────────────────
+  mattx@fednode2 (x.x.x.x)$ ps -eo pid,ppid,user,stat,%cpu,etime,cmd --no-headers | grep -iE -- 'migtest' | grep -v grep
+      1282931       2 mattx    R    45.0       00:06 migtest
+[PASS] test3: cycle 3 forward — migtest on fednode2
+
+  ─────────────────────────────────────────────────────
+  Starting migration of migtest [PID 1442910]
+    from : fednode2 (x.x.x.x)
+    to   : fednode1   (x.x.x.x)  [node ID home]
+    (admin command issued on fednode1, the home node -- not on fednode2, where the job actually is)
+    tool : raw /proc/mattx/admin   (run on fednode1)
+  ─────────────────────────────────────────────────────
+  mattx@fednode1 (x.x.x.x)$ ps -eo pid,ppid,user,stat,%cpu,etime,cmd --no-headers | grep -iE -- 'migtest' | grep -v grep
+      1442909       1 mattx    S     0.0       00:44 migtest
+      1442910 1442909 mattx    R    49.0       00:44 migtest
+[PASS] test3: cycle 3 return — migtest back on fednode1
+
+  -- Cycle 4/5 --
+
+  ─────────────────────────────────────────────────────
+  Starting migration of migtest [PID 1442910]
+    from : fednode1 (x.x.x.x)
+    to   : fednode2   (x.x.x.x)  [node ID 498]
+    tool : raw /proc/mattx/admin   (run on fednode1)
+  ─────────────────────────────────────────────────────
+  mattx@fednode2 (x.x.x.x)$ ps -eo pid,ppid,user,stat,%cpu,etime,cmd --no-headers | grep -iE -- 'migtest' | grep -v grep
+      1283049       2 mattx    T    43.6       00:06 migtest
+[PASS] test3: cycle 4 forward — migtest on fednode2
+
+  ─────────────────────────────────────────────────────
+  Starting migration of migtest [PID 1442910]
+    from : fednode2 (x.x.x.x)
+    to   : fednode1   (x.x.x.x)  [node ID home]
+    (admin command issued on fednode1, the home node -- not on fednode2, where the job actually is)
+    tool : raw /proc/mattx/admin   (run on fednode1)
+  ─────────────────────────────────────────────────────
+  mattx@fednode1 (x.x.x.x)$ ps -eo pid,ppid,user,stat,%cpu,etime,cmd --no-headers | grep -iE -- 'migtest' | grep -v grep
+      1442909       1 mattx    S     0.0       00:59 migtest
+      1442910 1442909 mattx    R    48.4       00:59 migtest
+[PASS] test3: cycle 4 return — migtest back on fednode1
+
+  -- Cycle 5/5 --
+
+  ─────────────────────────────────────────────────────
+  Starting migration of migtest [PID 1442910]
+    from : fednode1 (x.x.x.x)
+    to   : fednode2   (x.x.x.x)  [node ID 498]
+    tool : raw /proc/mattx/admin   (run on fednode1)
+  ─────────────────────────────────────────────────────
+  mattx@fednode2 (x.x.x.x)$ ps -eo pid,ppid,user,stat,%cpu,etime,cmd --no-headers | grep -iE -- 'migtest' | grep -v grep
+      1283206       2 mattx    R    44.8       00:06 migtest
+[PASS] test3: cycle 5 forward — migtest on fednode2
+
+  ─────────────────────────────────────────────────────
+  Starting migration of migtest [PID 1442910]
+    from : fednode2 (x.x.x.x)
+    to   : fednode1   (x.x.x.x)  [node ID home]
+    (admin command issued on fednode1, the home node -- not on fednode2, where the job actually is)
+    tool : raw /proc/mattx/admin   (run on fednode1)
+  ─────────────────────────────────────────────────────
+  mattx@fednode1 (x.x.x.x)$ ps -eo pid,ppid,user,stat,%cpu,etime,cmd --no-headers | grep -iE -- 'migtest' | grep -v grep
+      1442909       1 mattx    S     0.0       01:13 migtest
+      1442910 1442909 mattx    S    48.0       01:13 migtest
+[PASS] test3: cycle 5 return — migtest back on fednode1
+[PASS] test3: migtest alive after 5 full cycles
+[PASS] test3: no oops on fednode1
+[PASS] test3: no oops on fednode2
+
+=== Test 4: Sustained file I/O across migration (dd_migtest, ~10min) ===
+  Starting dd_migtest on fednode1 (x.x.x.x) -- single open fd to a plain file,
+  os.urandom()-generated data (getrandom(2), no lingering fd to a character device),
+  fsync'd writes every tick. Tests the ghost-file wormhole path directly, not just process
+  presence: the fd was opened on $NODE1 before migration, so every write after migration
+  must be RPC'd back through mattx_fileio.c to keep landing there.
+
+  mattx@fednode1 (x.x.x.x)$ ps -eo pid,ppid,user,stat,%cpu,etime,cmd --no-headers | grep -iE -- 'dd_migtest' | grep -v grep
+      1444760       1 mattx    S     0.1       00:05 python3 /tmp/dd_migtest.py
+  Log tail from fednode1:
+    dd_migtest PID=1444760 starting on fednode1.local
+
+  ─────────────────────────────────────────────────────
+  Starting migration of dd_migtest [PID 1444760]
+    from : fednode1 (x.x.x.x)
+    to   : fednode2   (x.x.x.x)  [node ID 498]
+    tool : raw /proc/mattx/admin   (run on fednode1)
+  ─────────────────────────────────────────────────────
+
+  mattx@fednode2 (x.x.x.x)$ ps -eo pid,ppid,user,stat,%cpu,etime,cmd --no-headers | grep -iE -- 'dd_migtest' | grep -v grep
+      1283428       2 mattx    S     3.1       00:10 python3 /tmp/dd_migtest.py
+  Log tail (stdout forwarded via MattX wormhole):
+    dd_migtest PID=1444760 starting on fednode1.local
+    tick 10/600  node=fednode1.local  pid=1444760  bytes=655360  sha256=71b5a73257ad3c6babe79fca23db98f08a85882b3003cb5a2421b05b53642865
+[PASS] test4: dd_migtest migrated to fednode2
+  mattx@fednode2 (x.x.x.x)$ ps -eo pid,ppid,user,stat,%cpu,etime,cmd --no-headers | grep -iE -- 'dd_migtest' | grep -v grep
+      1283428       2 mattx    S     3.2       00:33 python3 /tmp/dd_migtest.py
+[PASS] test4: dd_migtest still running on fednode2, file on fednode1 still growing (983040 -> 2162688 bytes)
+
+  ─────────────────────────────────────────────────────
+  Starting migration of dd_migtest [PID 1444760]
+    from : fednode2 (x.x.x.x)
+    to   : fednode1   (x.x.x.x)  [node ID home]
+    (admin command issued on fednode1, the home node -- not on fednode2, where the job actually is)
+    tool : raw /proc/mattx/admin   (run on fednode1)
+  ─────────────────────────────────────────────────────
+
+  mattx@fednode1 (x.x.x.x)$ ps -eo pid,ppid,user,stat,%cpu,etime,cmd --no-headers | grep -iE -- 'dd_migtest' | grep -v grep
+      1444760       1 mattx    S     0.0       00:50 python3 /tmp/dd_migtest.py
+  Log tail:
+    dd_migtest PID=1444760 starting on fednode1.local
+    tick 10/600  node=fednode1.local  pid=1444760  bytes=655360  sha256=71b5a73257ad3c6babe79fca23db98f08a85882b3003cb5a2421b05b53642865
+    tick 20/600  node=fednode1.local  pid=1444760  bytes=1310720  sha256=18aa55ffc959dc0b17a7413fbdc30e78262120ce5f39bc6f2b09a357d1a52c59
+    tick 30/600  node=fednode1.local  pid=1444760  bytes=1966080  sha256=991cb9d5a8cfd1305c181487544e2135c21445f05b8cf02d1ce4267ec3fc7830
+    tick 40/600  node=fednode1.local  pid=1444760  bytes=2621440  sha256=1ad363a8d08428bd6e6d7d203cbcef863315792d105fa3e48a4043c4ba44ef4a
+[PASS] test4: dd_migtest migrated back to fednode1
+[PASS] test4: dd_migtest still running on fednode1 after return, file still growing (3014656 -> 4390912 bytes) -- round trip complete
+[PASS] test4: no oops on fednode1
+[PASS] test4: no oops on fednode2
+
+==============================
+Results: 26 passed, 1 failed
+==============================
