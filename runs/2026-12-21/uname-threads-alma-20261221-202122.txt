@@ -1,0 +1,221 @@
+==============================
+mattx commit: 1be8473bac6725654f5ba3bdc6915d79a7df79a1
+mattx source: brainmatt/mattx@main
+almanode1 kernel: 6.12.0-211.65.1.el10_2.x86_64
+almanode1 glibc: 2.39 glibc-2.39-142.el10_2.alma.1.x86_64 
+almanode2 kernel: 6.12.0-211.65.1.el10_2.x86_64
+mattx module on almanode1: loaded B4B852187B6D6FC07404338 = built B4B852187B6D6FC07404338 (OK)
+mattx module on almanode2: loaded B4B852187B6D6FC07404338 = built B4B852187B6D6FC07404338 (OK)
+==============================
+=== uname() from a non-leader thread across migration and recall (mattx#88) ===
+[PASS] unamet-1: 4 events on almanode1 before the migration
+[FAIL] unamet-1b: PID 45824 never showed up as migrated (almanode1 /proc/mattx/remote, almanode2 /proc/mattx/guests): the events below prove nothing
+[FAIL] unamet-2: no progress on almanode2 after the migration (4 -> 4 events in 30 s): process stuck (state: )
+  --- diagnostics (after the migration) ---
+  threads on almanode1:
+      45824 Tl   do_signal_stop         uname_threads
+      45826 Tl   do_signal_stop         uname_threads
+  threads on almanode2:
+  almanode1 dmesg (RECALL/IMPORT/HIJACK/WORMHOLE/oops), last 12:
+    [ 1572.592610] MattX:[RECALL] Carving missing memory hole: 0x7f8122f6b000 (Size: 16384)
+    [ 1572.593852] MattX:[RECALL] Carving missing memory hole: 0x7f8122f6f000 (Size: 8192)
+    [ 1572.596086] MattX:[RECALL] Carving missing memory hole: 0x7f8122f71000 (Size: 8192)
+    [ 1572.597366] MattX:[RECALL] Carving missing memory hole: 0x7f8122f73000 (Size: 4096)
+    [ 1572.598300] MattX:[RECALL] Carving missing memory hole: 0x7f8122f74000 (Size: 159744)
+    [ 1572.599639] MattX:[RECALL] Carving missing memory hole: 0x7f8122f9b000 (Size: 45056)
+    [ 1572.600883] MattX:[RECALL] Carving missing memory hole: 0x7f8122fa6000 (Size: 8192)
+    [ 1572.602176] MattX:[RECALL] Carving missing memory hole: 0x7f8122fa8000 (Size: 8192)
+    [ 1572.603448] MattX:[RECALL] Carving missing memory hole: 0x7fb0d3a85000 (Size: 10342400)
+    [ 1572.604811] MattX:[RECALL] Carving missing memory hole: 0x7fb0d4469000 (Size: 258048)
+    [ 1572.605934] MattX:[RECALL] Carving missing memory hole: 0x7ffdd7457000 (Size: 135168)
+    [ 1572.607179] MattX: [RECALL] Sending READY_FOR_DATA signal to Node 378...
+  almanode2 dmesg (RECALL/EXTRACT/DRAIN/RPC), last 12:
+    [ 1550.793713] MattX:[MIGRATE] -> VMA 35: Sending page 0/39 (Offset: 0x0, Payload: 4112 bytes)...
+    [ 1550.804610] MattX:[MIGRATE] -> VMA 38: Sending page 0/2 (Offset: 0x0, Payload: 4112 bytes)...
+    [ 1550.809908] MattX:[MIGRATE] -> VMA 39: Sending page 0/2526 (Offset: 0x0, Payload: 4112 bytes)...
+    [ 1550.813120] MattX:[MIGRATE] -> VMA 39: Sending page 256/2526 (Offset: 0x100000, Payload: 4112 bytes)...
+    [ 1550.814844] MattX:[MIGRATE] -> VMA 39: Sending page 512/2526 (Offset: 0x200000, Payload: 4112 bytes)...
+    [ 1550.853348] MattX:[MIGRATE] -> VMA 39: Sending page 768/2526 (Offset: 0x300000, Payload: 4112 bytes)...
+    [ 1550.857853] MattX:[MIGRATE] -> VMA 39: Sending page 1024/2526 (Offset: 0x400000, Payload: 4112 bytes)...
+    [ 1550.935436] MattX:[MIGRATE] -> VMA 39: Sending page 1280/2526 (Offset: 0x500000, Payload: 4112 bytes)...
+    [ 1550.937167] MattX:[MIGRATE] -> VMA 39: Sending page 1536/2526 (Offset: 0x600000, Payload: 4112 bytes)...
+    [ 1551.002333] MattX:[MIGRATE] -> VMA 39: Sending page 1792/2526 (Offset: 0x700000, Payload: 4112 bytes)...
+    [ 1551.005856] MattX:[MIGRATE] -> VMA 39: Sending page 2048/2526 (Offset: 0x800000, Payload: 4112 bytes)...
+    [ 1551.449230] MattX:[MIGRATE] -> VMA 39: Sending page 2304/2526 (Offset: 0x900000, Payload: 4112 bytes)...
+  how the process ended / last lines of its log (almanode1:/tmp/uname_threads.log):
+    ok 10 almanode1.local
+    ok 20 almanode1.local
+    ok 30 almanode1.local
+    ok 40 almanode1.local
+  almanode1 dmesg, last 30 lines (everything, not only the MattX tags):
+    [ 1572.585188] MattX:[RECALL] Carving missing memory hole: 0x7f8122f5c000 (Size: 8192)
+    [ 1572.586157] MattX:[RECALL] Carving missing memory hole: 0x7f8122f5e000 (Size: 12288)
+    [ 1572.587476] MattX:[RECALL] Carving missing memory hole: 0x7f8122f61000 (Size: 4096)
+    [ 1572.588767] MattX:[RECALL] Carving missing memory hole: 0x7f8122f62000 (Size: 4096)
+    [ 1572.590038] MattX:[RECALL] Carving missing memory hole: 0x7f8122f63000 (Size: 4096)
+    [ 1572.591323] MattX:[RECALL] Carving missing memory hole: 0x7f8122f69000 (Size: 8192)
+    [ 1572.592610] MattX:[RECALL] Carving missing memory hole: 0x7f8122f6b000 (Size: 16384)
+    [ 1572.593852] MattX:[RECALL] Carving missing memory hole: 0x7f8122f6f000 (Size: 8192)
+    [ 1572.596086] MattX:[RECALL] Carving missing memory hole: 0x7f8122f71000 (Size: 8192)
+    [ 1572.597366] MattX:[RECALL] Carving missing memory hole: 0x7f8122f73000 (Size: 4096)
+    [ 1572.598300] MattX:[RECALL] Carving missing memory hole: 0x7f8122f74000 (Size: 159744)
+    [ 1572.599639] MattX:[RECALL] Carving missing memory hole: 0x7f8122f9b000 (Size: 45056)
+    [ 1572.600883] MattX:[RECALL] Carving missing memory hole: 0x7f8122fa6000 (Size: 8192)
+    [ 1572.602176] MattX:[RECALL] Carving missing memory hole: 0x7f8122fa8000 (Size: 8192)
+    [ 1572.603448] MattX:[RECALL] Carving missing memory hole: 0x7fb0d3a85000 (Size: 10342400)
+    [ 1572.604811] MattX:[RECALL] Carving missing memory hole: 0x7fb0d4469000 (Size: 258048)
+    [ 1572.605934] MattX:[RECALL] Carving missing memory hole: 0x7ffdd7457000 (Size: 135168)
+    [ 1572.607179] MattX: [RECALL] Sending READY_FOR_DATA signal to Node 378...
+    [ 1633.743026] MattX: [ADMIN] Manual migration requested: PID 45824 to Node 378
+    [ 1633.744020] MattX:[EXTRACT] Initiating state capture for PID 45824 (uname_threads)...
+    [ 1633.745494] MattX:[DRAIN] Injected Task Work into PID 45824. Waiting for stable state...
+    [ 1633.757586] MattX:[DRAIN] PID 45824 is now stable and frozen at the user-space boundary!
+    [ 1633.758628] MattX:[EXTRACT] Captured Identity -> UID: 1000, GID: 1001
+    [ 1633.759445] MattX:[EXTRACT] Captured process name: 'uname_threads'
+    [ 1633.760244] MattX:[EXTRACT] Captured 3 open File Descriptors.
+    [ 1633.760985] MattX:[DRAIN] Injected Task Work into PID 45826. Waiting for stable state...
+    [ 1633.772566] MattX:[DRAIN] PID 45826 is now stable and frozen at the user-space boundary!
+    [ 1633.878579] MattX:[DEBUG] Mother Source RIP (0x7fef4857bec3) contains: 44 89 c7 48 89 45 f8 e8
+    [ 1633.879671] MattX:[EXTRACT] Packed 2 threads into the Gang Blueprint!
+    [ 1633.880469] MattX:[MIGRATE] Sending blueprint to Node 378. Waiting for READY signal...
+  almanode2 dmesg, last 30 lines:
+    [ 1550.791337] MattX:[MIGRATE] Processing VMA 36/43: 0x7f8122f74000 - 0x7f8122f9b000 (Size: 159744 bytes, ~39 pages, Flags: 0x8000075)
+    [ 1550.792744] MattX:[MIGRATE] -> VMA 35: Entering page extraction loop...
+    [ 1550.793713] MattX:[MIGRATE] -> VMA 35: Sending page 0/39 (Offset: 0x0, Payload: 4112 bytes)...
+    [ 1550.795491] MattX:[MIGRATE] -> VMA 35 finished. Sent 39 pages.
+    [ 1550.796470] MattX:[MIGRATE] Processing VMA 37/43: 0x7f8122f9b000 - 0x7f8122fa6000 (Size: 45056 bytes, ~11 pages, Flags: 0x8000071)
+    [ 1550.797897] MattX:[MIGRATE] -> Skipping VMA 36 (Read-Only, non-exec during Return)
+    [ 1550.799843] MattX:[MIGRATE] Processing VMA 38/43: 0x7f8122fa6000 - 0x7f8122fa8000 (Size: 8192 bytes, ~2 pages, Flags: 0x8100071)
+    [ 1550.801217] MattX:[MIGRATE] -> Skipping VMA 37 (Read-Only, non-exec during Return)
+    [ 1550.802222] MattX:[MIGRATE] Processing VMA 39/43: 0x7f8122fa8000 - 0x7f8122faa000 (Size: 8192 bytes, ~2 pages, Flags: 0x8100073)
+    [ 1550.803597] MattX:[MIGRATE] -> VMA 38: Entering page extraction loop...
+    [ 1550.804610] MattX:[MIGRATE] -> VMA 38: Sending page 0/2 (Offset: 0x0, Payload: 4112 bytes)...
+    [ 1550.806220] MattX:[MIGRATE] -> VMA 38 finished. Sent 2 pages.
+    [ 1550.807454] MattX:[MIGRATE] Processing VMA 40/43: 0x7fb0d3a84000 - 0x7fb0d4462000 (Size: 10346496 bytes, ~2526 pages, Flags: 0x8100077)
+    [ 1550.808905] MattX:[MIGRATE] -> VMA 39: Entering page extraction loop...
+    [ 1550.809908] MattX:[MIGRATE] -> VMA 39: Sending page 0/2526 (Offset: 0x0, Payload: 4112 bytes)...
+    [ 1550.813120] MattX:[MIGRATE] -> VMA 39: Sending page 256/2526 (Offset: 0x100000, Payload: 4112 bytes)...
+    [ 1550.814844] MattX:[MIGRATE] -> VMA 39: Sending page 512/2526 (Offset: 0x200000, Payload: 4112 bytes)...
+    [ 1550.853348] MattX:[MIGRATE] -> VMA 39: Sending page 768/2526 (Offset: 0x300000, Payload: 4112 bytes)...
+    [ 1550.857853] MattX:[MIGRATE] -> VMA 39: Sending page 1024/2526 (Offset: 0x400000, Payload: 4112 bytes)...
+    [ 1550.935436] MattX:[MIGRATE] -> VMA 39: Sending page 1280/2526 (Offset: 0x500000, Payload: 4112 bytes)...
+    [ 1550.937167] MattX:[MIGRATE] -> VMA 39: Sending page 1536/2526 (Offset: 0x600000, Payload: 4112 bytes)...
+    [ 1551.002333] MattX:[MIGRATE] -> VMA 39: Sending page 1792/2526 (Offset: 0x700000, Payload: 4112 bytes)...
+    [ 1551.005856] MattX:[MIGRATE] -> VMA 39: Sending page 2048/2526 (Offset: 0x800000, Payload: 4112 bytes)...
+    [ 1551.449230] MattX:[MIGRATE] -> VMA 39: Sending page 2304/2526 (Offset: 0x900000, Payload: 4112 bytes)...
+    [ 1597.461301] MattX:[WORMHOLE] Surrogate is migrating! Shielding Remote FD 4 from closure.
+    [ 1597.462422] MattX:[WORMHOLE] Surrogate is migrating! Shielding Remote FD 3 from closure.
+    [ 1597.463870] MattX:[WORMHOLE] Surrogate is migrating! Shielding Remote FD 2 from closure.
+    [ 1597.465952] MattX:[WORMHOLE] Surrogate is migrating! Shielding Remote FD 1 from closure.
+    [ 1597.467805] MattX:[WORMHOLE] Surrogate is migrating! Shielding Remote FD 0 from closure.
+    [ 1598.508003] MattX: [WATCHER] Guest PID died due to Recall. Skipping exit notice.
+  almanode1 mattx_recv threads:
+    37265 mattx_recv_379 S
+    37343 mattx_recv_378 R
+[FAIL] unamet-3: no progress after the recall home (4 -> 4 events in 30 s)
+  --- diagnostics (after the recall) ---
+  threads on almanode1:
+      45824 Tl   do_signal_stop         uname_threads
+      45826 Tl   do_signal_stop         uname_threads
+  threads on almanode2:
+  almanode1 dmesg (RECALL/IMPORT/HIJACK/WORMHOLE/oops), last 12:
+    [ 1572.593852] MattX:[RECALL] Carving missing memory hole: 0x7f8122f6f000 (Size: 8192)
+    [ 1572.596086] MattX:[RECALL] Carving missing memory hole: 0x7f8122f71000 (Size: 8192)
+    [ 1572.597366] MattX:[RECALL] Carving missing memory hole: 0x7f8122f73000 (Size: 4096)
+    [ 1572.598300] MattX:[RECALL] Carving missing memory hole: 0x7f8122f74000 (Size: 159744)
+    [ 1572.599639] MattX:[RECALL] Carving missing memory hole: 0x7f8122f9b000 (Size: 45056)
+    [ 1572.600883] MattX:[RECALL] Carving missing memory hole: 0x7f8122fa6000 (Size: 8192)
+    [ 1572.602176] MattX:[RECALL] Carving missing memory hole: 0x7f8122fa8000 (Size: 8192)
+    [ 1572.603448] MattX:[RECALL] Carving missing memory hole: 0x7fb0d3a85000 (Size: 10342400)
+    [ 1572.604811] MattX:[RECALL] Carving missing memory hole: 0x7fb0d4469000 (Size: 258048)
+    [ 1572.605934] MattX:[RECALL] Carving missing memory hole: 0x7ffdd7457000 (Size: 135168)
+    [ 1572.607179] MattX: [RECALL] Sending READY_FOR_DATA signal to Node 378...
+    [ 1712.170940] MattX: [RECALL] PID 45824 is not in the export registry. Cannot recall.
+  almanode2 dmesg (RECALL/EXTRACT/DRAIN/RPC), last 12:
+    [ 1550.793713] MattX:[MIGRATE] -> VMA 35: Sending page 0/39 (Offset: 0x0, Payload: 4112 bytes)...
+    [ 1550.804610] MattX:[MIGRATE] -> VMA 38: Sending page 0/2 (Offset: 0x0, Payload: 4112 bytes)...
+    [ 1550.809908] MattX:[MIGRATE] -> VMA 39: Sending page 0/2526 (Offset: 0x0, Payload: 4112 bytes)...
+    [ 1550.813120] MattX:[MIGRATE] -> VMA 39: Sending page 256/2526 (Offset: 0x100000, Payload: 4112 bytes)...
+    [ 1550.814844] MattX:[MIGRATE] -> VMA 39: Sending page 512/2526 (Offset: 0x200000, Payload: 4112 bytes)...
+    [ 1550.853348] MattX:[MIGRATE] -> VMA 39: Sending page 768/2526 (Offset: 0x300000, Payload: 4112 bytes)...
+    [ 1550.857853] MattX:[MIGRATE] -> VMA 39: Sending page 1024/2526 (Offset: 0x400000, Payload: 4112 bytes)...
+    [ 1550.935436] MattX:[MIGRATE] -> VMA 39: Sending page 1280/2526 (Offset: 0x500000, Payload: 4112 bytes)...
+    [ 1550.937167] MattX:[MIGRATE] -> VMA 39: Sending page 1536/2526 (Offset: 0x600000, Payload: 4112 bytes)...
+    [ 1551.002333] MattX:[MIGRATE] -> VMA 39: Sending page 1792/2526 (Offset: 0x700000, Payload: 4112 bytes)...
+    [ 1551.005856] MattX:[MIGRATE] -> VMA 39: Sending page 2048/2526 (Offset: 0x800000, Payload: 4112 bytes)...
+    [ 1551.449230] MattX:[MIGRATE] -> VMA 39: Sending page 2304/2526 (Offset: 0x900000, Payload: 4112 bytes)...
+  how the process ended / last lines of its log (almanode1:/tmp/uname_threads.log):
+    ok 10 almanode1.local
+    ok 20 almanode1.local
+    ok 30 almanode1.local
+    ok 40 almanode1.local
+  almanode1 dmesg, last 30 lines (everything, not only the MattX tags):
+    [ 1572.587476] MattX:[RECALL] Carving missing memory hole: 0x7f8122f61000 (Size: 4096)
+    [ 1572.588767] MattX:[RECALL] Carving missing memory hole: 0x7f8122f62000 (Size: 4096)
+    [ 1572.590038] MattX:[RECALL] Carving missing memory hole: 0x7f8122f63000 (Size: 4096)
+    [ 1572.591323] MattX:[RECALL] Carving missing memory hole: 0x7f8122f69000 (Size: 8192)
+    [ 1572.592610] MattX:[RECALL] Carving missing memory hole: 0x7f8122f6b000 (Size: 16384)
+    [ 1572.593852] MattX:[RECALL] Carving missing memory hole: 0x7f8122f6f000 (Size: 8192)
+    [ 1572.596086] MattX:[RECALL] Carving missing memory hole: 0x7f8122f71000 (Size: 8192)
+    [ 1572.597366] MattX:[RECALL] Carving missing memory hole: 0x7f8122f73000 (Size: 4096)
+    [ 1572.598300] MattX:[RECALL] Carving missing memory hole: 0x7f8122f74000 (Size: 159744)
+    [ 1572.599639] MattX:[RECALL] Carving missing memory hole: 0x7f8122f9b000 (Size: 45056)
+    [ 1572.600883] MattX:[RECALL] Carving missing memory hole: 0x7f8122fa6000 (Size: 8192)
+    [ 1572.602176] MattX:[RECALL] Carving missing memory hole: 0x7f8122fa8000 (Size: 8192)
+    [ 1572.603448] MattX:[RECALL] Carving missing memory hole: 0x7fb0d3a85000 (Size: 10342400)
+    [ 1572.604811] MattX:[RECALL] Carving missing memory hole: 0x7fb0d4469000 (Size: 258048)
+    [ 1572.605934] MattX:[RECALL] Carving missing memory hole: 0x7ffdd7457000 (Size: 135168)
+    [ 1572.607179] MattX: [RECALL] Sending READY_FOR_DATA signal to Node 378...
+    [ 1633.743026] MattX: [ADMIN] Manual migration requested: PID 45824 to Node 378
+    [ 1633.744020] MattX:[EXTRACT] Initiating state capture for PID 45824 (uname_threads)...
+    [ 1633.745494] MattX:[DRAIN] Injected Task Work into PID 45824. Waiting for stable state...
+    [ 1633.757586] MattX:[DRAIN] PID 45824 is now stable and frozen at the user-space boundary!
+    [ 1633.758628] MattX:[EXTRACT] Captured Identity -> UID: 1000, GID: 1001
+    [ 1633.759445] MattX:[EXTRACT] Captured process name: 'uname_threads'
+    [ 1633.760244] MattX:[EXTRACT] Captured 3 open File Descriptors.
+    [ 1633.760985] MattX:[DRAIN] Injected Task Work into PID 45826. Waiting for stable state...
+    [ 1633.772566] MattX:[DRAIN] PID 45826 is now stable and frozen at the user-space boundary!
+    [ 1633.878579] MattX:[DEBUG] Mother Source RIP (0x7fef4857bec3) contains: 44 89 c7 48 89 45 f8 e8
+    [ 1633.879671] MattX:[EXTRACT] Packed 2 threads into the Gang Blueprint!
+    [ 1633.880469] MattX:[MIGRATE] Sending blueprint to Node 378. Waiting for READY signal...
+    [ 1712.170068] MattX:[ADMIN] Manual recall requested: PID 45824 to HOME
+    [ 1712.170940] MattX: [RECALL] PID 45824 is not in the export registry. Cannot recall.
+  almanode2 dmesg, last 30 lines:
+    [ 1550.791337] MattX:[MIGRATE] Processing VMA 36/43: 0x7f8122f74000 - 0x7f8122f9b000 (Size: 159744 bytes, ~39 pages, Flags: 0x8000075)
+    [ 1550.792744] MattX:[MIGRATE] -> VMA 35: Entering page extraction loop...
+    [ 1550.793713] MattX:[MIGRATE] -> VMA 35: Sending page 0/39 (Offset: 0x0, Payload: 4112 bytes)...
+    [ 1550.795491] MattX:[MIGRATE] -> VMA 35 finished. Sent 39 pages.
+    [ 1550.796470] MattX:[MIGRATE] Processing VMA 37/43: 0x7f8122f9b000 - 0x7f8122fa6000 (Size: 45056 bytes, ~11 pages, Flags: 0x8000071)
+    [ 1550.797897] MattX:[MIGRATE] -> Skipping VMA 36 (Read-Only, non-exec during Return)
+    [ 1550.799843] MattX:[MIGRATE] Processing VMA 38/43: 0x7f8122fa6000 - 0x7f8122fa8000 (Size: 8192 bytes, ~2 pages, Flags: 0x8100071)
+    [ 1550.801217] MattX:[MIGRATE] -> Skipping VMA 37 (Read-Only, non-exec during Return)
+    [ 1550.802222] MattX:[MIGRATE] Processing VMA 39/43: 0x7f8122fa8000 - 0x7f8122faa000 (Size: 8192 bytes, ~2 pages, Flags: 0x8100073)
+    [ 1550.803597] MattX:[MIGRATE] -> VMA 38: Entering page extraction loop...
+    [ 1550.804610] MattX:[MIGRATE] -> VMA 38: Sending page 0/2 (Offset: 0x0, Payload: 4112 bytes)...
+    [ 1550.806220] MattX:[MIGRATE] -> VMA 38 finished. Sent 2 pages.
+    [ 1550.807454] MattX:[MIGRATE] Processing VMA 40/43: 0x7fb0d3a84000 - 0x7fb0d4462000 (Size: 10346496 bytes, ~2526 pages, Flags: 0x8100077)
+    [ 1550.808905] MattX:[MIGRATE] -> VMA 39: Entering page extraction loop...
+    [ 1550.809908] MattX:[MIGRATE] -> VMA 39: Sending page 0/2526 (Offset: 0x0, Payload: 4112 bytes)...
+    [ 1550.813120] MattX:[MIGRATE] -> VMA 39: Sending page 256/2526 (Offset: 0x100000, Payload: 4112 bytes)...
+    [ 1550.814844] MattX:[MIGRATE] -> VMA 39: Sending page 512/2526 (Offset: 0x200000, Payload: 4112 bytes)...
+    [ 1550.853348] MattX:[MIGRATE] -> VMA 39: Sending page 768/2526 (Offset: 0x300000, Payload: 4112 bytes)...
+    [ 1550.857853] MattX:[MIGRATE] -> VMA 39: Sending page 1024/2526 (Offset: 0x400000, Payload: 4112 bytes)...
+    [ 1550.935436] MattX:[MIGRATE] -> VMA 39: Sending page 1280/2526 (Offset: 0x500000, Payload: 4112 bytes)...
+    [ 1550.937167] MattX:[MIGRATE] -> VMA 39: Sending page 1536/2526 (Offset: 0x600000, Payload: 4112 bytes)...
+    [ 1551.002333] MattX:[MIGRATE] -> VMA 39: Sending page 1792/2526 (Offset: 0x700000, Payload: 4112 bytes)...
+    [ 1551.005856] MattX:[MIGRATE] -> VMA 39: Sending page 2048/2526 (Offset: 0x800000, Payload: 4112 bytes)...
+    [ 1551.449230] MattX:[MIGRATE] -> VMA 39: Sending page 2304/2526 (Offset: 0x900000, Payload: 4112 bytes)...
+    [ 1597.461301] MattX:[WORMHOLE] Surrogate is migrating! Shielding Remote FD 4 from closure.
+    [ 1597.462422] MattX:[WORMHOLE] Surrogate is migrating! Shielding Remote FD 3 from closure.
+    [ 1597.463870] MattX:[WORMHOLE] Surrogate is migrating! Shielding Remote FD 2 from closure.
+    [ 1597.465952] MattX:[WORMHOLE] Surrogate is migrating! Shielding Remote FD 1 from closure.
+    [ 1597.467805] MattX:[WORMHOLE] Surrogate is migrating! Shielding Remote FD 0 from closure.
+    [ 1598.508003] MattX: [WATCHER] Guest PID died due to Recall. Skipping exit notice.
+  almanode1 mattx_recv threads:
+    37265 mattx_recv_379 S
+    37343 mattx_recv_378 R
+[PASS] unamet-4: no uname() failure in the whole run
+[PASS] unamet: no kernel oops on almanode1
+[PASS] unamet: no kernel oops on almanode2
+
+Uname-Threads Results: 4 passed, 3 failed
