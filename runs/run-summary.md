@@ -3462,6 +3462,7 @@
 | 6.12.0-211.65.1.el10_2.x86_64 | [b294aacd3ec3](https://github.com/brainmatt/mattx/commit/b294aacd3ec32e47ef0bbdfd9bdabc83b6a7e99f) | brainmatt/mattx@2.0-dev | threads (alma) | 2026-12-24 02:06 | ✅ all 7 passed |
 | 6.12.0-211.65.1.el10_2.x86_64 | [b294aacd3ec3](https://github.com/brainmatt/mattx/commit/b294aacd3ec32e47ef0bbdfd9bdabc83b6a7e99f) | brainmatt/mattx@2.0-dev | epoll-threads (alma) | 2026-12-24 02:07 | ✅ all 6 passed |
 | 6.12.0-211.65.1.el10_2.x86_64 | [b294aacd3ec3](https://github.com/brainmatt/mattx/commit/b294aacd3ec32e47ef0bbdfd9bdabc83b6a7e99f) | brainmatt/mattx@2.0-dev | uname-threads (alma) | 2026-12-24 02:08 | ✅ all 7 passed |
+| 6.12.0-211.65.1.el10_2.x86_64 | [b294aacd3ec3](https://github.com/brainmatt/mattx/commit/b294aacd3ec32e47ef0bbdfd9bdabc83b6a7e99f) | brainmatt/mattx@2.0-dev | eessi-full (alma) | 2026-12-24 02:34 | ❌ 1 failed, 66 passed — FAIL: tensorflow-3: training loop not actually running on almanode2 after migration |
 | 6.12.0-211.65.1.el10_2.x86_64 | b401a0e97721 | unknown | run-tests (alma) | 2026-10-14 22:48 | ✅ all 29 passed |
 | 6.12.0-211.65.1.el10_2.x86_64 | b401a0e97721 | unknown | dsm (alma) | 2026-10-14 22:51 | ✅ all 11 passed |
 | 6.12.0-211.65.1.el10_2.x86_64 | b401a0e97721 | unknown | test-dsm-mesi3 (alma) | 2026-10-14 22:57 | ✅ all 15 passed |
