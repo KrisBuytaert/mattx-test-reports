@@ -1,0 +1,64 @@
+==============================
+mattx commit: fe1e47a13678541abf9b774e9ac230167be3e46b
+mattx source: brainmatt/mattx@2.0-dev
+almanode1 kernel: 6.12.0-211.65.1.el10_2.x86_64
+almanode1 glibc: 2.39 glibc-2.39-142.el10_2.alma.1.x86_64 
+almanode2 kernel: 6.12.0-211.65.1.el10_2.x86_64
+mattx module on almanode1: loaded 419121A482ACA685EF2CD19 = built 419121A482ACA685EF2CD19 (OK)
+mattx module on almanode2: loaded 419121A482ACA685EF2CD19 = built 419121A482ACA685EF2CD19 (OK)
+==============================
+=== DSM microscope (dsmreadwritetest via dsmrw-loop) on alma cluster ===
+  runs=1 rounds=300 delays=[0 0.1] node2 id=378 (output on almanode1: ~/dsmrw-20261225-222130)
+dsmrw-loop: rounds=300 workers=1 delays=[0 0.1] scenarios=[all] node=378
+dsmrw-loop: logs -> /home/USER/dsmrw-20261225-222130   (VM1 log: yes, VM2 log: mattx@x.x.x.x)
+[21:23:04] run 1   d=0    ctl      PASS 300/300 acked, avg - ms max - ms
+[21:23:04] run 1   d=0    atomic   WARN 300/300 acked, avg 39.69 ms max 72.03 ms
+[21:23:04] run 1   d=0    store    WARN 300/300 acked, avg 41.00 ms max 112.15 ms
+[21:23:04] run 1   d=0    rw       WARN 300/300 acked, avg 42.89 ms max 74.61 ms
+[21:23:04] run 1   d=0    rwfield  WARN 300/300 acked, avg 45.20 ms max 84.74 ms
+[21:23:04] run 1   d=0    mp       WARN 300/300 acked, avg 62.16 ms max 414.88 ms
+[21:27:42] run 2   d=0.1  ctl      PASS 300/300 acked, avg - ms max - ms
+[21:27:42] run 2   d=0.1  atomic   WARN 300/300 acked, avg 42.24 ms max 160.13 ms
+[21:27:42] run 2   d=0.1  store    WARN 300/300 acked, avg 43.26 ms max 127.73 ms
+[21:27:42] run 2   d=0.1  rw       WARN 300/300 acked, avg 45.43 ms max 618.51 ms
+[21:27:42] run 2   d=0.1  rwfield  WARN 300/300 acked, avg 44.45 ms max 158.45 ms
+[21:27:42] run 2   d=0.1  mp       WARN 300/300 acked, avg 63.09 ms max 515.28 ms
+
+======================================= dsmrw-loop summary =======================================
+scenario  delay   runs  PASS  FAIL  HANG   ERR INCON INVAL  pass%   95%-CI(pass)   fail/Mround  avg-ms   max-ms   warned
+atomic    0          1     0     0     0     0     0     0      -        -         0.0          39.69    72.03    0
+atomic    0.1        1     0     0     0     0     0     0      -        -         0.0          42.24    160.13   0
+ctl       0          1     1     0     0     0     0     0  100.0%   20.7-100.0%   0.0          -        -        0
+ctl       0.1        1     1     0     0     0     0     0  100.0%   20.7-100.0%   0.0          -        -        0
+mp        0          1     0     0     0     0     0     0      -        -         0.0          62.16    414.88   0
+mp        0.1        1     0     0     0     0     0     0      -        -         0.0          63.09    515.28   0
+rw        0          1     0     0     0     0     0     0      -        -         0.0          42.89    74.61    0
+rw        0.1        1     0     0     0     0     0     0      -        -         0.0          45.43    618.51   0
+rwfield   0          1     0     0     0     0     0     0      -        -         0.0          45.20    84.74    0
+rwfield   0.1        1     0     0     0     0     0     0      -        -         0.0          44.45    158.45   0
+store     0          1     0     0     0     0     0     0      -        -         0.0          41.00    112.15   0
+store     0.1        1     0     0     0     0     0     0      -        -         0.0          43.26    127.73   0
+-------------------------------------------------------------------------------------------------
+12 results, 2 PASS, 0 FAIL/HANG/ERROR, 3600 rounds acked
+csv: /home/USER/dsmrw-20261225-222130/runs.csv
+
+[PASS] dsm-rw: atomic d=0: no failure in 1 run(s) (WARN: latency near the 50 ms Sweeper period, consistency only eventual)
+[PASS] dsm-rw: atomic d=0.1: no failure in 1 run(s) (WARN: latency near the 50 ms Sweeper period, consistency only eventual)
+[PASS] dsm-rw: ctl d=0: 1/1 PASS, 0 FAIL (0 inconclusive, 0 invalid, 0 warned)
+[PASS] dsm-rw: ctl d=0.1: 1/1 PASS, 0 FAIL (0 inconclusive, 0 invalid, 0 warned)
+[PASS] dsm-rw: mp d=0: no failure in 1 run(s) (WARN: latency near the 50 ms Sweeper period, consistency only eventual)
+[PASS] dsm-rw: mp d=0.1: no failure in 1 run(s) (WARN: latency near the 50 ms Sweeper period, consistency only eventual)
+[PASS] dsm-rw: rw d=0: no failure in 1 run(s) (WARN: latency near the 50 ms Sweeper period, consistency only eventual)
+[PASS] dsm-rw: rw d=0.1: no failure in 1 run(s) (WARN: latency near the 50 ms Sweeper period, consistency only eventual)
+[PASS] dsm-rw: rwfield d=0: no failure in 1 run(s) (WARN: latency near the 50 ms Sweeper period, consistency only eventual)
+[PASS] dsm-rw: rwfield d=0.1: no failure in 1 run(s) (WARN: latency near the 50 ms Sweeper period, consistency only eventual)
+[PASS] dsm-rw: store d=0: no failure in 1 run(s) (WARN: latency near the 50 ms Sweeper period, consistency only eventual)
+[PASS] dsm-rw: store d=0.1: no failure in 1 run(s) (WARN: latency near the 50 ms Sweeper period, consistency only eventual)
+  evidence of bad runs (fail-*/warn-*), if any, on almanode1:
+    /home/USER/dsmrw-20261225-222130/runs.csv
+[PASS] dsm-rw: no oops on almanode1
+[PASS] dsm-rw: no oops on almanode2
+
+==============================
+DSM-RW Results: 14 passed, 0 failed
+==============================
