@@ -1,0 +1,76 @@
+{
+  "schema": "mattx-test-run/1",
+  "id": "test-preadspeed-alma-20261225-124906",
+  "suite": "test-preadspeed",
+  "distro": "alma",
+  "report": "test-preadspeed-alma-20261225-124906.txt",
+  "started": "2026-12-25T11:49:06Z",
+  "finished": "2026-12-25T11:49:33Z",
+  "duration_s": 27.0,
+  "outcome": "pass",
+  "completed": true,
+  "node_unreachable_lines": 0,
+  "counts": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0
+  },
+  "mattx": {
+    "commit": "45b159af93a7a80e28d64849f696c7adbd0b11dd",
+    "source": "brainmatt/mattx@2.0-dev",
+    "branch": "2.0-dev"
+  },
+  "environment": {
+    "kernel": "6.12.0-211.65.1.el10_2.x86_64",
+    "kernels": {
+      "almanode1": "6.12.0-211.65.1.el10_2.x86_64",
+      "almanode2": "6.12.0-211.65.1.el10_2.x86_64"
+    },
+    "glibc": {
+      "almanode1": "2.39"
+    }
+  },
+  "ci": {
+    "run_url": "https://forgejo.lab.kribu.be/vox/mattx-testsuite/actions/runs/471",
+    "run_id": "683",
+    "run_number": "471",
+    "workflow": "mattx-ci"
+  },
+  "cases": [
+    {
+      "id": "preadspeed",
+      "name": "process hosted on almanode2",
+      "outcome": "pass",
+      "finished": "2026-12-25T11:49:15Z",
+      "duration_s": 9.2
+    },
+    {
+      "id": "preadspeed",
+      "name": "32 MB read back intact after the migration",
+      "outcome": "pass",
+      "finished": "2026-12-25T11:49:31Z",
+      "duration_s": 16.3
+    },
+    {
+      "id": "preadspeed",
+      "name": "bulk pread64 of the migrated process runs at 8.040 MB/s (>= 2)",
+      "outcome": "pass",
+      "finished": "2026-12-25T11:49:31Z",
+      "duration_s": 0.0
+    },
+    {
+      "id": "preadspeed",
+      "name": "no oops on almanode1",
+      "outcome": "pass",
+      "finished": "2026-12-25T11:49:32Z",
+      "duration_s": 1.2
+    },
+    {
+      "id": "preadspeed",
+      "name": "no oops on almanode2",
+      "outcome": "pass",
+      "finished": "2026-12-25T11:49:33Z",
+      "duration_s": 0.4
+    }
+  ]
+}
