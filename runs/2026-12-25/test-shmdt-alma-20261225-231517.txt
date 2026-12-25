@@ -1,0 +1,20 @@
+==============================
+mattx commit: 2438651d5b73dfdca2a93577e23c3ec20acfd123
+mattx source: brainmatt/mattx@2.0-dev
+almanode1 kernel: 6.12.0-211.65.1.el10_2.x86_64
+almanode1 glibc: 2.39 glibc-2.39-142.el10_2.alma.1.x86_64 
+almanode2 kernel: 6.12.0-211.65.1.el10_2.x86_64
+mattx module on almanode1: loaded 0F2CFEF2FF4241099D1D0E2 = built 0F2CFEF2FF4241099D1D0E2 (OK)
+mattx module on almanode2: loaded 0F2CFEF2FF4241099D1D0E2 = built 0F2CFEF2FF4241099D1D0E2 (OK)
+==============================
+=== shmdt() of an ordinary process on alma nodes (mattx#84) ===
+[PASS] shmdt on almanode1 (touch/delay 1 0): touch=1 delay=0 shmdt=0 errno=0 (ok)
+[PASS] shmdt on almanode1 (touch/delay 0 0): touch=0 delay=0 shmdt=0 errno=0 (ok)
+[PASS] shmdt on almanode1 (touch/delay 1 3): touch=1 delay=3 shmdt=0 errno=0 (ok)
+[PASS] shmdt on almanode2 (touch/delay 1 0): touch=1 delay=0 shmdt=0 errno=0 (ok)
+[PASS] shmdt on almanode2 (touch/delay 0 0): touch=0 delay=0 shmdt=0 errno=0 (ok)
+[PASS] shmdt on almanode2 (touch/delay 1 3): touch=1 delay=3 shmdt=0 errno=0 (ok)
+
+==============================
+Shmdt Results: 6 passed, 0 failed
+==============================
