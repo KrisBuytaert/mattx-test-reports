@@ -1,0 +1,224 @@
+==============================
+mattx commit: 1be8473bac6725654f5ba3bdc6915d79a7df79a1
+mattx source: brainmatt/mattx@main
+almanode1 kernel: 6.12.0-211.65.1.el10_2.x86_64
+almanode1 glibc: 2.39 glibc-2.39-142.el10_2.alma.1.x86_64 
+almanode2 kernel: 6.12.0-211.65.1.el10_2.x86_64
+mattx module on almanode1: loaded B4B852187B6D6FC07404338 = built B4B852187B6D6FC07404338 (OK)
+mattx module on almanode2: loaded B4B852187B6D6FC07404338 = built B4B852187B6D6FC07404338 (OK)
+==============================
+=== epoll_wait(-1) in one thread, eventfd writer in another, across migration (mattx#14) ===
+[PASS] epoll-1: 4 events on almanode1 before the migration
+[PASS] epoll-1b: the kernel registered PID 41805 as migrated to node 378
+[FAIL] epoll-2: no progress on almanode2 after the migration (4 -> 4 events in 30 s): process stuck (state: Tl )
+  --- diagnostics (after the migration) ---
+  threads on almanode1:
+      41805 Tl   do_signal_stop         epoll_threads
+      41806 Tl   do_signal_stop         epoll_threads
+  threads on almanode2:
+      15844 Tl   -                      epoll_threads
+      15845 Tl   -                      epoll_threads
+  almanode1 dmesg (RECALL/IMPORT/HIJACK/WORMHOLE/oops), last 12:
+    [ 1454.400031] MattX:[RECALL] Carving missing memory hole: 0x7fd539359000 (Size: 2125824)
+    [ 1454.401411] MattX:[RECALL] Carving missing memory hole: 0x7fd539567000 (Size: 258048)
+    [ 1454.402797] MattX:[RECALL] Carving missing memory hole: 0x7ffe96f01000 (Size: 135168)
+    [ 1454.405342] MattX: [RECALL] Sending READY_FOR_DATA signal to Node 378...
+    [ 1454.768734] MattX:[IMPORT] Return memory transferred successfully! Pages: 9635
+    [ 1454.769741] MattX:[RECALL] TID word 0x7f162cdbf990: remote TID 15202 -> local TID 40164
+    [ 1454.771043] MattX:[RECALL] TID word 0x7f162c5be990: remote TID 15203 -> local TID 40165
+    [ 1454.773102] MattX:[RECALL] TID word 0x7f162bdbd990: remote TID 15204 -> local TID 40166
+    [ 1454.774980] MattX:[RECALL] TID word 0x7f162b5bc990: remote TID 15205 -> local TID 40167
+    [ 1454.776980] MattX:[IMPORT] Deputy Brain Restored. New Mother RIP: 0x7fd53942dec3
+    [ 1454.778333] MattX:[IMPORT] Registered RETURN clock-offset fixup for PID 39969: 22491211289 ns (5 threads)
+    [ 1454.779561] MattX:[IMPORT] Welcome home! Waking Gang Deputy PID 39969
+  almanode2 dmesg (RECALL/EXTRACT/DRAIN/RPC), last 12:
+    [ 1432.435324] MattX:[MIGRATE] -> VMA 43: Sending page 0/39 (Offset: 0x0, Payload: 4112 bytes)...
+    [ 1432.445702] MattX:[MIGRATE] -> VMA 46: Sending page 0/2 (Offset: 0x0, Payload: 4112 bytes)...
+    [ 1432.452206] MattX:[MIGRATE] -> VMA 47: Sending page 0/522 (Offset: 0x0, Payload: 4112 bytes)...
+    [ 1432.455974] MattX:[MIGRATE] -> VMA 47: Sending page 256/522 (Offset: 0x100000, Payload: 4112 bytes)...
+    [ 1432.461316] MattX:[MIGRATE] -> VMA 47: Sending page 512/522 (Offset: 0x200000, Payload: 4112 bytes)...
+    [ 1432.468211] MattX:[MIGRATE] -> VMA 48: Sending page 0/65 (Offset: 0x0, Payload: 4112 bytes)...
+    [ 1432.475083] MattX:[MIGRATE] -> VMA 49: Sending page 0/33 (Offset: 0x0, Payload: 4112 bytes)...
+    [ 1432.481987] MattX:[MIGRATE] -> VMA 50: Sending page 0/33 (Offset: 0x0, Payload: 4112 bytes)...
+    [ 1432.487316] MattX:[MIGRATE] Return pipeline complete. Sending RETURN_DONE signal.
+    [ 1432.488416] MattX:[RECALL] Executing local Surrogate PID 15076...
+    [ 1515.346509] MattX:[DRAIN] Injected Task Work into PID 15844. Waiting for stable state...
+    [ 1515.359074] MattX:[DRAIN] PID 15844 is now stable and frozen at the user-space boundary!
+  how the process ended / last lines of its log (almanode1:/tmp/epoll_threads.log):
+    event 4 (epoll_wait=1)
+    epoll_wait: Interrupted system call
+    epoll_wait: Interrupted system call
+    epoll_wait: Interrupted system call
+  almanode1 dmesg, last 30 lines (everything, not only the MattX tags):
+    [ 1537.798001] MattX:[MIGRATE] -> VMA 18: Sending page 0/2 (Offset: 0x0, Payload: 4112 bytes)...
+    [ 1537.800728] MattX:[MIGRATE] -> VMA 18 finished. Sent 2 pages.
+    [ 1537.801603] MattX:[MIGRATE] Processing VMA 20/25: 0x7f260ac21000 - 0x7f260ac22000 (Size: 4096 bytes, ~1 pages, Flags: 0x8000071)
+    [ 1537.803039] MattX:[MIGRATE] -> VMA 19: Entering page extraction loop...
+    [ 1537.804132] MattX:[MIGRATE] -> VMA 19: Sending page 0/1 (Offset: 0x0, Payload: 4112 bytes)...
+    [ 1537.805942] MattX:[MIGRATE] -> VMA 19 finished. Sent 1 pages.
+    [ 1537.807400] MattX:[MIGRATE] Processing VMA 21/25: 0x7f260ac22000 - 0x7f260ac49000 (Size: 159744 bytes, ~39 pages, Flags: 0x8000075)
+    [ 1537.808851] MattX:[MIGRATE] -> VMA 20: Entering page extraction loop...
+    [ 1537.809883] MattX:[MIGRATE] -> VMA 20: Sending page 0/39 (Offset: 0x0, Payload: 4112 bytes)...
+    [ 1537.812762] MattX:[MIGRATE] -> VMA 20 finished. Sent 39 pages.
+    [ 1537.814108] MattX:[MIGRATE] Processing VMA 22/25: 0x7f260ac49000 - 0x7f260ac54000 (Size: 45056 bytes, ~11 pages, Flags: 0x8000071)
+    [ 1537.815581] MattX:[MIGRATE] -> VMA 21: Entering page extraction loop...
+    [ 1537.816598] MattX:[MIGRATE] -> VMA 21: Sending page 0/11 (Offset: 0x0, Payload: 4112 bytes)...
+    [ 1537.818293] MattX:[MIGRATE] -> VMA 21 finished. Sent 11 pages.
+    [ 1537.819602] MattX:[MIGRATE] Processing VMA 23/25: 0x7f260ac54000 - 0x7f260ac56000 (Size: 8192 bytes, ~2 pages, Flags: 0x8100071)
+    [ 1537.821056] MattX:[MIGRATE] -> VMA 22: Entering page extraction loop...
+    [ 1537.822173] MattX:[MIGRATE] -> VMA 22: Sending page 0/2 (Offset: 0x0, Payload: 4112 bytes)...
+    [ 1537.823916] MattX:[MIGRATE] -> VMA 22 finished. Sent 2 pages.
+    [ 1537.825298] MattX:[MIGRATE] Processing VMA 24/25: 0x7f260ac56000 - 0x7f260ac58000 (Size: 8192 bytes, ~2 pages, Flags: 0x8100073)
+    [ 1537.826724] MattX:[MIGRATE] -> VMA 23: Entering page extraction loop...
+    [ 1537.827694] MattX:[MIGRATE] -> VMA 23: Sending page 0/2 (Offset: 0x0, Payload: 4112 bytes)...
+    [ 1537.829253] MattX:[MIGRATE] -> VMA 23 finished. Sent 2 pages.
+    [ 1537.830542] MattX:[MIGRATE] Processing VMA 25/25: 0x7ffca92e5000 - 0x7ffca9306000 (Size: 135168 bytes, ~33 pages, Flags: 0x100173)
+    [ 1537.831982] MattX:[MIGRATE] -> VMA 24: Entering page extraction loop...
+    [ 1537.832953] MattX:[MIGRATE] -> VMA 24: Sending page 0/33 (Offset: 0x0, Payload: 4112 bytes)...
+    [ 1537.834631] MattX:[MIGRATE] -> VMA 24 finished. Sent 33 pages.
+    [ 1537.835668] MattX:[MIGRATE] Pipeline stats: 2662 total, 2656 sent, 6 skipped, 0 net errors
+    [ 1537.836745] MattX:[MIGRATE] =====================================================
+    [ 1537.837830] MattX:[MIGRATE] Data pipeline complete. Sending DONE signal.
+    [ 1537.838862] MattX:[REGISTRY] PID 41805 registered as Exported to Node 378.
+  almanode2 dmesg, last 30 lines:
+    [ 1432.470965] MattX:[MIGRATE] -> VMA 48 finished. Sent 65 pages.
+    [ 1432.472274] MattX:[MIGRATE] Processing VMA 50/51: 0x7ffd4dedd000 - 0x7ffd4defe000 (Size: 135168 bytes, ~33 pages, Flags: 0x8100177)
+    [ 1432.474019] MattX:[MIGRATE] -> VMA 49: Entering page extraction loop...
+    [ 1432.475083] MattX:[MIGRATE] -> VMA 49: Sending page 0/33 (Offset: 0x0, Payload: 4112 bytes)...
+    [ 1432.477118] MattX:[MIGRATE] -> VMA 49 finished. Sent 33 pages.
+    [ 1432.478422] MattX:[MIGRATE] Processing VMA 51/51: 0x7ffe96f01000 - 0x7ffe96f22000 (Size: 135168 bytes, ~33 pages, Flags: 0x100173)
+    [ 1432.480937] MattX:[MIGRATE] -> VMA 50: Entering page extraction loop...
+    [ 1432.481987] MattX:[MIGRATE] -> VMA 50: Sending page 0/33 (Offset: 0x0, Payload: 4112 bytes)...
+    [ 1432.483862] MattX:[MIGRATE] -> VMA 50 finished. Sent 33 pages.
+    [ 1432.485176] MattX:[MIGRATE] Pipeline stats: 9635 total, 9635 sent, 0 skipped, 0 net errors
+    [ 1432.486294] MattX:[MIGRATE] =====================================================
+    [ 1432.487316] MattX:[MIGRATE] Return pipeline complete. Sending RETURN_DONE signal.
+    [ 1432.488416] MattX:[RECALL] Executing local Surrogate PID 15076...
+    [ 1432.491300] MattX:[WORMHOLE] Surrogate is migrating! Shielding Remote FD 2 from closure.
+    [ 1432.492734] MattX:[WORMHOLE] Surrogate is migrating! Shielding Remote FD 1 from closure.
+    [ 1432.494931] MattX:[WORMHOLE] Surrogate is migrating! Shielding Remote FD 0 from closure.
+    [ 1434.358566] MattX: [WATCHER] Guest PID died due to Recall. Skipping exit notice.
+    [ 1515.328182] MattX:[IMPORT] Received Blueprint for PID 41805. Saving to pending...
+    [ 1515.330670] MattX: [NL] Sending Blueprint (21885 bytes) back to Stub PID 1770012132
+    [ 1515.345576] MattX: [HIJACK] Freezing Stub PID 15844 safely...
+    [ 1515.346509] MattX:[DRAIN] Injected Task Work into PID 15844. Waiting for stable state...
+    [ 1515.359074] MattX:[DRAIN] PID 15844 is now stable and frozen at the user-space boundary!
+    [ 1515.360192] MattX: [HIJACK] SUCCESS! Stub PID 15844 is carved and ready.
+    [ 1515.361166] MattX: [HIJACK] Sending READY_FOR_DATA signal to Node 377...
+    [ 1515.558967] MattX:[IMPORT] All memory transferred! Total pages injected: 2656
+    [ 1515.560440] MattX:[IMPORT] Commencing full brain transplant on PID 15844...
+    [ 1515.561927] MattX:[IMPORT] Successfully injected 5 Fake FDs!
+    [ 1515.563678] MattX:[DEBUG] Target RIP (0x7f260ab43f12) contains: 48 3d 00 f0 ff ff 77 2e
+    [ 1515.565631] MattX:[IMPORT] Registered clock-offset fixup for PID 15844: -21489386125 ns (2 threads)
+    [ 1515.567266] MattX:[IMPORT] IT'S ALIVE! Waking 2 threads in Gang PID 15844
+  almanode1 mattx_recv threads:
+    37410 mattx_recv_379 S
+    37433 mattx_recv_378 S
+[FAIL] epoll-3: no progress after the recall home (4 -> 4 events in 30 s)
+  --- diagnostics (after the recall) ---
+  threads on almanode1:
+      41805 Tl   do_signal_stop         epoll_threads
+      41806 Tl   do_signal_stop         epoll_threads
+  threads on almanode2:
+      15844 Tl   -                      epoll_threads
+      15845 Tl   -                      epoll_threads
+  almanode1 dmesg (RECALL/IMPORT/HIJACK/WORMHOLE/oops), last 12:
+    [ 1454.402797] MattX:[RECALL] Carving missing memory hole: 0x7ffe96f01000 (Size: 135168)
+    [ 1454.405342] MattX: [RECALL] Sending READY_FOR_DATA signal to Node 378...
+    [ 1454.768734] MattX:[IMPORT] Return memory transferred successfully! Pages: 9635
+    [ 1454.769741] MattX:[RECALL] TID word 0x7f162cdbf990: remote TID 15202 -> local TID 40164
+    [ 1454.771043] MattX:[RECALL] TID word 0x7f162c5be990: remote TID 15203 -> local TID 40165
+    [ 1454.773102] MattX:[RECALL] TID word 0x7f162bdbd990: remote TID 15204 -> local TID 40166
+    [ 1454.774980] MattX:[RECALL] TID word 0x7f162b5bc990: remote TID 15205 -> local TID 40167
+    [ 1454.776980] MattX:[IMPORT] Deputy Brain Restored. New Mother RIP: 0x7fd53942dec3
+    [ 1454.778333] MattX:[IMPORT] Registered RETURN clock-offset fixup for PID 39969: 22491211289 ns (5 threads)
+    [ 1454.779561] MattX:[IMPORT] Welcome home! Waking Gang Deputy PID 39969
+    [ 1583.997173] MattX: [RECALL] Sending RECALL_REQ for PID 41805 to Node 378...
+    [ 1584.007603] MattX:[WORMHOLE] kernel_write failed for FD 3 with error -22
+  almanode2 dmesg (RECALL/EXTRACT/DRAIN/RPC), last 12:
+    [ 1561.718562] MattX:[EXPORT] Received RECALL request for Orig PID 41805 from Node 377
+    [ 1561.721600] MattX:[EXTRACT] Initiating RETURN state capture for Surrogate PID 15844...
+    [ 1561.723845] MattX:[DRAIN] Injected Task Work into PID 15844. Waiting for stable state...
+    [ 1561.725586] MattX:[DRAIN] PID 15844 is now stable and frozen at the user-space boundary!
+    [ 1561.729323] MattX:[EXTRACT] Captured RETURN process name: 'epoll_threads'
+    [ 1561.730769] MattX:[DRAIN] Injected Task Work into PID 15845. Waiting for stable state...
+    [ 1561.743489] MattX:[RPC] Migration initiated! Aborted RPC for Surrogate 15844
+    [ 1561.744621] MattX:[RPC] Worker finished, but Surrogate 15844 is migrating! Leaving it frozen.
+    [ 1561.831465] MattX:[RPC] Migration initiated! Aborted RPC for Surrogate 15844
+    [ 1561.832605] MattX:[RPC] Worker finished, but Surrogate 15844 is migrating! Leaving it frozen.
+    [ 1561.840460] MattX:[RPC] Migration initiated! Aborted RPC for Surrogate 15844
+    [ 1561.841722] MattX:[RPC] Worker finished, but Surrogate 15844 is migrating! Leaving it frozen.
+  how the process ended / last lines of its log (almanode1:/tmp/epoll_threads.log):
+    epoll_wait: Interrupted system call
+    epoll_wait: Interrupted system call
+    epoll_wait: Interrupted system call
+    epoll_wait: Interrupted system call
+  almanode1 dmesg, last 30 lines (everything, not only the MattX tags):
+    [ 1537.804132] MattX:[MIGRATE] -> VMA 19: Sending page 0/1 (Offset: 0x0, Payload: 4112 bytes)...
+    [ 1537.805942] MattX:[MIGRATE] -> VMA 19 finished. Sent 1 pages.
+    [ 1537.807400] MattX:[MIGRATE] Processing VMA 21/25: 0x7f260ac22000 - 0x7f260ac49000 (Size: 159744 bytes, ~39 pages, Flags: 0x8000075)
+    [ 1537.808851] MattX:[MIGRATE] -> VMA 20: Entering page extraction loop...
+    [ 1537.809883] MattX:[MIGRATE] -> VMA 20: Sending page 0/39 (Offset: 0x0, Payload: 4112 bytes)...
+    [ 1537.812762] MattX:[MIGRATE] -> VMA 20 finished. Sent 39 pages.
+    [ 1537.814108] MattX:[MIGRATE] Processing VMA 22/25: 0x7f260ac49000 - 0x7f260ac54000 (Size: 45056 bytes, ~11 pages, Flags: 0x8000071)
+    [ 1537.815581] MattX:[MIGRATE] -> VMA 21: Entering page extraction loop...
+    [ 1537.816598] MattX:[MIGRATE] -> VMA 21: Sending page 0/11 (Offset: 0x0, Payload: 4112 bytes)...
+    [ 1537.818293] MattX:[MIGRATE] -> VMA 21 finished. Sent 11 pages.
+    [ 1537.819602] MattX:[MIGRATE] Processing VMA 23/25: 0x7f260ac54000 - 0x7f260ac56000 (Size: 8192 bytes, ~2 pages, Flags: 0x8100071)
+    [ 1537.821056] MattX:[MIGRATE] -> VMA 22: Entering page extraction loop...
+    [ 1537.822173] MattX:[MIGRATE] -> VMA 22: Sending page 0/2 (Offset: 0x0, Payload: 4112 bytes)...
+    [ 1537.823916] MattX:[MIGRATE] -> VMA 22 finished. Sent 2 pages.
+    [ 1537.825298] MattX:[MIGRATE] Processing VMA 24/25: 0x7f260ac56000 - 0x7f260ac58000 (Size: 8192 bytes, ~2 pages, Flags: 0x8100073)
+    [ 1537.826724] MattX:[MIGRATE] -> VMA 23: Entering page extraction loop...
+    [ 1537.827694] MattX:[MIGRATE] -> VMA 23: Sending page 0/2 (Offset: 0x0, Payload: 4112 bytes)...
+    [ 1537.829253] MattX:[MIGRATE] -> VMA 23 finished. Sent 2 pages.
+    [ 1537.830542] MattX:[MIGRATE] Processing VMA 25/25: 0x7ffca92e5000 - 0x7ffca9306000 (Size: 135168 bytes, ~33 pages, Flags: 0x100173)
+    [ 1537.831982] MattX:[MIGRATE] -> VMA 24: Entering page extraction loop...
+    [ 1537.832953] MattX:[MIGRATE] -> VMA 24: Sending page 0/33 (Offset: 0x0, Payload: 4112 bytes)...
+    [ 1537.834631] MattX:[MIGRATE] -> VMA 24 finished. Sent 33 pages.
+    [ 1537.835668] MattX:[MIGRATE] Pipeline stats: 2662 total, 2656 sent, 6 skipped, 0 net errors
+    [ 1537.836745] MattX:[MIGRATE] =====================================================
+    [ 1537.837830] MattX:[MIGRATE] Data pipeline complete. Sending DONE signal.
+    [ 1537.838862] MattX:[REGISTRY] PID 41805 registered as Exported to Node 378.
+    [ 1583.996082] MattX:[ADMIN] Manual recall requested: PID 41805 to HOME
+    [ 1583.997173] MattX: [RECALL] Sending RECALL_REQ for PID 41805 to Node 378...
+    [ 1584.005728] kernel write not supported for file [eventfd] (pid: 37433 comm: mattx_recv_378)
+    [ 1584.007603] MattX:[WORMHOLE] kernel_write failed for FD 3 with error -22
+  almanode2 dmesg, last 30 lines:
+    [ 1432.491300] MattX:[WORMHOLE] Surrogate is migrating! Shielding Remote FD 2 from closure.
+    [ 1432.492734] MattX:[WORMHOLE] Surrogate is migrating! Shielding Remote FD 1 from closure.
+    [ 1432.494931] MattX:[WORMHOLE] Surrogate is migrating! Shielding Remote FD 0 from closure.
+    [ 1434.358566] MattX: [WATCHER] Guest PID died due to Recall. Skipping exit notice.
+    [ 1515.328182] MattX:[IMPORT] Received Blueprint for PID 41805. Saving to pending...
+    [ 1515.330670] MattX: [NL] Sending Blueprint (21885 bytes) back to Stub PID 1770012132
+    [ 1515.345576] MattX: [HIJACK] Freezing Stub PID 15844 safely...
+    [ 1515.346509] MattX:[DRAIN] Injected Task Work into PID 15844. Waiting for stable state...
+    [ 1515.359074] MattX:[DRAIN] PID 15844 is now stable and frozen at the user-space boundary!
+    [ 1515.360192] MattX: [HIJACK] SUCCESS! Stub PID 15844 is carved and ready.
+    [ 1515.361166] MattX: [HIJACK] Sending READY_FOR_DATA signal to Node 377...
+    [ 1515.558967] MattX:[IMPORT] All memory transferred! Total pages injected: 2656
+    [ 1515.560440] MattX:[IMPORT] Commencing full brain transplant on PID 15844...
+    [ 1515.561927] MattX:[IMPORT] Successfully injected 5 Fake FDs!
+    [ 1515.563678] MattX:[DEBUG] Target RIP (0x7f260ab43f12) contains: 48 3d 00 f0 ff ff 77 2e
+    [ 1515.565631] MattX:[IMPORT] Registered clock-offset fixup for PID 15844: -21489386125 ns (2 threads)
+    [ 1515.567266] MattX:[IMPORT] IT'S ALIVE! Waking 2 threads in Gang PID 15844
+    [ 1561.718562] MattX:[EXPORT] Received RECALL request for Orig PID 41805 from Node 377
+    [ 1561.720108] MattX:[EXPORT] Found Surrogate PID 15844. Capturing state...
+    [ 1561.721600] MattX:[EXTRACT] Initiating RETURN state capture for Surrogate PID 15844...
+    [ 1561.723845] MattX:[DRAIN] Injected Task Work into PID 15844. Waiting for stable state...
+    [ 1561.725586] MattX:[DRAIN] PID 15844 is now stable and frozen at the user-space boundary!
+    [ 1561.729323] MattX:[EXTRACT] Captured RETURN process name: 'epoll_threads'
+    [ 1561.730769] MattX:[DRAIN] Injected Task Work into PID 15845. Waiting for stable state...
+    [ 1561.743489] MattX:[RPC] Migration initiated! Aborted RPC for Surrogate 15844
+    [ 1561.744621] MattX:[RPC] Worker finished, but Surrogate 15844 is migrating! Leaving it frozen.
+    [ 1561.831465] MattX:[RPC] Migration initiated! Aborted RPC for Surrogate 15844
+    [ 1561.832605] MattX:[RPC] Worker finished, but Surrogate 15844 is migrating! Leaving it frozen.
+    [ 1561.840460] MattX:[RPC] Migration initiated! Aborted RPC for Surrogate 15844
+    [ 1561.841722] MattX:[RPC] Worker finished, but Surrogate 15844 is migrating! Leaving it frozen.
+  almanode1 mattx_recv threads:
+    37410 mattx_recv_379 S
+    37433 mattx_recv_378 S
+[PASS] epoll: no kernel oops on almanode1
+[PASS] epoll: no kernel oops on almanode2
+
+Epoll-Threads Results: 4 passed, 2 failed

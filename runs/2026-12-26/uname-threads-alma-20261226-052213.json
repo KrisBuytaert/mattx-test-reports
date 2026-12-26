@@ -1,0 +1,90 @@
+{
+  "schema": "mattx-test-run/1",
+  "id": "uname-threads-alma-20261226-052213",
+  "suite": "uname-threads",
+  "distro": "alma",
+  "report": "uname-threads-alma-20261226-052213.txt",
+  "started": "2026-12-26T04:22:13Z",
+  "finished": "2026-12-26T04:24:13Z",
+  "duration_s": 120.7,
+  "outcome": "fail",
+  "completed": true,
+  "node_unreachable_lines": 0,
+  "counts": {
+    "total": 7,
+    "passed": 4,
+    "failed": 3
+  },
+  "mattx": {
+    "commit": "1be8473bac6725654f5ba3bdc6915d79a7df79a1",
+    "source": "brainmatt/mattx@main",
+    "branch": "main"
+  },
+  "environment": {
+    "kernel": null,
+    "kernels": {
+      "almanode1": "6.12.0-211.65.1.el10_2.x86_64",
+      "almanode2": "unknown"
+    },
+    "glibc": {
+      "almanode1": "2.39"
+    }
+  },
+  "ci": {
+    "run_url": "https://forgejo.lab.kribu.be/vox/mattx-testsuite/actions/runs/485",
+    "run_id": "697",
+    "run_number": "485",
+    "workflow": "mattx-ci"
+  },
+  "cases": [
+    {
+      "id": "unamet-1",
+      "name": "3 events on almanode1 before the migration",
+      "outcome": "pass",
+      "finished": "2026-12-26T04:22:38Z",
+      "duration_s": 25.5
+    },
+    {
+      "id": "unamet-1b",
+      "name": "the kernel registered PID 46056 as migrated to node 378",
+      "outcome": "pass",
+      "finished": "2026-12-26T04:22:39Z",
+      "duration_s": 0.8
+    },
+    {
+      "id": "unamet-2",
+      "name": "no progress on almanode2 after the migration (3 -> 3 events in 30 s): process stuck (state: Sl )",
+      "outcome": "fail",
+      "finished": "2026-12-26T04:23:23Z",
+      "duration_s": 43.6
+    },
+    {
+      "id": "unamet-3",
+      "name": "no progress after the recall home (3 -> 3 events in 30 s)",
+      "outcome": "fail",
+      "finished": "2026-12-26T04:24:10Z",
+      "duration_s": 47.2
+    },
+    {
+      "id": "unamet-4",
+      "name": "458 uname() failures:     458 ERR 14 (Bad address) ",
+      "outcome": "fail",
+      "finished": "2026-12-26T04:24:12Z",
+      "duration_s": 2.5
+    },
+    {
+      "id": "unamet",
+      "name": "no kernel oops on almanode1",
+      "outcome": "pass",
+      "finished": "2026-12-26T04:24:13Z",
+      "duration_s": 0.7
+    },
+    {
+      "id": "unamet",
+      "name": "no kernel oops on almanode2",
+      "outcome": "pass",
+      "finished": "2026-12-26T04:24:13Z",
+      "duration_s": 0.3
+    }
+  ]
+}
