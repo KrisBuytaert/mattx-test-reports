@@ -4739,6 +4739,16 @@
 | 7.0.0-48-generic | [91a0f5e83adb](https://github.com/brainmatt/mattx/commit/91a0f5e83adb8731d09bd4c047aa18f68d029561) | brainmatt/mattx@2.0-dev | test-admin-input (ubu) | 2026-12-20 03:29 | ✅ all 2 passed |
 | 7.0.0-48-generic | [91a0f5e83adb](https://github.com/brainmatt/mattx/commit/91a0f5e83adb8731d09bd4c047aa18f68d029561) | brainmatt/mattx@2.0-dev | threads (ubu) | 2026-12-20 03:29 | ✅ all 7 passed |
 | 7.0.0-48-generic | [91a0f5e83adb](https://github.com/brainmatt/mattx/commit/91a0f5e83adb8731d09bd4c047aa18f68d029561) | brainmatt/mattx@2.0-dev | epoll-threads (ubu) | 2026-12-20 03:32 | ✅ all 6 passed |
+| 7.0.0-48-generic | [ba79e504f06f](https://github.com/brainmatt/mattx/commit/ba79e504f06fd3307f11f03a243e8ff0d503971e) | brainmatt/mattx@2.0-dev | run-tests (ubu) | 2026-12-27 03:18 | ✅ all 29 passed |
+| 7.0.0-48-generic | [ba79e504f06f](https://github.com/brainmatt/mattx/commit/ba79e504f06fd3307f11f03a243e8ff0d503971e) | brainmatt/mattx@2.0-dev | dsm (ubu) | 2026-12-27 03:21 | ✅ all 11 passed |
+| 7.0.0-48-generic | [ba79e504f06f](https://github.com/brainmatt/mattx/commit/ba79e504f06fd3307f11f03a243e8ff0d503971e) | brainmatt/mattx@2.0-dev | test-stale-link (ubu) | 2026-12-27 03:27 | ✅ all 3 passed |
+| 7.0.0-48-generic | [ba79e504f06f](https://github.com/brainmatt/mattx/commit/ba79e504f06fd3307f11f03a243e8ff0d503971e) | brainmatt/mattx@2.0-dev | test-admin-input (ubu) | 2026-12-27 03:28 | ✅ all 2 passed |
+| 7.0.0-48-generic | [ba79e504f06f](https://github.com/brainmatt/mattx/commit/ba79e504f06fd3307f11f03a243e8ff0d503971e) | brainmatt/mattx@2.0-dev | test-mattxfs-umount (ubu) | 2026-12-27 03:28 | ✅ all 15 passed |
+| 7.0.0-48-generic | [ba79e504f06f](https://github.com/brainmatt/mattx/commit/ba79e504f06fd3307f11f03a243e8ff0d503971e) | brainmatt/mattx@2.0-dev | test-unload (ubu) | 2026-12-27 03:28 | ✅ all 12 passed |
+| 7.0.0-48-generic | [ba79e504f06f](https://github.com/brainmatt/mattx/commit/ba79e504f06fd3307f11f03a243e8ff0d503971e) | brainmatt/mattx@2.0-dev | threads (ubu) | 2026-12-27 03:29 | ✅ all 7 passed |
+| 7.0.0-48-generic | [ba79e504f06f](https://github.com/brainmatt/mattx/commit/ba79e504f06fd3307f11f03a243e8ff0d503971e) | brainmatt/mattx@2.0-dev | epoll-threads (ubu) | 2026-12-27 03:31 | ✅ all 6 passed |
+| 7.0.0-48-generic | [ba79e504f06f](https://github.com/brainmatt/mattx/commit/ba79e504f06fd3307f11f03a243e8ff0d503971e) | brainmatt/mattx@2.0-dev | uname-threads (ubu) | 2026-12-27 03:32 | ✅ all 7 passed |
+| 7.0.0-48-generic | [ba79e504f06f](https://github.com/brainmatt/mattx/commit/ba79e504f06fd3307f11f03a243e8ff0d503971e) | brainmatt/mattx@2.0-dev | eessi-pytorch (ubu) | 2026-12-27 03:37 | ✅ all 8 passed |
 | 7.2.11-200.fc44.x86_64 | [089171ad9d0c](https://github.com/brainmatt/mattx/commit/089171ad9d0c5c1eca81e2a9f8f090c7c7841fb9) | brainmatt/mattx@2.0-dev | run-tests (fed) | 2026-12-06 03:51 | ✅ all 29 passed |
 | 7.2.11-200.fc44.x86_64 | [089171ad9d0c](https://github.com/brainmatt/mattx/commit/089171ad9d0c5c1eca81e2a9f8f090c7c7841fb9) | brainmatt/mattx@2.0-dev | dsm (fed) | 2026-12-06 03:54 | ✅ all 11 passed |
 | 7.2.11-200.fc44.x86_64 | [089171ad9d0c](https://github.com/brainmatt/mattx/commit/089171ad9d0c5c1eca81e2a9f8f090c7c7841fb9) | brainmatt/mattx@2.0-dev | test-stale-link (fed) | 2026-12-06 04:00 | ✅ all 3 passed |

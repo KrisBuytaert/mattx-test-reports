@@ -1,0 +1,83 @@
+{
+  "schema": "mattx-test-run/1",
+  "id": "epoll-threads-ubu-20261227-033153",
+  "suite": "epoll-threads",
+  "distro": "ubu",
+  "report": "epoll-threads-ubu-20261227-033153.txt",
+  "started": "2026-12-27T02:31:53Z",
+  "finished": "2026-12-27T02:32:40Z",
+  "duration_s": 47.2,
+  "outcome": "pass",
+  "completed": true,
+  "node_unreachable_lines": 0,
+  "counts": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0
+  },
+  "mattx": {
+    "commit": "ba79e504f06fd3307f11f03a243e8ff0d503971e",
+    "source": "brainmatt/mattx@2.0-dev",
+    "branch": "2.0-dev"
+  },
+  "environment": {
+    "kernel": "7.0.0-48-generic",
+    "kernels": {
+      "ubunode1": "7.0.0-48-generic",
+      "ubunode2": "7.0.0-48-generic"
+    },
+    "glibc": {
+      "ubunode1": "2.43"
+    }
+  },
+  "ci": {
+    "run_url": "https://forgejo.lab.kribu.be/vox/mattx-testsuite/actions/runs/486",
+    "run_id": "698",
+    "run_number": "486",
+    "workflow": "mattx-ci-other-distros"
+  },
+  "cases": [
+    {
+      "id": "epoll-1",
+      "name": "3 events on ubunode1 before the migration",
+      "outcome": "pass",
+      "finished": "2026-12-27T02:32:00Z",
+      "duration_s": 7.7
+    },
+    {
+      "id": "epoll-1b",
+      "name": "the kernel registered PID 29748 as migrated to node 946",
+      "outcome": "pass",
+      "finished": "2026-12-27T02:32:03Z",
+      "duration_s": 2.7
+    },
+    {
+      "id": "epoll-2",
+      "name": "the process keeps producing events on ubunode2 (13 -> 24)",
+      "outcome": "pass",
+      "finished": "2026-12-27T02:32:20Z",
+      "duration_s": 16.7
+    },
+    {
+      "id": "epoll-3",
+      "name": "still producing events after the recall home (33 -> 43)",
+      "outcome": "pass",
+      "finished": "2026-12-27T02:32:39Z",
+      "duration_s": 19.1
+    },
+    {
+      "id": "epoll",
+      "name": "no kernel oops on ubunode1",
+      "outcome": "pass",
+      "finished": "2026-12-27T02:32:39Z",
+      "duration_s": 0.7
+    },
+    {
+      "id": "epoll",
+      "name": "no kernel oops on ubunode2",
+      "outcome": "pass",
+      "finished": "2026-12-27T02:32:40Z",
+      "duration_s": 0.2
+    }
+  ]
+}

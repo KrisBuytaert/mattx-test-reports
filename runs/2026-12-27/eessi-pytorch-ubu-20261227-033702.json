@@ -1,0 +1,97 @@
+{
+  "schema": "mattx-test-run/1",
+  "id": "eessi-pytorch-ubu-20261227-033702",
+  "suite": "eessi-pytorch",
+  "distro": "ubu",
+  "report": "eessi-pytorch-ubu-20261227-033702.txt",
+  "started": "2026-12-27T02:37:02Z",
+  "finished": "2026-12-27T02:38:37Z",
+  "duration_s": 96.0,
+  "outcome": "pass",
+  "completed": true,
+  "node_unreachable_lines": 0,
+  "counts": {
+    "total": 8,
+    "passed": 8,
+    "failed": 0
+  },
+  "mattx": {
+    "commit": "ba79e504f06fd3307f11f03a243e8ff0d503971e",
+    "source": "brainmatt/mattx@2.0-dev",
+    "branch": "2.0-dev"
+  },
+  "environment": {
+    "kernel": "7.0.0-48-generic",
+    "kernels": {
+      "ubunode1": "7.0.0-48-generic",
+      "ubunode2": "7.0.0-48-generic"
+    },
+    "glibc": {
+      "ubunode1": "2.43"
+    }
+  },
+  "ci": {
+    "run_url": "https://forgejo.lab.kribu.be/vox/mattx-testsuite/actions/runs/486",
+    "run_id": "698",
+    "run_number": "486",
+    "workflow": "mattx-ci-other-distros"
+  },
+  "cases": [
+    {
+      "id": "pytorch-1",
+      "name": "PyTorch module loads on ubunode1",
+      "outcome": "pass",
+      "finished": "2026-12-27T02:37:11Z",
+      "duration_s": 9.6
+    },
+    {
+      "id": "pytorch-2",
+      "name": "training loop converges on ubunode1",
+      "outcome": "pass",
+      "finished": "2026-12-27T02:37:17Z",
+      "duration_s": 6.2
+    },
+    {
+      "id": "pytorch-3",
+      "name": "PyTorch process migrated to ubunode2",
+      "outcome": "pass",
+      "finished": "2026-12-27T02:37:45Z",
+      "duration_s": 27.9
+    },
+    {
+      "id": "pytorch-3",
+      "name": "PyTorch process still running on ubunode2 after 15s (epochs 9 -> 46)",
+      "outcome": "pass",
+      "finished": "2026-12-27T02:38:04Z",
+      "duration_s": 18.6
+    },
+    {
+      "id": "pytorch-4",
+      "name": "PyTorch process migrated back to ubunode1",
+      "outcome": "pass",
+      "finished": "2026-12-27T02:38:18Z",
+      "duration_s": 14.4
+    },
+    {
+      "id": "pytorch-4",
+      "name": "PyTorch process still running on ubunode1 after 15s (round trip complete, epochs 61 -> 83)",
+      "outcome": "pass",
+      "finished": "2026-12-27T02:38:37Z",
+      "duration_s": 18.4
+    },
+    {
+      "id": "pytorch-3",
+      "name": "no kernel oops on ubunode1",
+      "outcome": "pass",
+      "finished": "2026-12-27T02:38:37Z",
+      "duration_s": 0.6
+    },
+    {
+      "id": "pytorch-3",
+      "name": "no kernel oops on ubunode2",
+      "outcome": "pass",
+      "finished": "2026-12-27T02:38:37Z",
+      "duration_s": 0.2
+    }
+  ]
+}

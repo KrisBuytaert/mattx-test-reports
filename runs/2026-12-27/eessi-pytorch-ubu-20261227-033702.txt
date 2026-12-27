@@ -1,0 +1,222 @@
+==============================
+mattx commit: ba79e504f06fd3307f11f03a243e8ff0d503971e
+mattx source: brainmatt/mattx@2.0-dev
+ubunode1 kernel: 7.0.0-48-generic
+ubunode1 glibc: 2.43 
+ubunode2 kernel: 7.0.0-48-generic
+mattx module on ubunode1: loaded 546B8739B90734444B54D5E = built 546B8739B90734444B54D5E (OK)
+mattx module on ubunode2: loaded 546B8739B90734444B54D5E = built 546B8739B90734444B54D5E (OK)
+==============================
+=== PyTorch / EESSI tests on ubu cluster (EESSI 2023.06) ===
+
+=== Test 1: EESSI PyTorch module load ===
+Found EESSI repo @ /cvmfs/software.eessi.io/versions/2023.06!
+archdetect says x86_64/intel/haswell
+archdetect could not detect any accelerators
+Using x86_64/intel/haswell as software subdirectory.
+Found Lmod configuration file at /cvmfs/software.eessi.io/versions/2023.06/software/linux/x86_64/intel/haswell/.lmod/lmodrc.lua
+Found Lmod SitePackage.lua file at /cvmfs/software.eessi.io/versions/2023.06/software/linux/x86_64/intel/haswell/.lmod/SitePackage.lua
+Using /cvmfs/software.eessi.io/host_injections/2023.06/software/linux/x86_64/intel/haswell as the site extension directory for installations.
+Using  as the site extension directory for accelerated installations.
+Adding Lmod site configuration file path () to /cvmfs/software.eessi.io/versions/2023.06/software/linux/x86_64/intel/haswell/.lmod/lmodrc.lua
+Using /cvmfs/software.eessi.io/versions/2023.06/software/linux/x86_64/intel/haswell/modules/all as the directory to be added to MODULEPATH.
+Using /cvmfs/software.eessi.io/host_injections/2023.06/software/linux/x86_64/intel/haswell/modules/all as the site extension directory to be added to MODULEPATH.
+Initializing Lmod...
+Prepending /cvmfs/software.eessi.io/versions/2023.06/software/linux/x86_64/intel/haswell/modules/all to $MODULEPATH...
+Prepending site path /cvmfs/software.eessi.io/host_injections/2023.06/software/linux/x86_64/intel/haswell/modules/all to $MODULEPATH...
+Environment set up to use EESSI (2023.06), have fun!
+2.1.2
+[PASS] pytorch-1: PyTorch module loads on ubunode1
+
+=== Test 2: short training loop (functional smoke test) ===
+  Running a 200-epoch smoke-test training loop on ubunode1 (x.x.x.x)...
+Found EESSI repo @ /cvmfs/software.eessi.io/versions/2023.06!
+archdetect says x86_64/intel/haswell
+archdetect could not detect any accelerators
+Using x86_64/intel/haswell as software subdirectory.
+Found Lmod configuration file at /cvmfs/software.eessi.io/versions/2023.06/software/linux/x86_64/intel/haswell/.lmod/lmodrc.lua
+Found Lmod SitePackage.lua file at /cvmfs/software.eessi.io/versions/2023.06/software/linux/x86_64/intel/haswell/.lmod/SitePackage.lua
+Using /cvmfs/software.eessi.io/host_injections/2023.06/software/linux/x86_64/intel/haswell as the site extension directory for installations.
+Using  as the site extension directory for accelerated installations.
+Adding Lmod site configuration file path () to /cvmfs/software.eessi.io/versions/2023.06/software/linux/x86_64/intel/haswell/.lmod/lmodrc.lua
+Using /cvmfs/software.eessi.io/versions/2023.06/software/linux/x86_64/intel/haswell/modules/all as the directory to be added to MODULEPATH.
+Using /cvmfs/software.eessi.io/host_injections/2023.06/software/linux/x86_64/intel/haswell/modules/all as the site extension directory to be added to MODULEPATH.
+Initializing Lmod...
+Prepending /cvmfs/software.eessi.io/versions/2023.06/software/linux/x86_64/intel/haswell/modules/all to $MODULEPATH...
+Prepending site path /cvmfs/software.eessi.io/host_injections/2023.06/software/linux/x86_64/intel/haswell/modules/all to $MODULEPATH...
+Environment set up to use EESSI (2023.06), have fun!
+first_loss=5.1295 last_loss=0.0050
+SMOKE OK
+[PASS] pytorch-2: training loop converges on ubunode1
+
+=== Test 3/4: PyTorch training-job migration via MattX ===
+  Starting PyTorch migtest on ubunode1 (x.x.x.x)...
+
+  --- ps snapshot: baseline, before outbound migration (pattern: 'pytorch_migtest') ---
+  mattx@ubunode1 (x.x.x.x)$ ps -eo pid,ppid,user,stat,%cpu,etime,cmd --no-headers | grep -iE -- 'pytorch_migtest' | grep -v grep
+        36675       1 mattx    S    19.5       00:08 python3 /tmp/pytorch_migtest.py
+  mattx@ubunode2 (x.x.x.x)$ ps -eo pid,ppid,user,stat,%cpu,etime,cmd --no-headers | grep -iE -- 'pytorch_migtest' | grep -v grep
+      (no process matching 'pytorch_migtest' on ubunode2)
+
+  --- per-THREAD snapshot on ubunode1 (pattern: 'pytorch_migtest') -- one row per thread (tid), not one row per process like the snapshot above ---
+  mattx@ubunode1 (x.x.x.x)$ ps -eLo pid,tid,ppid,user,stat,%cpu,wchan:24,cmd --no-headers | grep -iE -- 'pytorch_migtest' | grep -v grep
+        36675   36675       1 mattx    S    18.4 hrtimer_nanosleep        python3 /tmp/pytorch_migtest.py
+  Log tail from ubunode1:
+    epoch 10/600  node=ubunode1  pid=36675  loss=23.400255
+    epoch 12/600  node=ubunode1  pid=36675  loss=22.985620
+    epoch 14/600  node=ubunode1  pid=36675  loss=22.467949
+    epoch 16/600  node=ubunode1  pid=36675  loss=21.808033
+    epoch 18/600  node=ubunode1  pid=36675  loss=20.964151
+
+  ─────────────────────────────────────────────────────
+  Starting migration of python3 (PyTorch) [PID 36675]
+    from : ubunode1 (x.x.x.x)
+    to   : ubunode2   (x.x.x.x)  [node ID 946]
+    tool : raw /proc/mattx/admin   (run on ubunode1)
+  ─────────────────────────────────────────────────────
+
+  --- ps snapshot: immediately after outbound migration (ubunode1 -> ubunode2) (pattern: 'pytorch_migtest') ---
+  mattx@ubunode1 (x.x.x.x)$ ps -eo pid,ppid,user,stat,%cpu,etime,cmd --no-headers | grep -iE -- 'pytorch_migtest' | grep -v grep
+        36675       1 mattx    T     8.2       00:19 python3 /tmp/pytorch_migtest.py
+  mattx@ubunode2 (x.x.x.x)$ ps -eo pid,ppid,user,stat,%cpu,etime,cmd --no-headers | grep -iE -- 'pytorch_migtest' | grep -v grep
+        13309       2 mattx    S     0.4       00:10 python3 /tmp/pytorch_migtest.py
+
+  --- per-THREAD snapshot on ubunode1 (pattern: 'pytorch_migtest') -- one row per thread (tid), not one row per process like the snapshot above ---
+  mattx@ubunode1 (x.x.x.x)$ ps -eLo pid,tid,ppid,user,stat,%cpu,wchan:24,cmd --no-headers | grep -iE -- 'pytorch_migtest' | grep -v grep
+        36675   36675       1 mattx    T     8.1 do_signal_stop           python3 /tmp/pytorch_migtest.py
+  mattx@ubunode1 (x.x.x.x) dmesg — outbound migration (ubunode1 -> ubunode2):
+      [ 1227.352392] MattX:[MIGRATE] Processing VMA 877/880: 0x70f3c88b1000 - 0x70f3c88bc000 (Size: 45056 bytes, ~11 pages, Flags: 0x8000071)
+      [ 1227.352394] MattX:[MIGRATE] -> VMA 876: Entering page extraction loop...
+      [ 1227.352397] MattX:[MIGRATE] -> VMA 876: Sending page 0/11 (Offset: 0x0, Payload: 4112 bytes)...
+      [ 1227.352511] MattX:[MIGRATE] -> VMA 876 finished. Sent 11 pages.
+      [ 1227.352513] MattX:[MIGRATE] Processing VMA 878/880: 0x70f3c88bc000 - 0x70f3c88be000 (Size: 8192 bytes, ~2 pages, Flags: 0x8100071)
+      [ 1227.352515] MattX:[MIGRATE] -> VMA 877: Entering page extraction loop...
+      [ 1227.352518] MattX:[MIGRATE] -> VMA 877: Sending page 0/2 (Offset: 0x0, Payload: 4112 bytes)...
+      [ 1227.352537] MattX:[MIGRATE] -> VMA 877 finished. Sent 2 pages.
+      [ 1227.352539] MattX:[MIGRATE] Processing VMA 879/880: 0x70f3c88be000 - 0x70f3c88c0000 (Size: 8192 bytes, ~2 pages, Flags: 0x8100073)
+      [ 1227.352540] MattX:[MIGRATE] -> VMA 878: Entering page extraction loop...
+      [ 1227.352543] MattX:[MIGRATE] -> VMA 878: Sending page 0/2 (Offset: 0x0, Payload: 4112 bytes)...
+      [ 1227.352563] MattX:[MIGRATE] -> VMA 878 finished. Sent 2 pages.
+      [ 1227.352569] MattX:[MIGRATE] Processing VMA 880/880: 0x7ffc8bc56000 - 0x7ffc8bcbe000 (Size: 425984 bytes, ~104 pages, Flags: 0x100173)
+      [ 1227.352571] MattX:[MIGRATE] -> VMA 879: Entering page extraction loop...
+      [ 1227.352575] MattX:[MIGRATE] -> VMA 879: Sending page 0/104 (Offset: 0x0, Payload: 4112 bytes)...
+      [ 1227.353541] MattX:[MIGRATE] -> VMA 879 finished. Sent 104 pages.
+      [ 1227.353549] MattX:[MIGRATE] Pipeline stats: 206610 total, 206604 sent, 6 skipped, 0 net errors
+      [ 1227.353551] MattX:[MIGRATE] =====================================================
+      [ 1227.353552] MattX:[MIGRATE] Data pipeline complete. Sending DONE signal.
+      [ 1227.353566] MattX:[REGISTRY] PID 36675 registered as Exported to Node 946.
+  mattx@ubunode2 (x.x.x.x) dmesg — outbound migration (ubunode1 -> ubunode2):
+      [  965.567777] MattX:[MIGRATE] -> VMA 8: Entering page extraction loop...
+      [  965.567782] MattX:[MIGRATE] -> VMA 8: Sending page 0/33 (Offset: 0x0, Payload: 4112 bytes)...
+      [  965.568066] MattX:[MIGRATE] -> VMA 8 finished. Sent 33 pages.
+      [  965.568076] MattX:[MIGRATE] Pipeline stats: 2743 total, 2743 sent, 0 skipped, 0 net errors
+      [  965.568077] MattX:[MIGRATE] =====================================================
+      [  965.568078] MattX:[MIGRATE] Return pipeline complete. Sending RETURN_DONE signal.
+      [  965.568081] MattX:[RECALL] Executing local Surrogate PID 10960...
+      [  965.568108] MattX:[FUNERAL] Surrogate TGID 10960 leaves with wait status 0x9 (recorded, ringing the bell)
+      [ 1224.606552] MattX:[IMPORT] Received Blueprint for PID 36675. Saving to pending...
+      [ 1224.616565] MattX:[DRAIN] Injected Task Work into PID 13309. Waiting for stable state...
+      [ 1224.627498] MattX:[DRAIN] PID 13309 is now stable and frozen at the user-space boundary!
+      [ 1227.000388] MattX:[IMPORT] All memory transferred! Total pages injected: 206604
+      [ 1227.000394] MattX:[IMPORT] Commencing full brain transplant on PID 13309...
+      [ 1227.000402] MattX:[IMPORT] FPU restore TID 13309 (remote TID 36675): 968 bytes, last_cpu was 1, task_cpu is 1 -> register reload forced
+      [ 1227.000406] MattX:[IMPORT] 0065: stub PID 13309 already runs as UID 1000 GID 1001 (native setresuid), cred swap skipped
+      [ 1227.000415] MattX:[IMPORT] Successfully injected 3 Fake FDs (0 of them opened natively, the rest proxies)!
+      [ 1227.000421] MattX:[IMPORT] 0105: stub PID 13309 got the resource limits of the process
+      [ 1227.000423] MattX:[IMPORT] Registered clock-offset fixup for PID 13309: 1583831398 ns (1 threads)
+      [ 1227.000901] MattX:[IMPORT] 0046b: 31 stub-own ranges (3952 KB) recorded for PID 13309: they stay on this node
+      [ 1227.000906] MattX:[IMPORT] IT'S ALIVE! Waking 1 threads in Gang PID 13309
+  Log tail (stdout forwarded via MattX wormhole):
+    epoch 38/600  node=ubunode1  pid=36675  loss=2.055343
+    epoch 40/600  node=ubunode1  pid=36675  loss=1.421215
+    epoch 42/600  node=ubunode1  pid=36675  loss=1.068721
+    epoch 44/600  node=ubunode1  pid=36675  loss=0.860603
+    epoch 46/600  node=ubunode1  pid=36675  loss=0.727916
+[PASS] pytorch-3: PyTorch process migrated to ubunode2
+
+  --- ps snapshot: 15s after outbound migration (settled state) (pattern: 'pytorch_migtest') ---
+  mattx@ubunode1 (x.x.x.x)$ ps -eo pid,ppid,user,stat,%cpu,etime,cmd --no-headers | grep -iE -- 'pytorch_migtest' | grep -v grep
+        36675       1 mattx    T     4.2       00:38 python3 /tmp/pytorch_migtest.py
+  mattx@ubunode2 (x.x.x.x)$ ps -eo pid,ppid,user,stat,%cpu,etime,cmd --no-headers | grep -iE -- 'pytorch_migtest' | grep -v grep
+        13309       2 mattx    S     0.6       00:29 python3 /tmp/pytorch_migtest.py
+[PASS] pytorch-3: PyTorch process still running on ubunode2 after 15s (epochs 9 -> 46)
+
+  ─────────────────────────────────────────────────────
+  Starting migration of python3 (PyTorch) [PID 36675]
+    from : ubunode2 (x.x.x.x)
+    to   : ubunode1   (x.x.x.x)  [node ID home]
+    (admin command issued on ubunode1, the home node -- not on ubunode2, where the job actually is)
+    tool : raw /proc/mattx/admin   (run on ubunode1)
+  ─────────────────────────────────────────────────────
+
+  --- ps snapshot: immediately after return migration (ubunode2 -> ubunode1) (pattern: 'pytorch_migtest') ---
+  mattx@ubunode1 (x.x.x.x)$ ps -eo pid,ppid,user,stat,%cpu,etime,cmd --no-headers | grep -iE -- 'pytorch_migtest' | grep -v grep
+        36675       1 mattx    S     3.2       00:52 python3 /tmp/pytorch_migtest.py
+  mattx@ubunode2 (x.x.x.x)$ ps -eo pid,ppid,user,stat,%cpu,etime,cmd --no-headers | grep -iE -- 'pytorch_migtest' | grep -v grep
+      (no process matching 'pytorch_migtest' on ubunode2)
+
+  --- per-THREAD snapshot on ubunode2 (pattern: 'pytorch_migtest') -- one row per thread (tid), not one row per process like the snapshot above ---
+  mattx@ubunode2 (x.x.x.x)$ ps -eLo pid,tid,ppid,user,stat,%cpu,wchan:24,cmd --no-headers | grep -iE -- 'pytorch_migtest' | grep -v grep
+      (no threads matching 'pytorch_migtest' on ubunode2)
+  mattx@ubunode1 (x.x.x.x) dmesg — return migration (ubunode2 -> ubunode1):
+      [ 1257.391050] MattX:[RECALL] Carving missing memory hole: 0x70f3bac20000 (Size: 4825088)
+      [ 1257.391344] MattX:[RECALL] Carving missing memory hole: 0x70f3bb0bc000 (Size: 149884928)
+      [ 1257.396672] MattX:[RECALL] Carving missing memory hole: 0x70f3c6054000 (Size: 753664)
+      [ 1257.396726] MattX:[RECALL] Carving missing memory hole: 0x70f3c610f000 (Size: 25763840)
+      [ 1257.397855] MattX:[RECALL] Carving missing memory hole: 0x70f3c79a5000 (Size: 15839232)
+      [ 1257.398898] MattX:[RECALL] Carving missing memory hole: 0x7742b3d4d000 (Size: 16384)
+      [ 1257.398905] MattX:[RECALL] Carving missing memory hole: 0x7742b3d51000 (Size: 8192)
+      [ 1257.398908] MattX:[RECALL] Carving missing memory hole: 0x7742b3d53000 (Size: 8192)
+      [ 1257.398910] MattX: [RECALL] Sending READY_FOR_DATA signal to Node 946...
+      [ 1260.268504] MattX:[IMPORT] Return memory transferred successfully! Pages: 206660
+      [ 1260.268511] MattX:[RECALL] Deputy PID 36675 is stopped (waited 0 ms), injecting its registers
+      [ 1260.268517] MattX:[RECALL] 0062: Deputy fd 0 -> 0 (the application's number)
+      [ 1260.268519] MattX:[RECALL] 0062: Deputy fd 1 -> 1 (the application's number)
+      [ 1260.268520] MattX:[RECALL] 0062: Deputy fd 2 -> 2 (the application's number)
+      [ 1260.268521] MattX:[RECALL] 0062: 0 fd(s) of the Deputy renumbered, 0 not there, 0 stale file(s) closed
+      [ 1260.268527] MattX:[RECALL] Inject TID 36675 <- remote TID 13309: RIP 0x70f3c80f5ee3 RSP 0x7ffc8bc90b98 RAX 0xfffffffffffffdfe ORIG_AX 0xe6 FLAGS 0x202
+      [ 1260.268530] MattX:[RECALL] FPU restore TID 36675 (remote TID 13309): 968 bytes, last_cpu was 1, task_cpu is 1 -> register reload forced
+      [ 1260.268536] MattX:[IMPORT] Deputy Brain Restored. New Mother RIP: 0x70f3c80f5ee3
+      [ 1260.268539] MattX:[IMPORT] Registered RETURN clock-offset fixup for PID 36675: 3907090019 ns (1 threads)
+      [ 1260.268541] MattX:[IMPORT] Welcome home! Waking Gang Deputy PID 36675
+  mattx@ubunode2 (x.x.x.x) dmesg — return migration (ubunode2 -> ubunode1):
+      [ 1259.909919] MattX:[MIGRATE] -> VMA 20: Sending page 3584/3869 (Offset: 0xe00000, Payload: 4112 bytes)...
+      [ 1259.913368] MattX:[MIGRATE] -> VMA 20: Sending page 3840/3869 (Offset: 0xf00000, Payload: 4112 bytes)...
+      [ 1259.913764] MattX:[MIGRATE] -> VMA 20 finished. Sent 3869 pages.
+      [ 1259.913770] MattX:[MIGRATE] Processing VMA 22/25: 0x7742b3d4d000 - 0x7742b3d51000 (Size: 16384 bytes, ~4 pages, Flags: 0xc044411)
+      [ 1259.913775] MattX:[MIGRATE] -> Skipping VMA 21 (Read-Only, non-exec during Return)
+      [ 1259.913776] MattX:[MIGRATE] Processing VMA 23/25: 0x7742b3d51000 - 0x7742b3d53000 (Size: 8192 bytes, ~2 pages, Flags: 0xc044411)
+      [ 1259.913778] MattX:[MIGRATE] -> Skipping VMA 22 (Read-Only, non-exec during Return)
+      [ 1259.913780] MattX:[MIGRATE] Processing VMA 24/25: 0x7742b3d53000 - 0x7742b3d55000 (Size: 8192 bytes, ~2 pages, Flags: 0x8040075)
+      [ 1259.913782] MattX:[MIGRATE] -> VMA 23: Entering page extraction loop...
+      [ 1259.913788] MattX:[MIGRATE] -> VMA 23: Sending page 0/2 (Offset: 0x0, Payload: 4112 bytes)...
+      [ 1259.913801] MattX:[MIGRATE] -> VMA 23 finished. Sent 2 pages.
+      [ 1259.913812] MattX:[MIGRATE] Processing VMA 25/25: 0x7ffc8bc56000 - 0x7ffc8bcbe000 (Size: 425984 bytes, ~104 pages, Flags: 0x8100177)
+      [ 1259.913817] MattX:[MIGRATE] -> VMA 24: Entering page extraction loop...
+      [ 1259.913822] MattX:[MIGRATE] -> VMA 24: Sending page 0/104 (Offset: 0x0, Payload: 4112 bytes)...
+      [ 1259.915269] MattX:[MIGRATE] -> VMA 24 finished. Sent 104 pages.
+      [ 1259.915275] MattX:[MIGRATE] Pipeline stats: 206660 total, 206660 sent, 0 skipped, 0 net errors
+      [ 1259.915277] MattX:[MIGRATE] =====================================================
+      [ 1259.915279] MattX:[MIGRATE] Return pipeline complete. Sending RETURN_DONE signal.
+      [ 1259.915289] MattX:[RECALL] Executing local Surrogate PID 13309...
+      [ 1259.915313] MattX:[FUNERAL] Surrogate TGID 13309 leaves with wait status 0x9 (recorded, ringing the bell)
+  Log tail (stdout forwarded via MattX wormhole):
+    epoch 112/600  node=ubunode1  pid=36675  loss=0.151154
+    epoch 114/600  node=ubunode1  pid=36675  loss=0.147333
+    epoch 116/600  node=ubunode1  pid=36675  loss=0.143666
+    epoch 118/600  node=ubunode1  pid=36675  loss=0.140171
+    epoch 120/600  node=ubunode1  pid=36675  loss=0.136822
+[PASS] pytorch-4: PyTorch process migrated back to ubunode1
+
+  --- ps snapshot: 15s after return migration (settled state) (pattern: 'pytorch_migtest') ---
+  mattx@ubunode1 (x.x.x.x)$ ps -eo pid,ppid,user,stat,%cpu,etime,cmd --no-headers | grep -iE -- 'pytorch_migtest' | grep -v grep
+        36675       1 mattx    S     2.5       01:11 python3 /tmp/pytorch_migtest.py
+  mattx@ubunode2 (x.x.x.x)$ ps -eo pid,ppid,user,stat,%cpu,etime,cmd --no-headers | grep -iE -- 'pytorch_migtest' | grep -v grep
+      (no process matching 'pytorch_migtest' on ubunode2)
+[PASS] pytorch-4: PyTorch process still running on ubunode1 after 15s (round trip complete, epochs 61 -> 83)
+[PASS] pytorch-3: no kernel oops on ubunode1
+[PASS] pytorch-3: no kernel oops on ubunode2
+
+==============================
+PyTorch Results: 8 passed, 0 failed
+==============================

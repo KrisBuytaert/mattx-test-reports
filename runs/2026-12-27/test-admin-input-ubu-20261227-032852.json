@@ -1,0 +1,55 @@
+{
+  "schema": "mattx-test-run/1",
+  "id": "test-admin-input-ubu-20261227-032852",
+  "suite": "test-admin-input",
+  "distro": "ubu",
+  "report": "test-admin-input-ubu-20261227-032852.txt",
+  "started": "2026-12-27T02:28:52Z",
+  "finished": "2026-12-27T02:29:03Z",
+  "duration_s": 11.2,
+  "outcome": "pass",
+  "completed": true,
+  "node_unreachable_lines": 0,
+  "counts": {
+    "total": 2,
+    "passed": 2,
+    "failed": 0
+  },
+  "mattx": {
+    "commit": "ba79e504f06fd3307f11f03a243e8ff0d503971e",
+    "source": "brainmatt/mattx@2.0-dev",
+    "branch": "2.0-dev"
+  },
+  "environment": {
+    "kernel": "7.0.0-48-generic",
+    "kernels": {
+      "ubunode1": "7.0.0-48-generic",
+      "ubunode2": "7.0.0-48-generic"
+    },
+    "glibc": {
+      "ubunode1": "2.43"
+    }
+  },
+  "ci": {
+    "run_url": "https://forgejo.lab.kribu.be/vox/mattx-testsuite/actions/runs/486",
+    "run_id": "698",
+    "run_number": "486",
+    "workflow": "mattx-ci-other-distros"
+  },
+  "cases": [
+    {
+      "id": "admin-27",
+      "name": "(nonexistent pid): ubunode1 survived",
+      "outcome": "pass",
+      "finished": "2026-12-27T02:28:58Z",
+      "duration_s": 6.1
+    },
+    {
+      "id": "admin-37",
+      "name": "(zombie pid 25267): ubunode1 survived",
+      "outcome": "pass",
+      "finished": "2026-12-27T02:29:02Z",
+      "duration_s": 4.8
+    }
+  ]
+}

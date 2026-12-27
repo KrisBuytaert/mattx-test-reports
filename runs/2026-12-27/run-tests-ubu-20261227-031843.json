@@ -1,0 +1,244 @@
+{
+  "schema": "mattx-test-run/1",
+  "id": "run-tests-ubu-20261227-031843",
+  "suite": "run-tests",
+  "distro": "ubu",
+  "report": "run-tests-ubu-20261227-031843.txt",
+  "started": "2026-12-27T02:18:43Z",
+  "finished": "2026-12-27T02:21:41Z",
+  "duration_s": 178.3,
+  "outcome": "pass",
+  "completed": true,
+  "node_unreachable_lines": 0,
+  "counts": {
+    "total": 29,
+    "passed": 29,
+    "failed": 0
+  },
+  "mattx": {
+    "commit": "ba79e504f06fd3307f11f03a243e8ff0d503971e",
+    "source": "brainmatt/mattx@2.0-dev",
+    "branch": "2.0-dev"
+  },
+  "environment": {
+    "kernel": "7.0.0-48-generic",
+    "kernels": {
+      "ubunode1": "7.0.0-48-generic",
+      "ubunode2": "7.0.0-48-generic"
+    },
+    "glibc": {
+      "ubunode1": "2.43"
+    }
+  },
+  "ci": {
+    "run_url": "https://forgejo.lab.kribu.be/vox/mattx-testsuite/actions/runs/486",
+    "run_id": "698",
+    "run_number": "486",
+    "workflow": "mattx-ci-other-distros"
+  },
+  "cases": [
+    {
+      "id": "test1",
+      "name": "Deputy present on ubunode1 (/proc/mattx/remote)",
+      "outcome": "pass",
+      "finished": "2026-12-27T02:18:54Z",
+      "duration_s": 12.0
+    },
+    {
+      "id": "test1",
+      "name": "Surrogate running on ubunode2",
+      "outcome": "pass",
+      "finished": "2026-12-27T02:18:55Z",
+      "duration_s": 0.2
+    },
+    {
+      "id": "test1",
+      "name": "migtest (PID 4928) returned to ubunode1",
+      "outcome": "pass",
+      "finished": "2026-12-27T02:19:04Z",
+      "duration_s": 8.9
+    },
+    {
+      "id": "test1",
+      "name": "no oops on ubunode1",
+      "outcome": "pass",
+      "finished": "2026-12-27T02:19:04Z",
+      "duration_s": 0.4
+    },
+    {
+      "id": "test1",
+      "name": "no oops on ubunode2",
+      "outcome": "pass",
+      "finished": "2026-12-27T02:19:04Z",
+      "duration_s": 0.2
+    },
+    {
+      "id": "test2",
+      "name": "server reachable on ubunode1 before migration",
+      "outcome": "pass",
+      "finished": "2026-12-27T02:19:08Z",
+      "duration_s": 3.2
+    },
+    {
+      "id": "test2",
+      "name": "Surrogate running on ubunode2",
+      "outcome": "pass",
+      "finished": "2026-12-27T02:19:09Z",
+      "duration_s": 1.0
+    },
+    {
+      "id": "test2",
+      "name": "wormhole still serves on ubunode1 IP (x.x.x.x:8080)",
+      "outcome": "pass",
+      "finished": "2026-12-27T02:19:09Z",
+      "duration_s": 0.2
+    },
+    {
+      "id": "test2",
+      "name": "no oops on ubunode1",
+      "outcome": "pass",
+      "finished": "2026-12-27T02:19:09Z",
+      "duration_s": 0.4
+    },
+    {
+      "id": "test2",
+      "name": "no oops on ubunode2",
+      "outcome": "pass",
+      "finished": "2026-12-27T02:19:09Z",
+      "duration_s": 0.2
+    },
+    {
+      "id": "test3",
+      "name": "cycle 1 forward \u2014 migtest on ubunode2",
+      "outcome": "pass",
+      "finished": "2026-12-27T02:19:19Z",
+      "duration_s": 9.6
+    },
+    {
+      "id": "test3",
+      "name": "cycle 1 return \u2014 migtest back on ubunode1",
+      "outcome": "pass",
+      "finished": "2026-12-27T02:19:26Z",
+      "duration_s": 7.3
+    },
+    {
+      "id": "test3",
+      "name": "cycle 2 forward \u2014 migtest on ubunode2",
+      "outcome": "pass",
+      "finished": "2026-12-27T02:19:34Z",
+      "duration_s": 7.5
+    },
+    {
+      "id": "test3",
+      "name": "cycle 2 return \u2014 migtest back on ubunode1",
+      "outcome": "pass",
+      "finished": "2026-12-27T02:19:41Z",
+      "duration_s": 7.0
+    },
+    {
+      "id": "test3",
+      "name": "cycle 3 forward \u2014 migtest on ubunode2",
+      "outcome": "pass",
+      "finished": "2026-12-27T02:19:48Z",
+      "duration_s": 7.2
+    },
+    {
+      "id": "test3",
+      "name": "cycle 3 return \u2014 migtest back on ubunode1",
+      "outcome": "pass",
+      "finished": "2026-12-27T02:19:55Z",
+      "duration_s": 6.9
+    },
+    {
+      "id": "test3",
+      "name": "cycle 4 forward \u2014 migtest on ubunode2",
+      "outcome": "pass",
+      "finished": "2026-12-27T02:20:02Z",
+      "duration_s": 7.2
+    },
+    {
+      "id": "test3",
+      "name": "cycle 4 return \u2014 migtest back on ubunode1",
+      "outcome": "pass",
+      "finished": "2026-12-27T02:20:09Z",
+      "duration_s": 6.9
+    },
+    {
+      "id": "test3",
+      "name": "cycle 5 forward \u2014 migtest on ubunode2",
+      "outcome": "pass",
+      "finished": "2026-12-27T02:20:16Z",
+      "duration_s": 7.2
+    },
+    {
+      "id": "test3",
+      "name": "cycle 5 return \u2014 migtest back on ubunode1",
+      "outcome": "pass",
+      "finished": "2026-12-27T02:20:23Z",
+      "duration_s": 6.9
+    },
+    {
+      "id": "test3",
+      "name": "migtest alive after 5 full cycles",
+      "outcome": "pass",
+      "finished": "2026-12-27T02:20:24Z",
+      "duration_s": 0.5
+    },
+    {
+      "id": "test3",
+      "name": "no oops on ubunode1",
+      "outcome": "pass",
+      "finished": "2026-12-27T02:20:24Z",
+      "duration_s": 0.4
+    },
+    {
+      "id": "test3",
+      "name": "no oops on ubunode2",
+      "outcome": "pass",
+      "finished": "2026-12-27T02:20:24Z",
+      "duration_s": 0.2
+    },
+    {
+      "id": "test4",
+      "name": "dd_migtest migrated to ubunode2",
+      "outcome": "pass",
+      "finished": "2026-12-27T02:20:42Z",
+      "duration_s": 18.1
+    },
+    {
+      "id": "test4",
+      "name": "dd_migtest still running on ubunode2, file on ubunode1 still growing (1179648 -> 2490368 bytes)",
+      "outcome": "pass",
+      "finished": "2026-12-27T02:21:05Z",
+      "duration_s": 23.2
+    },
+    {
+      "id": "test4",
+      "name": "dd_migtest migrated back to ubunode1",
+      "outcome": "pass",
+      "finished": "2026-12-27T02:21:16Z",
+      "duration_s": 10.9
+    },
+    {
+      "id": "test4",
+      "name": "dd_migtest still running on ubunode1 after return, file still growing (3407872 -> 4718592 bytes) -- round trip complete",
+      "outcome": "pass",
+      "finished": "2026-12-27T02:21:39Z",
+      "duration_s": 23.0
+    },
+    {
+      "id": "test4",
+      "name": "no oops on ubunode1",
+      "outcome": "pass",
+      "finished": "2026-12-27T02:21:41Z",
+      "duration_s": 1.2
+    },
+    {
+      "id": "test4",
+      "name": "no oops on ubunode2",
+      "outcome": "pass",
+      "finished": "2026-12-27T02:21:41Z",
+      "duration_s": 0.2
+    }
+  ]
+}

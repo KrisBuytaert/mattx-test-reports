@@ -1,0 +1,30 @@
+==============================
+mattx commit: ba79e504f06fd3307f11f03a243e8ff0d503971e
+mattx source: brainmatt/mattx@2.0-dev
+ubunode1 kernel: 7.0.0-48-generic
+ubunode1 glibc: 2.43 
+ubunode2 kernel: 7.0.0-48-generic
+mattx module on ubunode1: loaded 546B8739B90734444B54D5E = built 546B8739B90734444B54D5E (OK)
+mattx module on ubunode2: loaded 546B8739B90734444B54D5E = built 546B8739B90734444B54D5E (OK)
+==============================
+=== threadtest 4: threads created on ubunode2, then recalled home to ubunode1 (mattx#9) ===
+  worker PID 26086 (still in its 15 s startup sleep, no threads yet)
+[PASS] threads-1a: the kernel registered PID 26086 as migrated to node 946
+[PASS] threads-1: worker migrated to ubunode2 before it spawned its threads
+  waiting for the 4 threads to be created on ubunode2 ...
+[PASS] threads-2: 4 threads created on ubunode2 (5 tasks of threadtest there)
+  recalling the worker home to ubunode1 ...
+[PASS] threads-3: worker is back on ubunode1 after the recall (STAT=Sl, nothing left on ubunode2)
+  waiting for the teardown wave (pthread_cancel/pthread_join = futex) ...
+[PASS] threads-4: teardown completed (pthread_join returned, 'Threads destroyed')
+[PASS] threads-5: the worker is still alive after the teardown
+  tail of the worker log:
+      [Thread 3] (TID: 27634) Still alive and calculating... (55 seconds)
+      [Thread 1] (TID: 27632) Still alive and calculating... (55 seconds)
+      [Thread 2] (TID: 27633) Still alive and calculating... (55 seconds)
+    [Worker] Mother Tick 60/60 seconds... (Mother PID: 26086)
+    [Worker] --- TEARING DOWN THREADS (futex / exit) ---
+    [Worker] [PASS] threads: no kernel oops on ubunode1
+[PASS] threads: no kernel oops on ubunode2
+
+Threads Results: 8 passed, 0 failed

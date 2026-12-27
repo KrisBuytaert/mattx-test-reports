@@ -1,0 +1,19 @@
+==============================
+mattx commit: ba79e504f06fd3307f11f03a243e8ff0d503971e
+mattx source: brainmatt/mattx@2.0-dev
+ubunode1 kernel: 7.0.0-48-generic
+ubunode1 glibc: 2.43 
+ubunode2 kernel: 7.0.0-48-generic
+mattx module on ubunode1: loaded 546B8739B90734444B54D5E = built 546B8739B90734444B54D5E (OK)
+mattx module on ubunode2: loaded 546B8739B90734444B54D5E = built 546B8739B90734444B54D5E (OK)
+==============================
+=== uname() from a non-leader thread across migration and recall (mattx#88) ===
+[PASS] unamet-1: 4 events on ubunode1 before the migration
+[PASS] unamet-1b: the kernel registered PID 32209 as migrated to node 946
+[PASS] unamet-2: the process keeps producing events on ubunode2 (11 -> 21)
+[PASS] unamet-3: still producing events after the recall home (30 -> 40)
+[PASS] unamet-4: no uname() failure in the whole run
+[PASS] unamet: no kernel oops on ubunode1
+[PASS] unamet: no kernel oops on ubunode2
+
+Uname-Threads Results: 7 passed, 0 failed
