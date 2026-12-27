@@ -1,0 +1,19 @@
+==============================
+mattx commit: 2a8f4277d68180b80fc9a1a6ac27b2d52ccb20d8
+mattx source: brainmatt/mattx@2.0-dev
+almanode1 kernel: 6.12.0-211.65.1.el10_2.x86_64
+almanode1 glibc: 2.39 glibc-2.39-142.el10_2.alma.1.x86_64 
+almanode2 kernel: 6.12.0-211.65.1.el10_2.x86_64
+mattx module on almanode1: loaded 18E63C606791ADA080C1EA8 = built 18E63C606791ADA080C1EA8 (OK)
+mattx module on almanode2: loaded 18E63C606791ADA080C1EA8 = built 18E63C606791ADA080C1EA8 (OK)
+==============================
+=== uname() from a non-leader thread across migration and recall (mattx#88) ===
+[PASS] unamet-1: 3 events on almanode1 before the migration
+[PASS] unamet-1b: the kernel registered PID 45447 as migrated to node 378
+[PASS] unamet-2: the process keeps producing events on almanode2 (9 -> 19)
+[PASS] unamet-3: still producing events after the recall home (27 -> 37)
+[PASS] unamet-4: no uname() failure in the whole run
+[PASS] unamet: no kernel oops on almanode1
+[PASS] unamet: no kernel oops on almanode2
+
+Uname-Threads Results: 7 passed, 0 failed
