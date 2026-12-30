@@ -1,0 +1,90 @@
+{
+  "schema": "mattx-test-run/1",
+  "id": "threads-alma-20261230-220755",
+  "suite": "threads",
+  "distro": "alma",
+  "report": "threads-alma-20261230-220755.txt",
+  "started": "2026-12-30T21:07:55Z",
+  "finished": "2026-12-30T21:09:17Z",
+  "duration_s": 82.2,
+  "outcome": "pass",
+  "completed": true,
+  "node_unreachable_lines": 0,
+  "counts": {
+    "total": 7,
+    "passed": 7,
+    "failed": 0
+  },
+  "mattx": {
+    "commit": "3d19105ed4f8d7fb991a5978c6ea95da8072123c",
+    "source": "brainmatt/mattx@2.0-dev",
+    "branch": "2.0-dev"
+  },
+  "environment": {
+    "kernel": "6.12.0-211.65.1.el10_2.x86_64",
+    "kernels": {
+      "almanode1": "6.12.0-211.65.1.el10_2.x86_64",
+      "almanode2": "6.12.0-211.65.1.el10_2.x86_64"
+    },
+    "glibc": {
+      "almanode1": "2.39"
+    }
+  },
+  "ci": {
+    "run_url": "https://forgejo.lab.kribu.be/vox/mattx-testsuite/actions/runs/495",
+    "run_id": "707",
+    "run_number": "495",
+    "workflow": "mattx-ci"
+  },
+  "cases": [
+    {
+      "id": "threads-1a",
+      "name": "the kernel registered PID 42010 as migrated to node 378",
+      "outcome": "pass",
+      "finished": "2026-12-30T21:08:05Z",
+      "duration_s": 10.8
+    },
+    {
+      "id": "threads-1",
+      "name": "worker migrated to almanode2 before it spawned its threads",
+      "outcome": "pass",
+      "finished": "2026-12-30T21:08:11Z",
+      "duration_s": 5.3
+    },
+    {
+      "id": "threads-2",
+      "name": "4 threads created on almanode2 (5 tasks of threadtest there)",
+      "outcome": "pass",
+      "finished": "2026-12-30T21:08:11Z",
+      "duration_s": 0.3
+    },
+    {
+      "id": "threads-3",
+      "name": "worker is back on almanode1 after the recall (STAT=Sl, nothing left on almanode2)",
+      "outcome": "pass",
+      "finished": "2026-12-30T21:08:20Z",
+      "duration_s": 8.8
+    },
+    {
+      "id": "threads-4",
+      "name": "teardown completed (pthread_join returned, 'Threads destroyed')",
+      "outcome": "pass",
+      "finished": "2026-12-30T21:09:12Z",
+      "duration_s": 52.3
+    },
+    {
+      "id": "threads-5",
+      "name": "the worker is still alive after the teardown",
+      "outcome": "pass",
+      "finished": "2026-12-30T21:09:15Z",
+      "duration_s": 3.2
+    },
+    {
+      "id": "threads",
+      "name": "no kernel oops on almanode2",
+      "outcome": "pass",
+      "finished": "2026-12-30T21:09:16Z",
+      "duration_s": 1.0
+    }
+  ]
+}
