@@ -1,7 +1,46 @@
 {
   "schema": "mattx-test-run/1-index",
-  "generated": "2026-12-30T03:55:57Z",
+  "generated": "2026-12-30T04:39:00Z",
   "runs": [
+    {
+      "schema": "mattx-test-run/1",
+      "id": "eessi-full-alma-20261230-052141",
+      "suite": "eessi-full",
+      "distro": "alma",
+      "report": "eessi-full-alma-20261230-052141.txt",
+      "started": "2026-12-30T04:21:41Z",
+      "finished": "2026-12-30T04:38:44Z",
+      "duration_s": 1023.1,
+      "outcome": "fail",
+      "completed": true,
+      "node_unreachable_lines": 0,
+      "counts": {
+        "total": 67,
+        "passed": 66,
+        "failed": 1
+      },
+      "mattx": {
+        "commit": "c774a0ceec0e08fa760099d8b5b586e69a150ff2",
+        "source": "brainmatt/mattx@2.0-dev",
+        "branch": "2.0-dev"
+      },
+      "environment": {
+        "kernel": "6.12.0-211.65.1.el10_2.x86_64",
+        "kernels": {
+          "almanode1": "6.12.0-211.65.1.el10_2.x86_64",
+          "almanode2": "6.12.0-211.65.1.el10_2.x86_64"
+        },
+        "glibc": {
+          "almanode1": "2.39"
+        }
+      },
+      "ci": {
+        "run_url": "https://forgejo.lab.kribu.be/vox/mattx-testsuite/actions/runs/493",
+        "run_id": "705",
+        "run_number": "493",
+        "workflow": "mattx-ci"
+      }
+    },
     {
       "schema": "mattx-test-run/1",
       "id": "uname-threads-alma-20261230-045454",
