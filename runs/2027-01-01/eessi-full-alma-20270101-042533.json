@@ -1,0 +1,510 @@
+{
+  "schema": "mattx-test-run/1",
+  "id": "eessi-full-alma-20270101-042533",
+  "suite": "eessi-full",
+  "distro": "alma",
+  "report": "eessi-full-alma-20270101-042533.txt",
+  "started": "2027-01-01T03:25:33Z",
+  "finished": "2027-01-01T03:42:50Z",
+  "duration_s": 1037.8,
+  "outcome": "fail",
+  "completed": true,
+  "node_unreachable_lines": 0,
+  "counts": {
+    "total": 67,
+    "passed": 66,
+    "failed": 1
+  },
+  "mattx": {
+    "commit": "bd4a092b9c32c3571be2ee96eee590a19e22c2be",
+    "source": "brainmatt/mattx@2.0-dev",
+    "branch": "2.0-dev"
+  },
+  "environment": {
+    "kernel": "6.12.0-211.65.1.el10_2.x86_64",
+    "kernels": {
+      "almanode1": "6.12.0-211.65.1.el10_2.x86_64",
+      "almanode2": "6.12.0-211.65.1.el10_2.x86_64"
+    },
+    "glibc": {
+      "almanode1": "2.39"
+    }
+  },
+  "ci": {
+    "run_url": "https://forgejo.lab.kribu.be/vox/mattx-testsuite/actions/runs/503",
+    "run_id": "715",
+    "run_number": "503",
+    "workflow": "mattx-ci"
+  },
+  "cases": [
+    {
+      "id": "espresso-1",
+      "name": "ESPResSo module loads on almanode1",
+      "outcome": "pass",
+      "finished": "2027-01-01T03:27:12Z",
+      "duration_s": 99.1
+    },
+    {
+      "id": "espresso-2",
+      "name": "plate_capacitor.py completed and produced output on almanode1",
+      "outcome": "pass",
+      "finished": "2027-01-01T03:27:12Z",
+      "duration_s": 0.0
+    },
+    {
+      "id": "espresso-3",
+      "name": "ESPResSo process migrated to almanode2",
+      "outcome": "pass",
+      "finished": "2027-01-01T03:27:12Z",
+      "duration_s": 0.0
+    },
+    {
+      "id": "espresso-3",
+      "name": "ESPResSo process still running on almanode2 after 15s",
+      "outcome": "pass",
+      "finished": "2027-01-01T03:27:12Z",
+      "duration_s": 0.0
+    },
+    {
+      "id": "espresso-4",
+      "name": "ESPResSo process migrated back to almanode1",
+      "outcome": "pass",
+      "finished": "2027-01-01T03:27:12Z",
+      "duration_s": 0.0
+    },
+    {
+      "id": "espresso-4",
+      "name": "ESPResSo process still running on almanode1 after 15s (round trip complete)",
+      "outcome": "pass",
+      "finished": "2027-01-01T03:27:12Z",
+      "duration_s": 0.0
+    },
+    {
+      "id": "espresso-3",
+      "name": "no kernel oops on almanode1",
+      "outcome": "pass",
+      "finished": "2027-01-01T03:27:12Z",
+      "duration_s": 0.0
+    },
+    {
+      "id": "espresso-3",
+      "name": "no kernel oops on almanode2",
+      "outcome": "pass",
+      "finished": "2027-01-01T03:27:12Z",
+      "duration_s": 0.0
+    },
+    {
+      "id": "gromacs-1",
+      "name": "GROMACS module (GROMACS/2025.2-foss-2025a) loads on almanode1",
+      "outcome": "pass",
+      "finished": "2027-01-01T03:31:14Z",
+      "duration_s": 242.5
+    },
+    {
+      "id": "gromacs-2",
+      "name": "ion_channel benchmark completed on almanode1 (Performance:        2.599        9.234)",
+      "outcome": "pass",
+      "finished": "2027-01-01T03:31:14Z",
+      "duration_s": 0.0
+    },
+    {
+      "id": "gromacs-3",
+      "name": "gmx mdrun migrated to almanode2",
+      "outcome": "pass",
+      "finished": "2027-01-01T03:31:14Z",
+      "duration_s": 0.0
+    },
+    {
+      "id": "gromacs-3",
+      "name": "gmx mdrun still running on almanode2 after 15s (ener.edr 0 -> 0 bytes, informational)",
+      "outcome": "pass",
+      "finished": "2027-01-01T03:31:14Z",
+      "duration_s": 0.0
+    },
+    {
+      "id": "gromacs-4",
+      "name": "gmx mdrun migrated back to almanode1",
+      "outcome": "pass",
+      "finished": "2027-01-01T03:31:14Z",
+      "duration_s": 0.0
+    },
+    {
+      "id": "gromacs-4",
+      "name": "gmx mdrun still running on almanode1 after 15s (round trip complete, ener.edr 0 -> 0 bytes, informational)",
+      "outcome": "pass",
+      "finished": "2027-01-01T03:31:14Z",
+      "duration_s": 0.0
+    },
+    {
+      "id": "gromacs-4",
+      "name": "no kernel oops on almanode1",
+      "outcome": "pass",
+      "finished": "2027-01-01T03:31:14Z",
+      "duration_s": 0.0
+    },
+    {
+      "id": "gromacs-4",
+      "name": "no kernel oops on almanode2",
+      "outcome": "pass",
+      "finished": "2027-01-01T03:31:14Z",
+      "duration_s": 0.0
+    },
+    {
+      "id": "gromacs-5",
+      "name": "gmx mdrun migrated to almanode2 (expel test)",
+      "outcome": "pass",
+      "finished": "2027-01-01T03:31:14Z",
+      "duration_s": 0.0
+    },
+    {
+      "id": "gromacs-5",
+      "name": "gmx mdrun still running on almanode2 after 15s (expel test, ener.edr 0 -> 0 bytes, informational)",
+      "outcome": "pass",
+      "finished": "2027-01-01T03:31:14Z",
+      "duration_s": 0.0
+    },
+    {
+      "id": "gromacs-5",
+      "name": "gmx mdrun expelled back to almanode1",
+      "outcome": "pass",
+      "finished": "2027-01-01T03:31:14Z",
+      "duration_s": 0.0
+    },
+    {
+      "id": "gromacs-5",
+      "name": "gmx mdrun still running on almanode1 after 15s (expel round trip complete, ener.edr 0 -> 0 bytes, informational)",
+      "outcome": "pass",
+      "finished": "2027-01-01T03:31:14Z",
+      "duration_s": 0.0
+    },
+    {
+      "id": "gromacs-5",
+      "name": "no kernel oops on almanode1",
+      "outcome": "pass",
+      "finished": "2027-01-01T03:31:14Z",
+      "duration_s": 0.0
+    },
+    {
+      "id": "gromacs-5",
+      "name": "no kernel oops on almanode2",
+      "outcome": "pass",
+      "finished": "2027-01-01T03:31:14Z",
+      "duration_s": 0.0
+    },
+    {
+      "id": "qe-1",
+      "name": "QuantumESPRESSO module (QuantumESPRESSO/7.3.1-foss-2023a) loads on almanode1",
+      "outcome": "pass",
+      "finished": "2027-01-01T03:32:54Z",
+      "duration_s": 99.7
+    },
+    {
+      "id": "qe-2",
+      "name": "Si SCF converged on almanode1 (!    total energy              =     -15.84756981 Ry)",
+      "outcome": "pass",
+      "finished": "2027-01-01T03:32:54Z",
+      "duration_s": 0.0
+    },
+    {
+      "id": "qe-3",
+      "name": "pw.x migrated to almanode2",
+      "outcome": "pass",
+      "finished": "2027-01-01T03:32:54Z",
+      "duration_s": 0.0
+    },
+    {
+      "id": "qe-3",
+      "name": "pw.x still running on almanode2 after 20s (iterations 4 -> 7)",
+      "outcome": "pass",
+      "finished": "2027-01-01T03:32:54Z",
+      "duration_s": 0.0
+    },
+    {
+      "id": "qe-4",
+      "name": "pw.x migrated back to almanode1",
+      "outcome": "pass",
+      "finished": "2027-01-01T03:32:54Z",
+      "duration_s": 0.0
+    },
+    {
+      "id": "qe-4",
+      "name": "pw.x still running on almanode1 after 20s (round trip complete, iterations 8 -> 20)",
+      "outcome": "pass",
+      "finished": "2027-01-01T03:32:54Z",
+      "duration_s": 0.0
+    },
+    {
+      "id": "qe-4",
+      "name": "no kernel oops on almanode1",
+      "outcome": "pass",
+      "finished": "2027-01-01T03:32:54Z",
+      "duration_s": 0.0
+    },
+    {
+      "id": "qe-4",
+      "name": "no kernel oops on almanode2",
+      "outcome": "pass",
+      "finished": "2027-01-01T03:32:54Z",
+      "duration_s": 0.0
+    },
+    {
+      "id": "openfoam-1",
+      "name": "OpenFOAM module (OpenFOAM/11-foss-2023a) loads on almanode1, pitzDaily found at /cvmfs/software.eessi.io/versions/2023.06/software/linux/x86_64/intel/haswell/software/OpenFOAM/11-foss-2023a/OpenFOAM-11/tutorials/incompressibleFluid/pitzDaily",
+      "outcome": "pass",
+      "finished": "2027-01-01T03:36:50Z",
+      "duration_s": 236.2
+    },
+    {
+      "id": "openfoam-2",
+      "name": "pitzDaily smoke test completed on almanode1 (4081 time steps)",
+      "outcome": "pass",
+      "finished": "2027-01-01T03:36:52Z",
+      "duration_s": 1.9
+    },
+    {
+      "id": "openfoam-3",
+      "name": "simpleFoam migrated to almanode2",
+      "outcome": "pass",
+      "finished": "2027-01-01T03:36:52Z",
+      "duration_s": 0.0
+    },
+    {
+      "id": "openfoam-3",
+      "name": "simpleFoam still running on almanode2 after 20s (time steps 191 -> 371)",
+      "outcome": "pass",
+      "finished": "2027-01-01T03:36:52Z",
+      "duration_s": 0.0
+    },
+    {
+      "id": "openfoam-4",
+      "name": "simpleFoam migrated back to almanode1",
+      "outcome": "pass",
+      "finished": "2027-01-01T03:36:52Z",
+      "duration_s": 0.0
+    },
+    {
+      "id": "openfoam-4",
+      "name": "simpleFoam still running on almanode1 after 20s (round trip complete, time steps 546 -> 1158)",
+      "outcome": "pass",
+      "finished": "2027-01-01T03:36:52Z",
+      "duration_s": 0.0
+    },
+    {
+      "id": "openfoam-4",
+      "name": "no kernel oops on almanode1",
+      "outcome": "pass",
+      "finished": "2027-01-01T03:36:52Z",
+      "duration_s": 0.0
+    },
+    {
+      "id": "openfoam-4",
+      "name": "no kernel oops on almanode2",
+      "outcome": "pass",
+      "finished": "2027-01-01T03:36:52Z",
+      "duration_s": 0.0
+    },
+    {
+      "id": "pytorch-1",
+      "name": "PyTorch module loads on almanode1",
+      "outcome": "pass",
+      "finished": "2027-01-01T03:38:38Z",
+      "duration_s": 106.5
+    },
+    {
+      "id": "pytorch-2",
+      "name": "training loop converges on almanode1",
+      "outcome": "pass",
+      "finished": "2027-01-01T03:38:38Z",
+      "duration_s": 0.0
+    },
+    {
+      "id": "pytorch-3",
+      "name": "PyTorch process migrated to almanode2",
+      "outcome": "pass",
+      "finished": "2027-01-01T03:38:38Z",
+      "duration_s": 0.0
+    },
+    {
+      "id": "pytorch-3",
+      "name": "PyTorch process still running on almanode2 after 15s (epochs 9 -> 42)",
+      "outcome": "pass",
+      "finished": "2027-01-01T03:38:38Z",
+      "duration_s": 0.0
+    },
+    {
+      "id": "pytorch-4",
+      "name": "PyTorch process migrated back to almanode1",
+      "outcome": "pass",
+      "finished": "2027-01-01T03:38:39Z",
+      "duration_s": 0.0
+    },
+    {
+      "id": "pytorch-4",
+      "name": "PyTorch process still running on almanode1 after 15s (round trip complete, epochs 56 -> 78)",
+      "outcome": "pass",
+      "finished": "2027-01-01T03:38:39Z",
+      "duration_s": 0.0
+    },
+    {
+      "id": "pytorch-3",
+      "name": "no kernel oops on almanode1",
+      "outcome": "pass",
+      "finished": "2027-01-01T03:38:39Z",
+      "duration_s": 0.0
+    },
+    {
+      "id": "pytorch-3",
+      "name": "no kernel oops on almanode2",
+      "outcome": "pass",
+      "finished": "2027-01-01T03:38:39Z",
+      "duration_s": 0.0
+    },
+    {
+      "id": "tensorflow-1",
+      "name": "TensorFlow module (TensorFlow/2.13.0-foss-2023a) loads on almanode1",
+      "outcome": "pass",
+      "finished": "2027-01-01T03:39:56Z",
+      "duration_s": 77.5
+    },
+    {
+      "id": "tensorflow-2",
+      "name": "MNIST smoke test completed on almanode1",
+      "outcome": "pass",
+      "finished": "2027-01-01T03:39:56Z",
+      "duration_s": 0.0
+    },
+    {
+      "id": "tensorflow-3",
+      "name": "training loop not actually running on almanode2 after migration",
+      "outcome": "fail",
+      "finished": "2027-01-01T03:39:56Z",
+      "duration_s": 0.0
+    },
+    {
+      "id": "tensorflow-4",
+      "name": "no kernel oops on almanode1",
+      "outcome": "pass",
+      "finished": "2027-01-01T03:39:56Z",
+      "duration_s": 0.0
+    },
+    {
+      "id": "tensorflow-4",
+      "name": "no kernel oops on almanode2",
+      "outcome": "pass",
+      "finished": "2027-01-01T03:39:56Z",
+      "duration_s": 0.0
+    },
+    {
+      "id": "bioconductor-1",
+      "name": "R-bundle-Bioconductor (R-bundle-Bioconductor/3.20-foss-2024a-R-4.4.2) loads on almanode1",
+      "outcome": "pass",
+      "finished": "2027-01-01T03:41:32Z",
+      "duration_s": 96.0
+    },
+    {
+      "id": "bioconductor-2",
+      "name": "Biostrings pairwiseAlignment completed on almanode1",
+      "outcome": "pass",
+      "finished": "2027-01-01T03:41:32Z",
+      "duration_s": 0.0
+    },
+    {
+      "id": "bioconductor-3",
+      "name": "bioconductor_migtest migrated to almanode2",
+      "outcome": "pass",
+      "finished": "2027-01-01T03:41:32Z",
+      "duration_s": 0.0
+    },
+    {
+      "id": "bioconductor-3",
+      "name": "bioconductor_migtest still running on almanode2 after 15s (ticks 0 -> 3)",
+      "outcome": "pass",
+      "finished": "2027-01-01T03:41:32Z",
+      "duration_s": 0.0
+    },
+    {
+      "id": "bioconductor-4",
+      "name": "bioconductor_migtest migrated back to almanode1",
+      "outcome": "pass",
+      "finished": "2027-01-01T03:41:32Z",
+      "duration_s": 0.0
+    },
+    {
+      "id": "bioconductor-4",
+      "name": "bioconductor_migtest still running on almanode1 after 15s (round trip complete, ticks 3 -> 5)",
+      "outcome": "pass",
+      "finished": "2027-01-01T03:41:32Z",
+      "duration_s": 0.0
+    },
+    {
+      "id": "bioconductor-4",
+      "name": "no kernel oops on almanode1",
+      "outcome": "pass",
+      "finished": "2027-01-01T03:41:32Z",
+      "duration_s": 0.0
+    },
+    {
+      "id": "bioconductor-4",
+      "name": "no kernel oops on almanode2",
+      "outcome": "pass",
+      "finished": "2027-01-01T03:41:32Z",
+      "duration_s": 0.0
+    },
+    {
+      "id": "nextflow-1",
+      "name": "Nextflow module loads on almanode1",
+      "outcome": "pass",
+      "finished": "2027-01-01T03:42:50Z",
+      "duration_s": 78.2
+    },
+    {
+      "id": "nextflow-2",
+      "name": "payload task started on almanode1 (PID 74465)",
+      "outcome": "pass",
+      "finished": "2027-01-01T03:42:50Z",
+      "duration_s": 0.0
+    },
+    {
+      "id": "nextflow-3",
+      "name": "task migrated to almanode2",
+      "outcome": "pass",
+      "finished": "2027-01-01T03:42:50Z",
+      "duration_s": 0.0
+    },
+    {
+      "id": "nextflow-3",
+      "name": "task still running on almanode2 after 15s (ticks 0 -> 2)",
+      "outcome": "pass",
+      "finished": "2027-01-01T03:42:50Z",
+      "duration_s": 0.0
+    },
+    {
+      "id": "nextflow-4",
+      "name": "task migrated back to almanode1",
+      "outcome": "pass",
+      "finished": "2027-01-01T03:42:50Z",
+      "duration_s": 0.0
+    },
+    {
+      "id": "nextflow-4",
+      "name": "task still running on almanode1 after 15s (round trip complete, ticks 3 -> 5)",
+      "outcome": "pass",
+      "finished": "2027-01-01T03:42:50Z",
+      "duration_s": 0.0
+    },
+    {
+      "id": "nextflow-3",
+      "name": "no kernel oops on almanode1",
+      "outcome": "pass",
+      "finished": "2027-01-01T03:42:50Z",
+      "duration_s": 0.0
+    },
+    {
+      "id": "nextflow-3",
+      "name": "no kernel oops on almanode2",
+      "outcome": "pass",
+      "finished": "2027-01-01T03:42:50Z",
+      "duration_s": 0.0
+    }
+  ]
+}
